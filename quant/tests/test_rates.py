@@ -97,3 +97,28 @@ class HttpGetRetry(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TbillTest(unittest.TestCase):
+    """美國 3 個月期國庫券（FRED TB3MS）：夏普率、Sortino 的無風險利率"""
+    def pts(self, n, start=(2020, 1)):
+        y, m, out = start[0], start[1], []
+        for i in range(n):
+            out.append((f"{y}-{m:02d}-01", 1.0 + i / 100))
+            y, m = (y + (m == 12), m % 12 + 1)
+        return out
+
+    def test_monthly_keys(self):
+        out = fetch_rates.tbill_monthly(self.pts(14), since="2020-01-01")
+        self.assertEqual(out[0], ["2020-01", 1.0])
+        self.assertEqual(out[-1][0], "2021-02")
+
+    def test_rejects_gap_and_range(self):
+        p = self.pts(14); del p[5]
+        with self.assertRaises(ValueError):
+            fetch_rates.tbill_monthly(p, since="2020-01-01")
+        p = self.pts(14); p[3] = (p[3][0], 55.0)
+        with self.assertRaises(ValueError):
+            fetch_rates.tbill_monthly(p, since="2020-01-01")
+        with self.assertRaises(ValueError):
+            fetch_rates.tbill_monthly(self.pts(5), since="2020-01-01")

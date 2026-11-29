@@ -5,13 +5,13 @@
 import {
   lumpSumVsDca, rollingComparison, assetAllocation, volatilityStats,
   yearlyTimingTest, toDay, fromDay, monthlyContribution, drawdownEpisodes, crashInWindow, crashCompare,
-} from "./engine.js?v=915dd773";
-import { DATA_BASE, CRASH_CONFIG, MACRO_LATEST } from "./config.js?v=915dd773";
-import { themeColors, axisBase } from "./theme.js?v=915dd773";
+} from "./engine.js?v=467ea4b4";
+import { DATA_BASE, CRASH_CONFIG, MACRO_LATEST } from "./config.js?v=467ea4b4";
+import { themeColors, axisBase } from "./theme.js?v=467ea4b4";
 import {
   normMode, hashValue, VIEW_LABELS, valueTraceSpecs, metricRows, winnerStrategy,
   annualColumns, showBuysPanel, showLsMarks,
-} from "./view-mode.js?v=915dd773";
+} from "./view-mode.js?v=467ea4b4";
 // [主站] 所有選取都限定在量化容器內，不會選到主站的元素
 const QROOT = document.getElementById("quant-dca-view") || document;
 
@@ -41,6 +41,38 @@ const state = {
   cache: new Map(),     // symbol -> Promise<series>
   pickers: {},          // pickerName -> [symbols]
 };
+
+// ---------- 風險指標（夏普率、Sortino；計算在主站 assets/risk.js，全站共用）----------
+// 無風險利率讀 quant/data/rates.json（rates-weekly 寫入）。讀不到 → 夏普率、Sortino 顯示「—」並寫原因，其他照常。
+let ratesP = null;
+function loadRates() {
+  ratesP ||= fetch(`${DATA_BASE}rates.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    .then((R) => { state.rates = R; return R; });
+  return ratesP;
+}
+const RK = () => window.ERDRisk || null;
+/** 一段值（價格或資產淨值，不能有外部資金進出）的風險指標；risk.js 沒載入 → null */
+function riskOf(symbol, dates, values, curOverride) {
+  const K = RK(); if (!K) return null;
+  const rf = K.rfFor(state.rates, curOverride != null ? curOverride : currencyOf(symbol));
+  const s = K.stats(dates, values, { rf, rfWhy: state.rates ? null : "無風險利率資料（rates.json）讀不到" });
+  if (s.error) return null;
+  s.rf = rf; return s;
+}
+const rkTip = (k) => (RK() ? RK().tip(k) : "");
+const rkShort = (s) => (RK() && s ? RK().shortTag(s) : "");
+const rkNum = (s, k) => (s && s[k] != null ? fmtNum(s[k]) : `<span class="hint" style="display:inline" title="${s && s.why ? esc(s.why) : "算不出來"}">—</span>`);
+/** 表格下方的來源說明：每個幣別一句（同幣別只寫一次） */
+function rkNotes(list) {
+  const K = RK(); if (!K) return "";
+  const seen = new Map();
+  for (const { symbol, s } of list) {
+    if (!s) continue;
+    const cur = currencyOf(symbol) || "?";
+    if (!seen.has(cur) || (s.why && !seen.get(cur).why)) seen.set(cur, s);
+  }
+  return [...seen.entries()].map(([cur, s]) => `<p class="hint">${esc(cur)}：${esc(K.rfNote(s.rf, s))}</p>`).join("");
+}
 
 // ---------- 格式化 ----------
 const curPrefix = (cur) => ({ TWD: "NT$", USD: "$", HKD: "HK$", KRW: "₩", EUR: "€" }[cur] || "");
@@ -350,6 +382,7 @@ $("#form-dca").addEventListener("submit", async (e) => {
     if (!opts.start) throw new Error("請選擇開始日期");
     if (opts.start >= opts.end) throw new Error("開始日期必須早於結束日期");
     busy(out, "下載資料並計算中…");
+    await loadRates();
     saveHash("dca", { t: tickers.join(","), a: opts.amount, s: opts.start, e: $("#dca-end").value, m: opts.dcaMonths, n: opts.dcaCount, y: $("#dca-yield").value , v: hashValue(state.dcaView) });
 
     const results = [], warns = [];
@@ -490,6 +523,8 @@ ${buysPanel}
           <li><b>總報酬率</b> = 期末資產 ÷ 總投資金額 − 1。兩種策略用同一個分母，才能公平比較。</li>
           <li><b>年化報酬率 (CAGR)</b> = (期末 ÷ 期初)^(1/年數) − 1，把總報酬換算成「平均每年」。</li>
           <li><b>最大回撤</b>：資產從最高點跌到最低點的最大幅度。DCA 在買進期間資金沒有全部進場，回撤通常比較小，這就是它「心理上比較舒服」的原因。</li>
+          <li><b>夏普率</b> =（每天報酬 − 無風險利率）的平均 ÷ 它的標準差，再年化。每承受 1 份波動換到幾份超額報酬。定期定額標「參考」：還沒買的錢放在現金，波動本來就比較小，夏普率容易看起來比較好，不代表策略比較會賺。</li>
+          <li><b>Sortino</b>：和夏普率一樣，但只把「輸給無風險利率」的那些天算成風險，大漲不扣分。不到 3 年標「樣本短」。</li>
           <li><b>平均持股比例</b>：整段期間平均有多少比例的錢在市場內。單筆是 100%。</li>
           <li><b>平均成本 vs 平均價格</b>：見「觀念教室 → 平均成本迷思」。</li>
         </ul>
@@ -554,12 +589,15 @@ function metricsTable(results, mode) {
   const rows = metricRows(results, mode).map(({ symbol, strategy }) => {
     const r = bySym.get(symbol), cur = currencyOf(symbol), x = r[strategy];
     const win = winnerStrategy(r, mode) === strategy;
+    // 定期定額：還沒扣款的錢留在現金（照「現金年利率」計息），整筆資金從第一天就在帳上、沒有外部進出，所以每天的資產淨值可以直接算報酬
+    const k = x.risk || (x.risk = riskOf(symbol, r.dates, strategy === "ls" ? r.lsValue : r.dcaValue));
     const tail = strategy === "ls"
       ? `<td>100%</td><td>${fmtNum(r.price[0])}</td><td>—</td>`
       : `<td>${fmtPct(x.avgExposure, false)}</td><td>${fmtNum(x.avgCost)}</td><td>${fmtNum(x.avgPrice)}</td>`;
-    return `<tr class="${win ? "win" : ""}"><td>${esc(symbol)} ${strategy === "ls" ? "單筆投入" : "定期定額"}</td><td>${fmtMoney(x.final, cur)}</td><td class="${cls(x.totalReturn)}">${fmtPct(x.totalReturn)}</td><td class="${cls(x.cagr)}">${fmtPct(x.cagr)}</td><td class="neg" title="${x.mddPeak} → ${x.mddTrough}">${fmtPct(x.mdd)}</td>${tail}</tr>`;
+    return `<tr class="${win ? "win" : ""}"><td>${esc(symbol)} ${strategy === "ls" ? "單筆投入" : "定期定額"}</td><td>${fmtMoney(x.final, cur)}</td><td class="${cls(x.totalReturn)}">${fmtPct(x.totalReturn)}</td><td class="${cls(x.cagr)}">${fmtPct(x.cagr)}</td><td class="neg" title="${x.mddPeak} → ${x.mddTrough}">${fmtPct(x.mdd)}</td><td>${rkNum(k, "sharpe")}${strategy === "dca" && k && k.sharpe != null ? '<br><span class="hint" style="display:inline">參考</span>' : ""}</td><td>${rkNum(k, "sortino")}${rkShort(k)}</td>${tail}</tr>`;
   }).join("");
-  return `<table class="data"><thead><tr><th>策略</th><th>期末資產</th><th>總報酬率</th><th>年化報酬率</th><th>最大回撤</th><th>平均持股比例</th><th>平均成本</th><th>扣款日平均價格</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const notes = rkNotes(metricRows(results, mode).map(({ symbol, strategy }) => ({ symbol, s: bySym.get(symbol)[strategy].risk })));
+  return `<table class="data"><thead><tr><th>策略</th><th>期末資產</th><th>總報酬率</th><th>年化報酬率${rkTip("cagr")}</th><th>最大回撤${rkTip("mdd")}</th><th>夏普率${rkTip("sharpe")}</th><th>Sortino${rkTip("sortino")}</th><th>平均持股比例</th><th>平均成本</th><th>扣款日平均價格</th></tr></thead><tbody>${rows}</tbody></table>${notes}`;
 }
 
 function annualTable(results, mode) {
@@ -600,6 +638,7 @@ $("#form-monthly").addEventListener("submit", async (e) => {
     if (!opts.start) throw new Error("請選擇開始日期");
     if (opts.start >= opts.end) throw new Error("開始日期必須早於結束日期");
     busy(out, "下載資料並計算中…");
+    await loadRates();
     saveHash("monthly", { t: tickers.join(","), a: opts.monthly, i: opts.initial || "", s: opts.start, e: $("#monthly-end").value });
 
     const results = [], warns = [], missing = [];
@@ -649,6 +688,11 @@ function renderMonthly(out, results, opts, warns0) {
       <div class="card"><div class="k">期末資產</div><div class="v">${fmtMoney(r.final, cur)}</div><div class="s">${ymd(r.actualEnd)} 收盤價（還原權息）</div></div>
       <div class="card"><div class="k">帳面損益</div><div class="v ${cls(r.pnl)}">${money(r.pnl, cur)}</div><div class="s"><span class="${cls(r.pnlRate)}">${fmtPct(r.pnlRate)}</span>｜期末資產 ÷ 累積投入 − 1</div></div>
       <div class="card"><div class="k">年化報酬率（資金加權）</div><div class="v ${cls(r.xirr)}">${r.xirr == null ? "—" : fmtPct(r.xirr)}</div><div class="s">${r.xirr == null ? (r.years < 1 ? "期間不到 1 年不顯示" : "算不出來") : "XIRR，見下方說明"}</div></div>
+      ${(() => {
+        // 每月投入是「外部資金進出」，不能直接拿資產金額算報酬；改用時間加權（每天的報酬率＝標的當天漲跌，因為錢一進來就全部買進），所以等於標的本身
+        const k = riskOf(r.symbol, r.dates, r.price);
+        return k ? `<div class="card"><div class="k">夏普率${rkTip("sharpe")}／Sortino${rkTip("sortino")}</div><div class="v">${rkNum(k, "sharpe")} / ${rkNum(k, "sortino")}</div><div class="s">時間加權，等於標的本身・參考${rkShort(k)}<br>${esc(k.why || RK().rfNote(k.rf, k))}</div></div>` : "";
+      })()}
     </div></div>`;
   }).join("");
 
@@ -915,6 +959,7 @@ $("#form-alloc").addEventListener("submit", async (e) => {
     };
     if (!opts.start || opts.start >= opts.end) throw new Error("請確認開始與結束日期");
     busy(out);
+    await loadRates();
     const series = await Promise.all(syms.map(loadSeries));
     const res = assetAllocation(series, opts);
     if (res.error) throw new Error(res.error);
@@ -942,7 +987,13 @@ function renderAlloc(out, syms, res, opts) {
       <div class="card"><div class="k">期末餘額</div><div class="v">${res.bankrupt ? "歸零" : fmtMoney(res.final, cur)}</div><div class="s">${res.actualEnd}</div></div>
       <div class="card"><div class="k">累計提領</div><div class="v">${fmtMoney(res.totalWithdrawn, cur)}</div><div class="s">${opts.withdraw.enabled ? `初始提領率 ${fmtPct(wdRate, false)}／年` : "未啟用提領"}</div></div>
       <div class="card"><div class="k">投資組合年化報酬（TWR）</div><div class="v ${cls(res.twrCagr)}">${fmtPct(res.twrCagr)}</div><div class="s">已排除提領影響</div></div>
-      <div class="card"><div class="k">最大回撤</div><div class="v neg">${fmtPct(res.mdd)}</div><div class="s">${res.mddPeak} → ${res.mddTrough}</div></div>
+      <div class="card"><div class="k">最大回撤${rkTip("mdd")}</div><div class="v neg">${fmtPct(res.mdd)}</div><div class="s">${res.mddPeak} → ${res.mddTrough}</div></div>
+      ${(() => {
+        // 用 TWR 指數（已排除提領）算；混合幣別時不算（沒有換匯，也沒有單一的無風險利率）
+        const k = cur ? riskOf("", res.dates, res.twr, cur) : null;
+        const why = cur ? (k ? k.why : "算不出來") : "混合不同幣別，不算";
+        return RK() ? `<div class="card"><div class="k">夏普率${rkTip("sharpe")}／Sortino${rkTip("sortino")}</div><div class="v">${k ? `${rkNum(k, "sharpe")} / ${rkNum(k, "sortino")}` : "—"}</div><div class="s">用 TWR（已排除提領）${rkShort(k)}<br>${esc(why || RK().rfNote(k.rf, k))}</div></div>` : "";
+      })()}
     </div>
     <div class="panel">
       <h3>資產餘額變化</h3>
@@ -988,6 +1039,7 @@ $("#form-vol").addEventListener("submit", async (e) => {
     const ths = [...new Set($$(".vol-t").map((i) => parseFloat(i.value)).filter((x) => x > 0))].sort((a, b) => a - b);
     if (!ths.length) throw new Error("請設定至少一個門檻");
     busy(out);
+    await loadRates();
     const res = [], warns = [];
     const missing = [];
     for (const s of syms) {
@@ -1031,10 +1083,12 @@ function renderVol(out, res, ths, warns) {
     ]),
     ["最長連漲", (r) => `${r.maxUp.days} 天 <span class="pos">${fmtPct(r.maxUp.ret)}</span><br><span class="hint" style="display:inline">${r.maxUp.from || ""} ~ ${r.maxUp.to || ""}</span>`],
     ["最長連跌", (r) => `${r.maxDown.days} 天 <span class="neg">${fmtPct(r.maxDown.ret)}</span><br><span class="hint" style="display:inline">${r.maxDown.from || ""} ~ ${r.maxDown.to || ""}</span>`],
-    ["最大回撤", (r) => `<span class="neg">${fmtPct(r.mdd)}</span><br><span class="hint" style="display:inline">${r.mddPeak} → ${r.mddTrough}</span>`],
-    ["年化報酬率 (CAGR)", (r) => `<span class="${cls(r.cagr)}">${fmtPct(r.cagr)}</span>`],
+    [`最大回撤${rkTip("mdd")}`, (r) => `<span class="neg">${fmtPct(r.mdd)}</span><br><span class="hint" style="display:inline">${r.mddPeak} → ${r.mddTrough}</span>`],
+    [`年化報酬率 (CAGR)${rkTip("cagr")}`, (r) => `<span class="${cls(r.cagr)}">${fmtPct(r.cagr)}</span>`],
     ["年化波動率", (r) => fmtPct(r.annVol, false)],
-    ["索提諾比率", (r) => fmtNum(r.sortino)],
+    // 夏普率、Sortino：全站共用 assets/risk.js（扣掉當時的無風險利率）；2026-11-29 以前這裡的索提諾比率用「無風險利率 = 0」，所以數字會比以前小一點
+    [`夏普率${rkTip("sharpe")}`, (r) => rkNum(r.risk || (r.risk = riskOf(r.symbol, r.dates, r.px)), "sharpe")],
+    [`Sortino（索提諾）${rkTip("sortino")}`, (r) => rkNum(r.risk || (r.risk = riskOf(r.symbol, r.dates, r.px)), "sortino") + rkShort(r.risk)],
   ];
   out.innerHTML = `
     ${notices(warns)}
@@ -1051,13 +1105,15 @@ function renderVol(out, res, ths, warns) {
       <h3>統計結果</h3>
       <div class="table-wrap"><table class="data"><thead><tr><th>指標</th>${res.map((r) => `<th>${esc(r.symbol)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(([k, f]) => `<tr><td>${k}</td>${res.map((r) => td(f(r))).join("")}</tr>`).join("")}</tbody></table></div>
+      ${rkNotes(res.map((r) => ({ symbol: r.symbol, s: r.risk })))}
       <details class="explain"><summary>這些指標怎麼看？</summary>
         <ul>
           <li><b>單日漲跌次數</b>：次數越多代表股性越活潑（或越暴躁）。括號內是「平均每年幾次」，資料長度不同時用它比較才公平。</li>
           <li><b>最長連漲／連跌</b>：連續收紅（或收黑）的最多天數與累積漲跌幅；平盤日會中斷連續。</li>
           <li><b>最大回撤</b>：從歷史高點跌到低點的最大幅度，代表「抱股最痛的程度」。</li>
           <li><b>年化波動率</b>：每日報酬標準差 × √(每年交易日數)。本工具依資料自動判斷每年交易日數（股票約 252、加密貨幣約 365）。</li>
-          <li><b>索提諾比率</b>：平均日報酬 ÷ 下檔標準差 × √(每年交易日數)，下檔標準差只計算負報酬（無風險利率 = 0）。越高代表承受同樣下跌風險，換到越多報酬。</li>
+          <li><b>夏普率</b>：（每日報酬 − 當時的無風險利率）的平均 ÷ 它的標準差 × √(每年交易日數)。每承受 1 份波動，換到幾份「比無風險利率多出來」的報酬。大漲也算成波動，所以大漲股會被扣分。</li>
+          <li><b>Sortino（索提諾比率）</b>：分子一樣，分母只算「輸給無風險利率」那些天的下檔標準差，大漲不扣分。越高代表承受同樣下跌風險，換到越多報酬。不到 3 年標「樣本短」。（2026-11-29 起扣掉無風險利率，和回測其他分頁、ETF 頁、個股頁同一個算法。）</li>
         </ul>
       </details>
     </div>

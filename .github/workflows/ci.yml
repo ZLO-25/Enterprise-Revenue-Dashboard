@@ -46,6 +46,7 @@ jobs:
           node --test quant/tests/rates-core.test.mjs
           node --test quant/tests/view-mode.test.mjs
           node --test quant/tests/engine-phase2.test.mjs
+          node --test quant/tests/risk.test.mjs
           node --test tools/tests/today.test.js
           node --test tools/tests/worker_core.test.mjs
           node --test tools/tests/alerts_js.test.js

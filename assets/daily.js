@@ -2,7 +2,9 @@
    資料兩個來源，取比較新的那個：
      1. 頁面打開時讀 D.dailyUrl（data/daily/<代號>.json；Actions 每天更新，不必重建網站）
      2. 建置時放進頁面的 D.daily（讀不到檔案時用，例如 Artifact 連不到 GitHub Pages）
-   前端只顯示，不重算公式。放在標題（header.masthead）正下方。 */
+   前端只顯示，不重算公式。放在標題（header.masthead）正下方。
+   例外：52 週高低點下面那一行「近 3 年最大回撤、夏普率」由 assets/risk.js（全站唯一的風險指標計算處）用同一份每日收盤價算，
+   無風險利率讀 quant/data/rates.json（只由 Actions rates-weekly 寫）。只是參考，不進論點卡、估值門檻、每日檢查。 */
 const DAILY = (() => {
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -75,6 +77,7 @@ const DAILY = (() => {
     <div class="card wide">
       ${caps ? `<h3>離論點卡的估值門檻多遠</h3><ul class="sum-list">${caps}</ul>` : ''}
       <p class="how">近 52 週最高 ${nf(L.hi52, cur === 'KRW' ? 0 : 2)}、最低 ${nf(L.lo52, cur === 'KRW' ? 0 : 2)}，目前離最高 ${sg(L.fromHi)}。</p>
+      <p class="how dy-risk" id="dyRisk"></p>
       ${D.kbar ? `<div class="kb-sec"><button type="button" class="kb-bar" id="dyKToggle" aria-controls="dyKB" aria-expanded="false"><span class="kb-bar-l"><span class="kb-bar-ic" aria-hidden="true">▸</span>K 棒圖（日／週／月 K、均線、KD）</span><span class="kb-bar-r">展開</span></button><div class="kb-dy" id="dyKB" hidden></div></div>`
         : D.kbarLink ? `<div class="kb-sec"><a class="kb-bar" href="${esc(D.kbarLink)}" target="_blank" rel="noopener" title="K 棒在網站的看盤頁（解鎖後才看得到）"><span class="kb-bar-l"><span class="kb-bar-ic" aria-hidden="true">↗</span>K 棒圖（日／週／月 K、均線、KD）</span><span class="kb-bar-r">在網站看盤頁開啟 ↗</span></a></div>` : ''}
       <div class="tbl-bar"><h3 id="dyT">近 5 年每日收盤價</h3>
@@ -86,6 +89,7 @@ const DAILY = (() => {
         股價：Yahoo Finance 日線收盤（分割調整、不含股利調整），還沒收盤的當天不收。${chk}
         圖為近 5 年（上市未滿 5 年從上市起）。預估本益比用分析師預估，不是財報數字。抓取時間 ${esc((X.fetched || '').replace('T', ' ').replace('Z', ' UTC'))}。</p>
     </div>`;
+    riskLine(sec.querySelector('#dyRisk'), X, D, cur);
     const S0 = X.series || [];
     const first = S0.length ? S0[0][0] : null;
     // 資料沒有超過「下一個較短期間」的起點，這個期間就沒意義（等於跟較短的一樣）→ 藏起來
@@ -148,6 +152,29 @@ const DAILY = (() => {
     sec.hidden = false;
     const nav = document.getElementById('secnav');
     if (nav && !nav.querySelector('a[href="#today"]')) { const o = nav.querySelector('a[href="#overview"]'); if (o) o.insertAdjacentHTML('afterend', '<a href="#today">今日股價</a>'); }
+  }
+
+  // ---- 近 3 年最大回撤＋夏普率（一行小字，參考）----
+  let ratesP = null;
+  const ratesUrl = (D) => D.dailyUrl ? D.dailyUrl.replace(/data\/daily\/[^/]+$/, 'quant/data/rates.json') : null;
+  function riskLine(el, X, D, cur) {
+    const K = window.ERDRisk, S = X.series || [];
+    if (!el || !K || S.length < 3 || !X.latest || !X.latest.d) { if (el) el.hidden = true; return; }
+    const start = cutoff(X.latest.d, 3);
+    const paint = (rates) => {
+      const rf = K.rfFor(rates, cur);
+      const s = K.stats(S.map(r => r[0]), S.map(r => r[1]), { rf, start, rfWhy: rates ? null : '無風險利率資料讀不到' });
+      if (s.error) { el.hidden = true; return; }
+      const span = s.short ? `${s.start.slice(0, 7).replace('-', '/')} 起（上市未滿 3 年）` : '近 3 年';
+      el.innerHTML = `${span}最大回撤 <b>${sg(s.mdd * 100)}</b>${K.tip('mdd')}（${s.mddPeak.slice(0, 7).replace('-', '/')} → ${s.mddTrough.slice(0, 7).replace('-', '/')}）、` +
+        `夏普率 <b>${s.sharpe == null ? '—' : s.sharpe.toFixed(2)}</b>${K.tip('sharpe')}${K.shortTag(s)}。` +
+        `<small>參考：只看過去股價，跟公司值不值這個價無關；用收盤價（不含股利）算。${esc(K.rfNote(rf, s))}</small>`;
+      el.hidden = false;
+    };
+    const u = ratesUrl(D);
+    if (!u || !window.fetch) return paint(null);
+    ratesP = ratesP || fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    ratesP.then(paint);
   }
 
   function mount(D) {

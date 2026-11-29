@@ -44,7 +44,7 @@ def quant(pg, base, w, errs):
     over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
     if w == 390 and over > 2:
         errs.append(f"量化回測手機版有橫向捲動（多 {over}px）")
-    # 每月定期投入（#monthly）：用網址參數（只帶標的）開頁，自動跑一次；要有資產價值圖、每檔 4 張卡片
+    # 每月定期投入（#monthly）：用網址參數（只帶標的）開頁，自動跑一次；要有資產價值圖、每檔 5 張卡片（第 5 張是夏普率／Sortino，2026-11-29）
     try:
         pg.goto(base + "/#monthly?t=SPY,QQQ", wait_until="load")
         pg.wait_for_selector("#chart-monthly-value .main-svg", timeout=30000)
@@ -54,8 +54,8 @@ def quant(pg, base, w, errs):
         return
     got = pg.evaluate("""() => ({ cards: document.querySelectorAll('#out-monthly .cards .card').length,
         lines: document.querySelector('#chart-monthly-value').data.map((t) => t.name) })""")
-    if got["cards"] != 8:
-        errs.append(f"每月定期投入：2 檔應有 8 張卡片，實際 {got['cards']}")
+    if got["cards"] != 10:
+        errs.append(f"每月定期投入：2 檔應有 10 張卡片，實際 {got['cards']}")
     # 「最難熬的時候」：每檔一張卡片，裡面要有「資產從高點回落最多的一次」
     worst = pg.evaluate("""() => [...document.querySelectorAll('#out-monthly .q-worst')].map((e) => e.textContent.includes('資產從高點回落最多的一次'))""")
     if len(worst) != 2 or not all(worst):
