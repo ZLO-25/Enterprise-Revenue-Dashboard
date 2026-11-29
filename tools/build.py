@@ -328,7 +328,7 @@ def main():
                                  for c in cfg["companies"] if c.get("enabled")]}
     theme = read("assets", "theme.css")
     common = read("assets", "common.js")
-    LONGTERM = read("assets", "adapters.js") + "\n" + read("assets", "longterm.js") + "\n" + read("assets", "summary.js") + "\n" + read("assets", "thesis.js") + "\n" + read("assets", "buffett.js") + "\n" + read("assets", "f13line.js") + "\n" + read("assets", "analysis.js") + "\n" + read("assets", "health.js") + "\n" + read("assets", "valuation.js") + "\n" + read("assets", "daily.js") + "\n" + read("assets", "today.js")
+    LONGTERM = read("assets", "risk.js") + "\n" + read("assets", "adapters.js") + "\n" + read("assets", "longterm.js") + "\n" + read("assets", "summary.js") + "\n" + read("assets", "thesis.js") + "\n" + read("assets", "buffett.js") + "\n" + read("assets", "f13line.js") + "\n" + read("assets", "analysis.js") + "\n" + read("assets", "health.js") + "\n" + read("assets", "valuation.js") + "\n" + read("assets", "daily.js") + "\n" + read("assets", "today.js")
     if cfg["site"].get("perf"):
         # 效能開關（companies.json site.perf）：圖表延後到捲近才畫、關進場動畫。false 或沒有這個欄位 = 舊行為
         LONGTERM = "window.__PERF = true;\n" + LONGTERM
@@ -453,7 +453,8 @@ def main():
     write(page("市值排名", "全球公司、美國公司、全球資產（黃金、白銀、比特幣、公司）市值前 30 名，每週更新。", mt, "../", "mcap"), "mcap", "index.html")
     print("mcap/index.html（市值排名頁）")
     # ETF 頁（data/etf/latest.json、data/etf/daily/ 由 Actions 的 prices-daily 寫入；頁面執行時才讀，每日更新不必重建網站）
-    et = fill(read("templates", "etf.frag.html"), [("{{THEME}}", theme), ("{{HOME}}", "../"), ("{{ETF_BASE}}", "../data/etf/")])
+    et = fill(read("templates", "etf.frag.html"), [("{{THEME}}", theme), ("{{HOME}}", "../"), ("{{ETF_BASE}}", "../data/etf/"),
+                                                 ("{{RISK_JS}}", read("assets", "risk.js")), ("{{RATES_URL}}", "../quant/data/rates.json")])
     write(page("ETF 追蹤", "大盤、國防與航太、半導體、記憶體 ETF：每日收盤與報酬、費用率、前十大持股（連到本站追蹤的公司）。", et, "../", "etf"), "etf", "index.html")
     print("etf/index.html（ETF 追蹤頁）")
 

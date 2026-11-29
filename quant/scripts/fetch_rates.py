@@ -110,7 +110,34 @@ def fetch_us():
                                         "https://fred.stlouisfed.org/series/DGS10", pts, raw[-1][0], kind="monthly")
     except Exception as e:  # noqa: BLE001
         unavailable.append(f"待確認：美國 10 年期公債殖利率（FRED DGS10）：抓取失敗（{type(e).__name__}: {e}）")
+    try:
+        raw = parse_fred_csv(http_get(FRED.format(id="TB3MS")))
+        pts = tbill_monthly(raw)
+        series["us_tbill3m"] = series_meta(
+            "美國 3 個月期國庫券殖利率（月平均）", "%", "FRED TB3MS（次級市場，貼現基準，每月平均；夏普率、Sortino 的無風險利率）",
+            "https://fred.stlouisfed.org/series/TB3MS", pts, raw[-1][0], kind="monthly_avg")
+    except Exception as e:  # noqa: BLE001
+        unavailable.append(f"待確認：美國 3 個月期國庫券（FRED TB3MS）：抓取失敗（{type(e).__name__}: {e}）")
     return series, unavailable
+
+
+TBILL_SINCE = "1934-01-01"   # 風險指標要配合 ^GSPC 等長歷史，所以國庫券不截在 1998（FRED TB3MS 從 1934-01 起）
+
+
+def tbill_monthly(points, since=TBILL_SINCE):
+    """TB3MS：每月一筆（日期是該月 1 日，值是整月平均）→ [[YYYY-MM, 值]]。
+    月份要連續、值要在 0～20 之間，否則丟錯（不補洞、不估計）。"""
+    out = [[d[:7], v] for d, v in points if d >= since]
+    if len(out) < 12:
+        raise ValueError(f"資料列太少（{len(out)}）")
+    for (a, _), (b, v) in zip(out, out[1:]):
+        ya, ma = int(a[:4]), int(a[5:7])
+        if b != f"{ya + (ma == 12)}-{ma % 12 + 1:02d}":
+            raise ValueError(f"月份不連續：{a} → {b}")
+    for m, v in out:
+        if not -1 < v < 20:
+            raise ValueError(f"殖利率超出合理範圍：{m} {v}")
+    return out
 
 
 # ---- 台灣 ----
@@ -347,7 +374,7 @@ def main():
         series.update(s)
         unavailable += u
     # 這次沒抓到的序列：沿用上一次的（若有），並註明
-    for key in ("us_policy", "us_10y", "tw_policy", "tw_10y"):
+    for key in ("us_policy", "us_10y", "us_tbill3m", "tw_policy", "tw_10y"):
         if key not in series and prev.get(key, {}).get("points"):
             series[key] = prev[key]
             unavailable.append(f"待確認：{key} 這次抓取失敗，沿用 {prev[key].get('asOf')} 的舊資料")

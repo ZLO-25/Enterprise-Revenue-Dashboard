@@ -38,6 +38,7 @@ data/etf/daily/      ──► tools/kbar_update.py 一併產生 ETF 的 K 棒�
 - `data/etf/latest.json`、`data/etf/daily/`、`data/kbar/etf_*` **只由 Actions 寫**，Claude 不手填。
 - 持股、費用率、資產規模、ETF 本益比來自 Yahoo（第三方整理），頁面標「未對發行商原始檔」並附發行商連結；讀不到寫「待確認」，不從記憶補。
 - 報酬是價格報酬（不含配息），頁面有寫。
+- 每個主題比較圖下方有「所選期間的年化報酬、最大回撤、夏普率、Sortino」，前端用 `assets/risk.js` 算（說明見 `docs/QUANT.md` 的「風險指標」）。
 
 ## 持股代號對應本站公司
 `aliases`：Yahoo 持股代號 → 本站公司代號（例如 `TSM` → `tsmc`、`005930.KS` → `samsung`）。其他的自動用 companies.json 的 `price.yahoo` 與 `ticker` 對。

@@ -9,6 +9,8 @@
 .ef-cmp .ax{font:11px var(--font-data);fill:var(--muted)}
 .ef-cmp .grid{stroke:var(--line);stroke-width:1}
 .ef-cmp .zero{stroke:var(--muted);stroke-dasharray:3 3}
+.ef-risk{margin:10px 0 0;overflow-x:auto}.ef-risk table{border-collapse:collapse;width:100%;font-size:.85rem}.ef-risk th,.ef-risk td{padding:5px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ef-risk th:first-child,.ef-risk td:first-child{text-align:left}.ef-risk td{font-family:var(--font-data)}.ef-risk i{display:inline-block;width:10px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}.ef-risk .note{margin:6px 0 0}
+@media (max-width:640px){.ef-risk th,.ef-risk td{padding:5px 4px;font-size:.76rem}.ef-risk td small{display:none}}
 .ef-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:.85rem}
 .ef-leg i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
 .ef-leg span{font-family:var(--font-data)}
@@ -108,6 +110,7 @@
     <div class="sec-head"><h2>資料來源與口徑</h2></div>
     <ul class="fut-src">
       <li><b>收盤價</b>：Yahoo Finance 日線收盤（已依分割調整、<b>不含配息</b>），從上市第一天起。台股 ETF 的最新一天另對證交所官方收盤價，差超過 0.5% 那天不採用。</li>
+      <li><b>年化報酬、最大回撤、夏普率、Sortino</b>：每個主題比較圖下方，依上面選的期間用每日收盤價算（全站共用 <code>assets/risk.js</code>）。無風險利率：美元 ETF 用美國 3 個月期國庫券（FRED TB3MS，月平均），台股 ETF 用台灣央行重貼現率代替（台灣沒有可用的長期國庫券序列）。不到 3 年標「樣本短」。只拿同一主題的 ETF 互相比，夏普率會把大漲也算成風險，所以大漲的主題看 Sortino 比較公平。</li>
       <li><b>報酬</b>：用收盤價算的價格報酬。配息多的 ETF（例如 0050、00891）實際拿到的報酬會比這裡高。3 年以上另列年化。上市不滿期間就留空，不用較短期間代替。</li>
       <li><b>前十大持股、費用率、資產規模</b>：Yahoo Finance 的基金資料（第三方整理，<b>未對發行商原始檔</b>），每 7 天更新。要確認請點卡片上的發行商或證交所連結。讀不到的標「待確認」。</li>
       <li><b>ETF 本益比與估值</b>：取自 Yahoo Finance 基金資料的加權過去 12 個月本益比（第三方整理，<b>未對發行商原始檔</b>），每 7 天更新；並自動換算盈餘殖利率（100 ÷ 本益比）與對照同幣別 10 年期公債利差。超過 200 倍標「不適用」。實物與期貨商品 ETF（黃金、白銀、白金、鈀金、銅期貨）沒有股票持股與盈餘，本益比不適用。</li>
@@ -123,9 +126,15 @@
 </main>
 
 <script>
+{{RISK_JS}}
+</script>
+<script>
 (function () {
   "use strict";
   var BASE = "{{ETF_BASE}}", D = null, SERIES = {};
+  // 無風險利率（夏普率、Sortino 用）：quant/data/rates.json，只由 Actions rates-weekly 寫入；讀不到 → 這兩欄寫「—」與原因
+  var RATESP = null;
+  function loadRates() { return RATESP || (RATESP = fetch("{{RATES_URL}}", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
   var ST = { g: "all", r: "y5", s: "lin", from: "", to: "" };
   var RANGES = [["m1", "1 個月"], ["m3", "3 個月"], ["m6", "6 個月"], ["ytd", "今年"], ["y1", "1 年"], ["y3", "3 年"], ["y5", "5 年"], ["y10", "10 年"], ["all", "上市以來"], ["custom", "自訂"]];
   var COLORS = ["#2a78d6", "#e34948", "#1f9d55", "#d4a017", "#7c5cd6", "#0ea5b7", "#eb6834"];
@@ -233,8 +242,30 @@
   }
 
   // ---------- 比較圖（SVG＋滑過顯示數值） ----------
+  // ---------- 所選期間的報酬與風險（同一主題的 ETF 放在一起比；計算在 assets/risk.js，全站共用） ----------
+  function riskTable(el, lines, ds, list, rates, s0, s1) {
+    var K = window.ERDRisk;
+    if (!el) return;
+    if (!K) { el.innerHTML = ""; return; }
+    var notes = {}, rows = lines.map(function (l) {
+      var d = ds[list.indexOf(l.e)], cur = l.e.currency || d.currency;
+      var rf = K.rfFor(rates, cur);
+      var k = K.stats(d.rows.map(function (r) { return r[0]; }), d.rows.map(function (r) { return r[1]; }), { rf: rf, start: s0, end: s1, rfWhy: rates ? null : "無風險利率資料讀不到" });
+      if (k.error) return "<tr><td style='--c:" + l.c + "'><i></i>" + esc(l.e.ticker) + "</td><td colspan='4'><small>" + esc(k.error) + "</small></td></tr>";
+      if (!notes[cur] || (k.why && !notes[cur].k.why)) notes[cur] = { rf: rf, k: k };
+      var n = function (x) { return x == null ? "<small title='" + esc(k.why || "") + "'>—</small>" : x.toFixed(2); };
+      return "<tr><td style='--c:" + l.c + "'><i></i>" + esc(l.e.ticker) + K.shortTag(k) + "</td><td>" + pct(k.cagr * 100) + "</td><td>" + pct(k.mdd * 100) +
+        "<br><small>" + esc(k.mddPeak.slice(0, 7)) + "→" + esc(k.mddTrough.slice(0, 7)) + "</small></td><td>" + n(k.sharpe) + "</td><td>" + n(k.sortino) + "</td></tr>";
+    }).join("");
+    el.innerHTML = "<table><thead><tr><th>所選期間</th><th>年化報酬" + K.tip("cagr") + "</th><th>最大回撤" + K.tip("mdd") + "</th><th>夏普率" + K.tip("sharpe") + "</th><th>Sortino" + K.tip("sortino") + "</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      "<p class='note'>用收盤價（<b>不含配息</b>）算，配息多的 ETF 夏普率會被低估一點。上市比期間起點晚的從它第一天算。" +
+      Object.keys(notes).map(function (c) { return esc(c) + "：" + esc(K.rfNote(notes[c].rf, notes[c].k)); }).join(" ") + "</p>";
+  }
+
   function drawCmp(box, leg, list) {
-    Promise.all(list.map(function (e) { return loadSeries(e.code); })).then(function (ds) {
+    var riskEl = box.parentNode && box.parentNode.querySelector(".ef-risk");
+    Promise.all(list.map(function (e) { return loadSeries(e.code); }).concat([loadRates()])).then(function (ds) {
+      var rates = ds.pop();
       var lastD = "";
       ds.forEach(function (d) { if (d && d.rows && d.rows.length) { var x = d.rows[d.rows.length - 1][0]; if (x > lastD) lastD = x; } });
       if (!lastD) { box.innerHTML = "<p class='note'>還沒有收盤價資料（下一次自動更新後才會有）。</p>"; leg.innerHTML = ""; return; }
@@ -278,6 +309,7 @@
       box.innerHTML = "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='累積漲跌比較'>" + g + "</svg><div class='ef-tip' hidden></div>";
       leg.innerHTML = lines.map(function (l) { var last = l.pts[l.pts.length - 1][1]; return "<div style='--c:" + l.c + "'><i></i>" + esc(l.e.ticker) + " " + pct((last - 1) * 100) + (l.first > s0 && ST.r !== "custom" ? " <small>（" + esc(l.first) + " 起）</small>" : "") + "</div>"; }).join("") +
         "<div><small>" + esc(lines.reduce(function (a, l) { return l.first < a ? l.first : a; }, "9999")) + " ～ " + esc(s1) + "</small></div>";
+      riskTable(riskEl, lines, ds, list, rates, s0, s1);
       // 滑過：找每條線在那一天（或之前最近一天）的數值
       var svg = box.querySelector("svg"), tip = box.querySelector(".ef-tip"), xh = svg.querySelector("#xh");
       function at(l, t) { var a = 0, b = l.pts.length - 1; if (t < l.pts[0][0]) return null; while (a < b) { var m = (a + b + 1) >> 1; if (l.pts[m][0] <= t) a = m; else b = m - 1; } return l.pts[a]; }
@@ -317,7 +349,7 @@
     body.innerHTML = show.map(function (g, k) {
       var list = D.etfs.filter(function (e) { return e.group === g; });
       return "<div class='ef-grp' id='grp-" + k + "'><h2>" + esc(g) + " <small>" + list.length + " 檔</small></h2>" +
-        "<div class='card wide'><div class='ef-cmp' aria-label='" + esc(g) + " 累積漲跌比較圖'></div><div class='ef-leg'></div></div>" +
+        "<div class='card wide'><div class='ef-cmp' aria-label='" + esc(g) + " 累積漲跌比較圖'></div><div class='ef-leg'></div><div class='ef-risk'></div></div>" +
         "<div class='ef-grid'>" + list.map(card).join("") + "</div></div>";
     }).join("");
     show.forEach(function (g, k) {

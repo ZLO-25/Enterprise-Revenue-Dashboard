@@ -8,9 +8,9 @@
 //
 //   畫面：政策利率階梯線（右軸）疊在各標的累積報酬（左軸，起點 100、對數軸）上，背景色＝四種階段
 //   時間區間：直接在圖上拖曳／拉下方滑桿／按快速按鈕；plotly_relayout → updateWindow() 重算表格與報酬起點
-import { DATA_BASE } from "./config.js?v=915dd773";
-import { themeColors } from "./theme.js?v=915dd773";
-import { PHASE, buildPhases, periodReturn, summarize, daysBetween, windowPoints, dayNum, eventPath, eventReturns, firstMoves } from "./rates-core.js?v=915dd773";
+import { DATA_BASE } from "./config.js?v=467ea4b4";
+import { themeColors } from "./theme.js?v=467ea4b4";
+import { PHASE, buildPhases, periodReturn, summarize, daysBetween, windowPoints, dayNum, eventPath, eventReturns, firstMoves } from "./rates-core.js?v=467ea4b4";
 
 const QROOT = document.getElementById("quant-dca-view") || document;
 const $ = (sel, root = QROOT) => root.querySelector(sel);
@@ -270,12 +270,33 @@ function summaryHtml(phases, syms, perSymRet) {
   return `<div class="table-wrap"><table class="data"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function panelsHtml(phases, use, perSymRet) {
+/** 所選區間整體的風險指標（全站共用 assets/risk.js；不分階段算，因為每個階段太短，夏普率會亂跳） */
+function riskHtml(use, from, to) {
+  const K = window.ERDRisk, X = CTX;
+  if (!K || !X || !from || !to) return "";
+  const rows = [], notes = new Map();
+  for (const s of use) {
+    const d = X.loaded[s], cur = S.manifest?.get(s)?.currency || "";
+    const rf = K.rfFor(S.rates, cur);
+    const k = K.stats(d.dates, d.close, { rf, start: from, end: to });
+    if (k.error) { rows.push(`<tr><td>${esc(s)}</td><td colspan="4" class="hint">${esc(k.error)}</td></tr>`); continue; }
+    const n = (x) => (x == null ? `<span title="${esc(k.why || "")}">—</span>` : x.toFixed(2));
+    rows.push(`<tr><td>${esc(s)}<span class="sub">${fmtYM(k.start)} → ${fmtYM(k.end)}</span></td><td class="${cls(k.cagr)}">${fmtPct(k.cagr)}</td><td class="neg">${fmtPct(k.mdd)}<span class="sub">${fmtYM(k.mddPeak)} → ${fmtYM(k.mddTrough)}</span></td><td>${n(k.sharpe)}</td><td>${n(k.sortino)}${K.shortTag(k)}</td></tr>`);
+    if (!notes.has(cur || "?") || (k.why && !notes.get(cur || "?").why)) notes.set(cur || "?", { rf, k });
+  }
+  const nt = [...notes.entries()].map(([cur, { rf, k }]) => `<p class="hint">${esc(cur)}：${esc(K.rfNote(rf, k))}</p>`).join("");
+  return `<div class="panel"><h2>所選區間的報酬與風險</h2>
+    <div class="table-wrap"><table class="data"><thead><tr><th>標的</th><th>年化報酬${K.tip("cagr")}</th><th>最大回撤${K.tip("mdd")}</th><th>夏普率${K.tip("sharpe")}</th><th>Sortino${K.tip("sortino")}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+    <p class="hint">整段區間一起算（含息還原價），不分升息、降息階段：每個階段太短，夏普率會亂跳。</p>${nt}</div>`;
+}
+
+function panelsHtml(phases, use, perSymRet, from, to) {
   if (!use.length) return `<div class="panel placeholder">請在左邊選至少一檔標的。</div>`;
   return `<div class="panel"><h2>每一輪週期的報酬</h2>${tableHtml(phases, use, perSymRet)}
       <p class="hint">累積報酬＝階段結束價 ÷ 開始價 − 1（含息還原價）；年化只在階段滿 1 年才顯示。＊＝標的在階段開始後才有資料，從它的第一天算。最新一段在最上面。</p></div>
     <div class="panel"><h2>四種階段的整體表現</h2>${summaryHtml(phases, use, perSymRet)}
-      <p class="hint">單次調整（長度 0 天）的階段不列入。樣本只有幾輪，只能看歷史傾向，<b>不能當預測</b>。</p></div>`;
+      <p class="hint">單次調整（長度 0 天）的階段不列入。樣本只有幾輪，只能看歷史傾向，<b>不能當預測</b>。</p></div>
+    ${riskHtml(use, from, to)}`;
 }
 
 // ---------- 區間改變（在圖上拖曳、拉滑桿、按快速按鈕都會走到這裡）：表格、報酬起點、Y 軸範圍一起更新 ----------
@@ -299,7 +320,7 @@ function updateWindow(from, to) {
   });
   const t = $("#rates-win-title"); if (t) t.textContent = `　${fmtYM(from)} → ${fmtYM(to)}`;
   if (notes) notes.innerHTML = wn.map((n) => `<div class="notice">${n}</div>`).join("");
-  const pn = $("#rates-win-panels"); if (pn) pn.innerHTML = panelsHtml(phases, X.use, perSymRet);
+  const pn = $("#rates-win-panels"); if (pn) pn.innerHTML = panelsHtml(phases, X.use, perSymRet, from, to);
   $$("#rates-range button").forEach((b) => {
     const n = +b.dataset.years, f = n ? addYears(X.endDate, n) : MIN_DATE;
     b.setAttribute("aria-pressed", String(from === (f < MIN_DATE ? MIN_DATE : f) && to === X.endDate));

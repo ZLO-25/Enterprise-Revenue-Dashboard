@@ -74,8 +74,10 @@
         container.innerHTML = res[2];
         // res[0]=quant.css res[1]=rates.css(或 null) res[2]=view.html
         // 升降息週期分頁：要在 app.js 載入「之前」放進去，app.js 才會幫它綁分頁切換與標的選擇器
+        // 風險指標（夏普率、Sortino）在主站 assets/risk.js；首頁已經內嵌，萬一沒有（例如舊快取）才另外載入，失敗不擋回測
+        var risk = window.ERDRisk ? Promise.resolve() : addScript(BASE + "../assets/risk.js" + q).catch(function () {});
         var pre = useRates ? import(BASE + "js/rates.js" + q).then(function (m) { m.inject(); }) : Promise.resolve();
-        return pre.then(function () { return import(BASE + "js/chart-plus.js" + q); })   // 先載入圖表加強，app.js 畫圖時才找得到
+        return Promise.all([pre, risk]).then(function () { return import(BASE + "js/chart-plus.js" + q); })   // 先載入圖表加強，app.js 畫圖時才找得到
           .then(function () { return Promise.all([import(BASE + "js/app.js" + q), import(BASE + "js/admin.js" + q)]); });
       }).then(function () {
         app = window.__quantApp;
