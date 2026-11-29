@@ -163,7 +163,7 @@ const DAILY = (() => {
     const start = cutoff(X.latest.d, 3);
     const paint = (rates) => {
       const rf = K.rfFor(rates, cur);
-      const s = K.stats(S.map(r => r[0]), S.map(r => r[1]), { rf, start, rfWhy: rates ? null : '無風險利率資料讀不到' });
+      const s = K.stats(S.map(r => r[0]), S.map(r => r[1]), { rf, start, rfWhy: rates ? `本站沒有${CUR[cur] || cur}的無風險利率資料` : '無風險利率資料讀不到' });
       if (s.error) { el.hidden = true; return; }
       const span = s.short ? `${s.start.slice(0, 7).replace('-', '/')} 起（上市未滿 3 年）` : '近 3 年';
       el.innerHTML = `${span}最大回撤 <b>${sg(s.mdd * 100)}</b>${K.tip('mdd')}（${s.mddPeak.slice(0, 7).replace('-', '/')} → ${s.mddTrough.slice(0, 7).replace('-', '/')}）、` +

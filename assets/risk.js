@@ -30,17 +30,17 @@
     var S = rates && rates.series;
     if (!S) return null;
     var cur = (currency || "").toUpperCase();
-    if (cur === "USD" && S.us_tbill3m && S.us_tbill3m.points && S.us_tbill3m.points.length) return monthly(S.us_tbill3m, "美國 3 個月期國庫券");
-    if (cur === "TWD" && S.tw_policy && S.tw_policy.points && S.tw_policy.points.length) return steps(S.tw_policy, "台灣央行重貼現率（代替）");
+    if (cur === "USD" && S.us_tbill3m && S.us_tbill3m.points && S.us_tbill3m.points.length) return monthly(S.us_tbill3m, "美國 3 個月期國庫券", "FRED TB3MS 月平均");
+    if (cur === "TWD" && S.tw_policy && S.tw_policy.points && S.tw_policy.points.length) return steps(S.tw_policy, "台灣央行重貼現率（代替，台灣沒有長期的短天期國庫券序列）", "中央銀行開放資料");
     return null;
   }
-  function monthly(s, label) {
+  function monthly(s, label, short) {
     var m = {}, pts = s.points;
     pts.forEach(function (p) { m[String(p[0]).slice(0, 7)] = p[1]; });
     var first = String(pts[0][0]).slice(0, 7), last = String(pts[pts.length - 1][0]).slice(0, 7);
     var mIdx = function (ym) { return +ym.slice(0, 4) * 12 + (+ym.slice(5, 7) - 1); };
     return {
-      kind: "monthly", label: label, src: s.source, url: s.url, first: first, last: last,
+      kind: "monthly", label: label, src: short || s.source, url: s.url, first: first, last: last,
       get: function (iso) {
         var ym = iso.slice(0, 7);
         if (m[ym] != null) return { v: m[ym], carried: false };
@@ -49,10 +49,10 @@
       },
     };
   }
-  function steps(s, label) {
+  function steps(s, label, short) {
     var pts = s.points;
     return {
-      kind: "changes", label: label, src: s.source, url: s.url, first: String(pts[0][0]), last: s.through || String(pts[pts.length - 1][0]),
+      kind: "changes", label: label, src: short || s.source, url: s.url, first: String(pts[0][0]), last: s.through || String(pts[pts.length - 1][0]),
       get: function (iso) {
         if (iso < pts[0][0]) return null;
         var lo = 0, hi = pts.length - 1;
@@ -146,8 +146,8 @@
   /** 一句來源說明（頁面每一區都附） */
   function rfNote(rf, s) {
     if (!rf) return "夏普率、Sortino：" + ((s && s.why) || "沒有這個幣別的無風險利率資料") + "，所以不算。";
-    var t = "無風險利率：" + rf.label + (s && s.rfAvg != null ? "（期間平均 " + s.rfAvg.toFixed(2) + "%）" : "") + "，來源 " + rf.src + "。";
-    if (s && s.carried) t += "最近一兩個月還沒公布，沿用最後一個月。";
+    var t = "無風險利率：" + rf.label + (s && s.rfAvg != null ? "（期間平均 " + s.rfAvg.toFixed(2) + "%）" : "") + "，" + rf.src + "。";
+    if (s && s.carried) t += "最近一個月還沒公布，沿用上個月。";
     if (s && s.why) t += "夏普率、Sortino：" + s.why + "，所以不算。";
     return t;
   }
