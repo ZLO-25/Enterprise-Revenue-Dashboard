@@ -19,7 +19,7 @@
   "gev.evS": "cheap",
   "googl.evS": "normal",
   "csco.evS": "rich",
-  "asml.pe": "cheap",
+  "asml.pe": "normal",
   "allring.pe": "rich"
  },
  "events": [
@@ -261,6 +261,16 @@
    "kind": "rich",
    "now": 5.92,
    "thr": 5.1,
+   "op": "<="
+  },
+  {
+   "d": "2026-11-30",
+   "code": "asml",
+   "k": "pe",
+   "name": "本益比（近四季 EPS）",
+   "kind": "back",
+   "now": 34.9,
+   "thr": 40,
    "op": "<="
   }
  ]
