@@ -15,7 +15,7 @@
   "avgo.pe": "normal",
   "mrvl.evS": "normal",
   "amd.evS": "rich",
-  "panw.evS": "normal",
+  "panw.evS": "rich",
   "gev.evS": "cheap",
   "googl.evS": "normal",
   "csco.evS": "rich",
@@ -271,6 +271,16 @@
    "kind": "back",
    "now": 34.9,
    "thr": 40,
+   "op": "<="
+  },
+  {
+   "d": "2026-11-30",
+   "code": "panw",
+   "k": "evS",
+   "name": "EV/Sales",
+   "kind": "rich",
+   "now": 26.48,
+   "thr": 22.9,
    "op": "<="
   }
  ]
