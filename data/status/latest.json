@@ -1,25 +1,25 @@
 {
  "version": 2,
- "generated": "2026-12-02T00:22Z",
+ "generated": "2026-12-02T18:23Z",
  "actions": [
   {
    "id": "daily-prep",
    "label": "每日準備（SEC、預估、股價、期貨）",
    "kind": "daily",
    "light": "green",
-   "note": "7 小時前成功",
+   "note": "18 小時前成功",
    "group": "actions",
    "freq": "每日檢查開頭手動觸發（立刻跑）；排程是備援：台北週二～六 07:30 與 09:30（GitHub 常晚 4～6 小時）",
    "method": "依序跑 tools/sec_feed.py、tools/sec_inbox.py、tools/consensus.py 後提交 data/sec-feed.json、data/consensus、data/inbox、data/bs-raw；再用 gh 叫醒 prices-daily、futures-daily、macro-weekly；最後 tools/status.py 寫 data/status/latest.json，紅燈開 issue",
    "retry": "SEC 清單與預估快照各最多試 3 次（失敗後等 15、30 秒；因為每日檢查最多只等 240 秒）；SEC 收件匣沒有重試（6 分鐘逾時，失敗不擋後面）；叫醒三個 workflow 各最多試 3 次（等 10、20 秒），仍失敗只印訊息不中斷；提交推送最多 5 次；SEC 清單最終失敗會把這次標紅燈（GitHub 寄信）；另有 07:30、09:30 兩班排程備援",
-   "lastOk": "2026-12-01T17:42Z"
+   "lastOk": "2026-12-02T00:22Z"
   },
   {
    "id": "sec-feed",
    "label": "SEC 新申報清單",
    "kind": "daily",
    "light": "green",
-   "note": "13 小時前成功",
+   "note": "31 小時前成功",
    "group": "actions",
    "freq": "台北週二～六 07:05（GitHub 常晚 4～6 小時）；每日準備（daily-prep）也會自己跑同一支程式",
    "method": "GitHub 排程觸發，跑 tools/sec_feed.py 讀 SEC EDGAR 申報清單，寫 data/sec-feed.json；清單內容有變才提交",
@@ -32,7 +32,7 @@
    "kind": "daily",
    "light": "green",
    "note": "0 小時前成功",
-   "lastOk": "2026-12-02T00:21Z",
+   "lastOk": "2026-12-02T18:21Z",
    "group": "check",
    "freq": "隨 sec-feed 與每日準備更新（讀檔案內的 fetched 時間）",
    "method": "不是 workflow：讀 data/sec-feed.json 的 fetched 時間，超過 36 小時（週日、週一、週二多給 48 小時）判紅燈",
@@ -43,7 +43,7 @@
    "label": "分析師預估快照",
    "kind": "daily",
    "light": "green",
-   "note": "12 小時前成功",
+   "note": "30 小時前成功",
    "group": "actions",
    "freq": "台北週二～六 07:40（GitHub 常晚 4～6 小時）；每日準備（daily-prep）也會自己跑同一支程式",
    "method": "GitHub 排程觸發，跑 tools/consensus.py：財報公布前 14 天內的公司，用 yfinance 存一張當季預估快照到 data/consensus/<代號>.json；舊快照不改",
@@ -60,26 +60,26 @@
    "freq": "台北週二～六 06:12、06:47、07:22、07:57（美股）；週一～五 14:52、15:27、16:12、17:42、21:12（亞股，21:12 為最後一班）；財報或論點卡資料 push 到 main 時重算；每日準備每天叫醒",
    "method": "跑 tools/prices_daily.py 抓 Yahoo 日線、台股對證交所／櫃買核對、用 daily_calc.py 算本益比等，寫 data/daily；同一個 job 接著更新 ETF、VIX、個股 K 棒（加密）；有變動才提交",
    "retry": "沒有整支重跑；靠一天多班排程備援（每班收盤價沒變就不提交）；程式內抓 Yahoo 最多試 4 次；提交推送最多 5 次；台北 20:00 以後的班次做落後檢查，落後（美股超過 4 天、台韓股超過 12 天）標紅燈",
-   "lastOk": "2026-12-01T17:42Z"
+   "lastOk": "2026-12-02T11:48Z"
   },
   {
    "id": "futures-daily",
    "label": "指數期貨 K 棒",
    "kind": "daily",
    "light": "green",
-   "note": "7 小時前成功",
+   "note": "18 小時前成功",
    "group": "actions",
    "freq": "台北週二～六 07:07 到 22:52 每 15 分鐘一班（一天 64 班；GitHub 常漏跑或延後，實測只跑約一部分）；每日準備每天叫醒",
    "method": "先用 tools/futures_update.py --check 確認資料是否已到最新交易日，已最新就結束；落後才抓 Yahoo、核對、加密，寫 data/futures 並提交",
    "retry": "同一班內還沒到最新（結束碼 75）就等 10 分鐘再試，最多 3 次；其他錯誤不重試；3 次都沒到交給下一班（15 分鐘後）；台北 22:00 以後的最後一次仍失敗標紅燈；程式內讀網址另外最多試 3 次",
-   "lastOk": "2026-12-01T17:41Z"
+   "lastOk": "2026-12-02T00:22Z"
   },
   {
    "id": "alerts-daily",
    "label": "到價提醒與每日行情報告",
    "kind": "daily",
    "light": "green",
-   "note": "6 小時前成功",
+   "note": "24 小時前成功",
    "group": "actions",
    "freq": "台北每天 08:00（Cloudflare Worker 的排程用 workflow_dispatch 準時叫醒；Worker 還沒部署前沒有這一班）；備援：GitHub 排程 UTC 00:30、02:00（台北 08:30、10:00，GitHub 常晚 4～6 小時）；state 的 lastSent 保證台北同一天只發一次",
    "method": "跑 tools/alerts.py：讀加密的提醒規則與 K 棒（data/alerts、data/kbar、data/futures）→ Yahoo 補最近已收盤的日 K → 判斷到價（當天最高／最低碰到）→ 更新 data/alerts/state.enc.json 並提交；Gmail 每天寄每日行情報告，ntfy、Telegram 只在有到價中的提醒時發，有設 secret 的管道才發；手動執行勾 test 只發測試訊息",
@@ -91,7 +91,7 @@
    "label": "回測用股價",
    "kind": "daily",
    "light": "green",
-   "note": "13 小時前成功",
+   "note": "31 小時前成功",
    "group": "actions",
    "freq": "台北週二～六 06:30；quant/tickers.json 或 quant/scripts 改動 push 到 main 時也跑；可手動觸發",
    "method": "先跑回測校正規則單元測試，再跑 quant/scripts/fetch_data.py 用 yfinance 下載價格，只寫 quant/data 並提交",
@@ -103,7 +103,7 @@
    "label": "市值排名",
    "kind": "weekly",
    "light": "green",
-   "note": "56 小時前成功",
+   "note": "74 小時前成功",
    "group": "actions",
    "freq": "台北週六 05:37、06:07、06:37、07:07、09:07、13:07，週日 09:07、15:07 共 8 班（GitHub 常晚 4～6 小時）；每班先確認這週是否已抓過，抓過就跳過",
    "method": "跑 tools/mcap_fetch.py 抓 companiesmarketcap（主）並用 Yahoo、CoinGecko、WGC 核對，寫 data/mcap/latest.json 並提交；抓完跑 tools/mcap_check.py，有問題才開 GitHub issue",
@@ -115,7 +115,7 @@
    "label": "13F 大師持股",
    "kind": "daily",
    "light": "green",
-   "note": "5 小時前成功",
+   "note": "23 小時前成功",
    "group": "actions",
    "freq": "每天台北 10:17 一班（GitHub 常晚 4～6 小時）；先確認 SEC 有沒有新申報，沒有就約 10 秒結束",
    "method": "tools/f13_fetch.py --check 比對 SEC 申報清單，有新申報才跑 tools/f13_fetch.py 抓 9 位經理人最近 8 季，寫 data/13f 並提交；抓完跑 tools/f13_check.py，有 ✗ 或待確認才開 GitHub issue",
@@ -127,7 +127,7 @@
    "label": "升降息資料",
    "kind": "weekly",
    "light": "green",
-   "note": "31 小時前成功",
+   "note": "49 小時前成功",
    "group": "actions",
    "freq": "台北週一 06:17、08:47、13:47（GitHub 常晚 4～6 小時）；fetch_rates.py 改動 push 到 main 時也跑；可手動觸發；排程班 5 天內抓過就跳過",
    "method": "先跑週期切分與利率整理的單元測試，再跑 quant/scripts/fetch_rates.py（美國 FRED、台灣央行與櫃買中心），只寫 quant/data/rates.json 並提交",
@@ -139,19 +139,19 @@
    "label": "總經儀表板資料",
    "kind": "weekly",
    "light": "green",
-   "note": "7 小時前成功",
+   "note": "18 小時前成功",
    "group": "actions",
    "freq": "台北週六 06:23、09:53，週日 09:53，週三 06:23、11:53；每日準備平日每天叫醒（18 小時內抓過就跳過）；macro_fetch.py 或 config.json 改動 push 時也跑",
    "method": "先跑單元測試，再用 tools/macro_fetch.py 抓 FRED 與國發會資料，順便檢查停更序列、外部連結 404、觀念提醒條件，寫 data/macro/latest.json；再用 tools/macro_overlay.py 抓美元・利率・通膨對照圖（Yahoo DXY／SPY＋FRED）寫 data/macro/overlay.json（失敗沿用舊檔，不讓整班失敗），一起提交",
    "retry": "靠備援班次與每日準備每天叫醒；程式內讀每個網址最多試 3 次，最後仍失敗由內容檢查標出（不整支重跑）；提交推送最多 3 次（各等 15 秒）",
-   "lastOk": "2026-12-01T17:41Z"
+   "lastOk": "2026-12-02T00:23Z"
   },
   {
    "id": "prices-monthly",
    "label": "每月股價",
    "kind": "monthly",
    "light": "green",
-   "note": "8 小時前成功",
+   "note": "26 小時前成功",
    "group": "actions",
    "freq": "每月 1～6 日台北 08:23 各一班（GitHub 常晚 4～6 小時）；可手動觸發；已是最新就幾秒結束",
    "method": "tools/prices_update.py 抓上月月底收盤價與預估、核對後寫 data/prices 並提交，再跑 validate.py 與 build.py 重產網站並提交",
@@ -168,7 +168,7 @@
    "freq": "隨 macro-weekly 更新（讀 data/macro/latest.json 的更新時間）",
    "method": "不是 workflow：檢查資料檔內容；超過 10 天沒更新或一半以上序列抓不到判紅燈，有序列停更、這次抓不到或外部連結 404 判黃燈",
    "retry": "不重試（只是檢查）；抓取的重試看 macro-weekly",
-   "lastOk": "2026-12-01T00:20Z"
+   "lastOk": "2026-12-02T00:22Z"
   },
   {
    "id": "f13-data",
@@ -199,7 +199,7 @@
    "id": "daily",
    "label": "每日檢查（Claude 排程）",
    "light": "green",
-   "note": "上次成功 2026-12-01",
+   "note": "上次成功 2026-12-02",
    "group": "routine",
    "freq": "台北週二～六 08:18",
    "method": "Claude 排程照 docs/SCHEDULE_PROMPT.md：先跑 python3 tools/daily.py brief --wait-prep（叫醒每日準備並等它做完），只做今天該做的公司更新並 push",
@@ -209,7 +209,7 @@
    "id": "news",
    "label": "每週新聞＋總經週報＋token",
    "light": "green",
-   "note": "上次 2026-11-29（3 天前）",
+   "note": "上次 2026-11-29（4 天前）",
    "group": "routine",
    "freq": "每週日 06:00",
    "method": "Claude 排程照 docs/WEEKLY_NEWS_PROMPT.md：整理過去一週的大新聞、總經一週摘要，並記錄 token 用量（data/token-usage.json）",
@@ -254,12 +254,12 @@
    "label": "資產負債表欄位回補",
    "kind": null,
    "light": "gray",
-   "note": "最近一次 11/24 15:31 成功",
+   "note": "最近一次 12/02 08:26 成功",
    "group": "ondemand",
    "freq": "不定期：只有手動觸發（新增公司或補欄位時）",
    "method": "手動觸發，依 mode 跑 tools/bs_fetch.py 讀 SEC XBRL；build 與 balance 模式把提案寫到 data/bs-raw 並提交",
    "retry": "整支沒有重試，失敗就手動再跑一次；程式內讀網址遇到 HTTP 錯誤最多試 3 次（404 視為沒有資料）；提交推送最多 3 次",
-   "lastRun": "2026-11-24T07:31Z"
+   "lastRun": "2026-12-02T00:26Z"
   },
   {
    "id": "alerts-worker-deploy",
@@ -316,7 +316,7 @@
    "name": "台積電",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-12-01",
+   "close": "2026-12-02",
    "priceMonth": "2026-11",
    "next": {
     "d": "2026-12-10",
@@ -337,7 +337,7 @@
    "name": "Palantir",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-01",
@@ -358,7 +358,7 @@
    "name": "輝達",
    "quarter": "3Q27",
    "stage": "completed",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-24",
@@ -379,7 +379,7 @@
    "name": "特斯拉",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-02",
@@ -400,7 +400,7 @@
    "name": "Arista",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-16",
@@ -421,7 +421,7 @@
    "name": "SpaceX",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-28",
@@ -442,7 +442,7 @@
    "name": "三星電子",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-08",
@@ -463,7 +463,7 @@
    "name": "台達電",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-12-01",
+   "close": "2026-12-02",
    "priceMonth": "2026-11",
    "next": {
     "d": "2026-12-10",
@@ -484,7 +484,7 @@
    "name": "微軟",
    "quarter": "1Q27",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-27",
@@ -505,7 +505,7 @@
    "name": "美光",
    "quarter": "4Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2026-12-17",
@@ -526,7 +526,7 @@
    "name": "亞馬遜",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-04",
@@ -547,7 +547,7 @@
    "name": "蘋果",
    "quarter": "4Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-28",
@@ -568,7 +568,7 @@
    "name": "Meta",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-27",
@@ -589,7 +589,7 @@
    "name": "博通",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2026-12-09",
@@ -608,13 +608,17 @@
   {
    "code": "mrvl",
    "name": "邁威爾",
-   "quarter": "2Q27",
-   "stage": "waiting",
-   "close": "2026-11-30",
+   "quarter": "3Q27",
+   "stage": "flash",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
-   "next": null,
+   "next": {
+    "d": "2027-03-04",
+    "t": "4Q27 與 FY2027 全年財報（預估日期，",
+    "est": true
+   },
    "pending": {
-    "recent": 2,
+    "recent": 3,
     "y3": 0,
     "old": 13,
     "noq": 0
@@ -627,7 +631,7 @@
    "name": "超微",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-02",
@@ -646,11 +650,15 @@
   {
    "code": "crwd",
    "name": "CrowdStrike",
-   "quarter": "2Q27",
-   "stage": "waiting",
-   "close": "2026-11-30",
+   "quarter": "3Q27",
+   "stage": "flash",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
-   "next": null,
+   "next": {
+    "d": "2027-03-02",
+    "t": "4Q27 與 FY2027 全年財報（預估日期，",
+    "est": true
+   },
    "pending": {
     "recent": 0,
     "y3": 3,
@@ -665,7 +673,7 @@
    "name": "Palo Alto Networks",
    "quarter": "1Q27",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-17",
@@ -686,7 +694,7 @@
    "name": "火箭實驗室",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-25",
@@ -707,7 +715,7 @@
    "name": "GE Vernova",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-27",
@@ -728,7 +736,7 @@
    "name": "Google",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-03",
@@ -749,7 +757,7 @@
    "name": "思科",
    "quarter": "1Q27",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-10",
@@ -770,7 +778,7 @@
    "name": "艾司摩爾",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-12-01",
+   "close": "2026-12-02",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-27",
@@ -791,7 +799,7 @@
    "name": "萬潤",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-12-01",
+   "close": "2026-12-02",
    "priceMonth": "2026-11",
    "next": {
     "d": "2026-12-10",
@@ -812,7 +820,7 @@
    "name": "通用動力",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-27",
@@ -833,7 +841,7 @@
    "name": "洛克希德馬丁",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-26",
@@ -854,7 +862,7 @@
    "name": "星座能源",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-23",
@@ -875,7 +883,7 @@
    "name": "L3哈里斯",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-28",
@@ -896,7 +904,7 @@
    "name": "雷神技術",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-26",
@@ -917,7 +925,7 @@
    "name": "伊頓",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-02",
@@ -938,7 +946,7 @@
    "name": "BWX科技",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-22",
@@ -959,7 +967,7 @@
    "name": "埃克森美孚",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-29",
@@ -980,7 +988,7 @@
    "name": "奇異航太",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-01-26",
@@ -1001,7 +1009,7 @@
    "name": "國巨",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-12-01",
+   "close": "2026-12-02",
    "priceMonth": "2026-11",
    "next": {
     "d": "2026-12-08",
@@ -1022,7 +1030,7 @@
    "name": "朗美通",
    "quarter": "1Q27",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-02",
@@ -1043,7 +1051,7 @@
    "name": "高意",
    "quarter": "1Q27",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-03",
@@ -1064,7 +1072,7 @@
    "name": "Fabrinet",
    "quarter": "1Q27",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-01",
@@ -1085,7 +1093,7 @@
    "name": "AXT",
    "quarter": "3Q26",
    "stage": "waiting",
-   "close": "2026-11-30",
+   "close": "2026-12-01",
    "priceMonth": "2026-11",
    "next": {
     "d": "2027-02-18",
@@ -1362,6 +1370,26 @@
    "now": 26.48,
    "thr": 22.9,
    "op": "<="
+  },
+  {
+   "d": "2026-12-01",
+   "code": "avgo",
+   "k": "pe",
+   "name": "本益比",
+   "kind": "rich",
+   "now": 43.7,
+   "thr": 37,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-02",
+   "code": "tsmc",
+   "k": "pe",
+   "name": "本益比",
+   "kind": "back",
+   "now": 23.5,
+   "thr": 27,
+   "op": "<="
   }
  ],
  "tokens": [
@@ -1385,12 +1413,28 @@
   },
   {
    "week": "2026-11-30",
-   "tokens": 914176,
-   "usd": 0.44,
-   "runs": 1
+   "tokens": 11977379,
+   "usd": 5.63,
+   "runs": 3
   }
  ],
  "tokenRuns": [
+  {
+   "date": "2026-12-02",
+   "routine": "趨勢月報",
+   "tokens": 2364888,
+   "usd": 1.02,
+   "turns": 23,
+   "exact": false
+  },
+  {
+   "date": "2026-12-02",
+   "routine": "每日檢查",
+   "tokens": 8698315,
+   "usd": 4.17,
+   "turns": 51,
+   "exact": false
+  },
   {
    "date": "2026-12-01",
    "routine": "每日檢查",
