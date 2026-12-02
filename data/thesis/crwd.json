@@ -62,5 +62,16 @@
   "股票酬勞持續稀釋股東（看稀釋股數年增）",
   "GAAP 遲遲無法轉盈（看營業利益率）"
  ],
- "history": []
+ "history": [
+  {
+   "q": "3Q27",
+   "lights": {
+    "revYoy": "g",
+    "om": "r",
+    "fcfRate": "g",
+    "fcfSbcRate": "g",
+    "dilYoy": "r"
+   }
+  }
+ ]
 }

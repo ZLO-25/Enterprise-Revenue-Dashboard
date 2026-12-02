@@ -80,5 +80,18 @@
   "併購攤銷與一次性損益讓 GAAP 獲利大幅波動（看營業利益率）",
   "競爭與客戶自研晶片壓縮毛利（看毛利率）"
  ],
- "history": []
+ "history": [
+  {
+   "q": "3Q27",
+   "lights": {
+    "roe": "y",
+    "revYoy": "g",
+    "gm": "g",
+    "om": "g",
+    "fcfRate": "g",
+    "fcfSbcRate": "g",
+    "evS": "g"
+   }
+  }
+ ]
 }

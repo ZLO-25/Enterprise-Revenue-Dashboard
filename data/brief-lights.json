@@ -1,5 +1,5 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "lights": {
   "tsmc": {
    "roe": "g",
@@ -67,7 +67,7 @@
    "om": "g",
    "fcfRate": "g",
    "gmQchg": "g",
-   "evS": "y",
+   "evS": "g",
    "eySpread": "g"
   },
   "amzn": {
@@ -104,13 +104,13 @@
    "pe": "r"
   },
   "mrvl": {
-   "roe": "g",
+   "roe": "y",
    "revYoy": "g",
    "gm": "g",
    "om": "g",
    "fcfRate": "g",
    "fcfSbcRate": "g",
-   "evS": "r"
+   "evS": "g"
   },
   "amd": {
    "roe": "r",
@@ -125,7 +125,7 @@
    "om": "r",
    "fcfRate": "g",
    "fcfSbcRate": "g",
-   "dilYoy": "y"
+   "dilYoy": "r"
   },
   "panw": {
    "roe": "r",
@@ -155,7 +155,7 @@
    "om": "g",
    "fcfRate": "r",
    "fcfSbcRate": "r",
-   "evS": "g",
+   "evS": "y",
    "eySpread": "g"
   },
   "csco": {
@@ -165,7 +165,7 @@
    "om": "g",
    "fcfRate": "g",
    "fcfSbcRate": "g",
-   "evS": "r",
+   "evS": "n",
    "eySpread": "r"
   },
   "asml": {
@@ -173,7 +173,7 @@
    "revYoy": "g",
    "gm": "g",
    "om": "g",
-   "pe": "r"
+   "pe": "g"
   },
   "allring": {
    "revYoy": "g",
@@ -181,7 +181,7 @@
    "om": "g",
    "fcfRate": "y",
    "pe": "r",
-   "eySpread": "r"
+   "eySpread": "g"
   }
  }
 }

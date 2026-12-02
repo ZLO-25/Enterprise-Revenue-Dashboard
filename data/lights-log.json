@@ -10,6 +10,78 @@
    "g": "biz",
    "from": "g",
    "to": "y"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "mu",
+   "k": "evS",
+   "name": "EV/Sales",
+   "g": "val",
+   "from": "y",
+   "to": "g"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "mrvl",
+   "k": "roe",
+   "name": "ROE",
+   "g": "biz",
+   "from": "g",
+   "to": "y"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "mrvl",
+   "k": "evS",
+   "name": "EV/Sales",
+   "g": "val",
+   "from": "r",
+   "to": "g"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "crwd",
+   "k": "dilYoy",
+   "name": "稀釋股數年增",
+   "g": "biz",
+   "from": "y",
+   "to": "r"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "googl",
+   "k": "evS",
+   "name": "EV/Sales",
+   "g": "val",
+   "from": "g",
+   "to": "y"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "csco",
+   "k": "evS",
+   "name": "EV/Sales",
+   "g": "val",
+   "from": "r",
+   "to": "n"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "asml",
+   "k": "pe",
+   "name": "本益比（近四季 EPS）",
+   "g": "val",
+   "from": "r",
+   "to": "g"
+  },
+  {
+   "d": "2026-12-02",
+   "code": "allring",
+   "k": "eySpread",
+   "name": "盈餘殖利率減十年期公債（百分點）",
+   "g": "val",
+   "from": "r",
+   "to": "g"
   }
  ]
 }
