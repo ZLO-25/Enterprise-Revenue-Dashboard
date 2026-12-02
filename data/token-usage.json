@@ -478,6 +478,39 @@
      "costUsd": 4.1696
     }
    }
+  },
+  {
+   "date": "2026-12-02",
+   "routine": "trend",
+   "session": "session_01JFJ5rbyAnPZWkbDvwT9GJC",
+   "model": "claude-opus-5-5",
+   "input": 46,
+   "cacheRead": 2181118,
+   "cacheWrite": 163838,
+   "output": 19886,
+   "turns": 23,
+   "subagentFiles": 1,
+   "costUsd": 1.02,
+   "exact": false,
+   "src": "transcript",
+   "models": {
+    "claude-opus-5-5": {
+     "input": 34,
+     "cacheRead": 1966953,
+     "cacheWrite": 89373,
+     "output": 12411,
+     "turns": 18,
+     "costUsd": 0.9917
+    },
+    "claude-haiku-5-5": {
+     "input": 12,
+     "cacheRead": 214165,
+     "cacheWrite": 74465,
+     "output": 7475,
+     "turns": 5,
+     "costUsd": 0.0293
+    }
+   }
   }
  ]
 }
