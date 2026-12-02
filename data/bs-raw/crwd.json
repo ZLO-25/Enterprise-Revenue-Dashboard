@@ -1,6 +1,6 @@
 {
 "code": "crwd",
-"fetched": "2026-11-18T07:59Z",
+"fetched": "2026-12-02T00:23Z",
 "splits": [
 [
 "2026-07-02",
@@ -31,9 +31,10 @@
 "2024-10-31": -16.8,
 "2025-04-30": -104.3,
 "2025-07-31": -70.2,
-"2025-10-31": -34.0,
+"2025-10-31": -26.8,
 "2026-04-30": 27.8,
 "2026-07-31": 5.3,
+"2026-10-31": 24.9,
 "2019-01-31": -31.3,
 "2020-01-31": -28.4,
 "2021-01-31": -19.0,
@@ -41,7 +42,7 @@
 "2023-01-31": -46.5,
 "2024-01-31": 37.8,
 "2025-01-31": -85.6,
-"2026-01-31": 60.7
+"2026-01-31": 40.0
 },
 "quarters": [
 {
@@ -853,8 +854,7 @@
 "why": {
 "shOut": "缺 CommonStockSharesOutstanding",
 "dilSh": "讀不到單季值",
-"buyback": "讀不到單季值",
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"buyback": "讀不到單季值"
 }
 },
 {
@@ -1124,8 +1124,7 @@
 "why": {
 "shOut": "缺 CommonStockSharesOutstanding",
 "dilSh": "讀不到單季值",
-"buyback": "讀不到單季值",
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"buyback": "讀不到單季值"
 }
 },
 {
@@ -1410,8 +1409,7 @@
 "why": {
 "shOut": "缺 CommonStockSharesOutstanding",
 "dilSh": "讀不到單季值",
-"buyback": "讀不到單季值",
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"buyback": "讀不到單季值"
 }
 },
 {
@@ -1696,8 +1694,7 @@
 "why": {
 "shOut": "缺 CommonStockSharesOutstanding",
 "dilSh": "讀不到單季值",
-"buyback": "讀不到單季值",
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"buyback": "讀不到單季值"
 }
 },
 {
@@ -1779,9 +1776,7 @@
 }
 ]
 },
-"why": {
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
-}
+"why": {}
 },
 {
 "q": "2Q26",
@@ -1862,9 +1857,7 @@
 }
 ]
 },
-"why": {
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
-}
+"why": {}
 },
 {
 "q": "3Q26",
@@ -1872,12 +1865,13 @@
 "vals": {
 "equity": 4016.497,
 "shOut": 1008.394,
-"dilSh": 1005.304,
-"pretax": -23.268,
+"dilSh": 1005.305,
+"pretax": -16.047,
 "tax": 10.72,
+"buyback": 0.0,
 "cash": 4801.083,
 "debt": 745.099,
-"sbc": 295.436
+"sbc": 274.75
 },
 "prov": {
 "equity": [
@@ -1897,29 +1891,36 @@
 "dilSh": [
 {
 "c": "WeightedAverageNumberOfDilutedSharesOutstanding",
-"acc": "0001535527-25-000033",
-"filed": "2025-12-03"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "pretax": [
 {
 "c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
-"acc": "0001535527-25-000033",
-"filed": "2025-12-03"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "tax": [
 {
 "c": "IncomeTaxExpenseBenefit",
-"acc": "0001535527-25-000033",
-"filed": "2025-12-03"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "cash": [
 {
 "c": "CashAndCashEquivalentsAtCarryingValue",
-"acc": "0001535527-25-000033",
-"filed": "2025-12-03"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "debt": [
@@ -1932,32 +1933,30 @@
 "sbc": [
 {
 "c": "ShareBasedCompensation",
-"acc": "0001535527-25-000033",
-"filed": "2025-12-03"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ]
 },
-"why": {
-"buyback": "讀不到單季值"
-}
+"why": {}
 },
 {
 "q": "4Q26",
 "end": "2026-01-31",
 "vals": {
 "equity": 4428.39,
-"pretax": 57.84,
+"pretax": 37.154,
 "tax": -3.621,
 "cash": 5230.125,
 "debt": 745.471,
-"sbc": 273.951
+"sbc": 294.637
 },
 "prov": {
 "equity": [
 {
 "c": "StockholdersEquity",
-"acc": "0001535527-26-000031",
-"filed": "2026-08-27"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "pretax": [
@@ -1977,15 +1976,15 @@
 "cash": [
 {
 "c": "CashAndCashEquivalentsAtCarryingValue",
-"acc": "0001535527-26-000031",
-"filed": "2026-08-27"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "debt": [
 {
 "c": "LongTermDebtNoncurrent",
-"acc": "0001535527-26-000031",
-"filed": "2026-08-27"
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ],
 "sbc": [
@@ -1999,8 +1998,7 @@
 "why": {
 "shOut": "缺 CommonStockSharesOutstanding",
 "dilSh": "讀不到單季值",
-"buyback": "讀不到單季值",
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"buyback": "讀不到單季值"
 }
 },
 {
