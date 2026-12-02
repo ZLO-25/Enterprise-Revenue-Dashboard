@@ -1,6 +1,6 @@
 {
 "code": "crwd",
-"fetched": "2026-12-02T00:23Z",
+"fetched": "2026-12-02T00:26Z",
 "splits": [
 [
 "2026-07-02",
@@ -2158,6 +2158,87 @@
 "c": "ShareBasedCompensation",
 "acc": "0001535527-26-000031",
 "filed": "2026-08-27"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q27",
+"end": "2026-10-31",
+"vals": {
+"equity": 5912.138,
+"shOut": 1030.597,
+"dilSh": 1052.189,
+"pretax": 41.728,
+"tax": 17.295,
+"buyback": 0.0,
+"cash": 5366.651,
+"debt": 746.588,
+"sbc": 350.095
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"debt": [
+{
+"c": "LongTermDebtNoncurrent",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001535527-26-000038",
+"filed": "2026-11-23"
 }
 ]
 },
