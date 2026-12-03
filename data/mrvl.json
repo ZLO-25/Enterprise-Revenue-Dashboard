@@ -2248,9 +2248,9 @@
  },
  "summary": {
   "q": "3Q27",
-  "status": "flash",
+  "status": "final",
   "flashDate": "2026-12-02",
-  "finalDate": null,
+  "finalDate": "2026-12-03",
   "headline": {
    "t": "3Q27 營收 31.55 億美元、年增 52%，資料中心 26.5 億美元（年增 75%）占 84%；GAAP 營業利益率 20.4%、稀釋 EPS 0.75 美元。4Q27 營收財測 39 億美元 ±5%，公司說資料中心年增會超過一倍。",
    "tag": "w",
@@ -2301,11 +2301,106 @@
       "n": "3Q27 財報新聞稿（2026-12-01）",
       "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm"
      }
+    },
+    {
+     "t": "口頭：4Q27 非 GAAP 毛利率 59%–60%、非 GAAP 營業費用約 7.6 億美元（集中在投片與量產前費用）；FY2028 非 GAAP EPS「接近 9 美元」，營業利益率逐季上升。",
+     "tag": "o",
+     "src": {
+      "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+      "speaker": "Matt Murphy（董事長兼執行長）"
+     }
     }
    ]
   },
-  "mgmt": [],
-  "qa": [],
+  "mgmt": [
+   {
+    "t": "資料中心 3Q27 營收 26.5 億美元、季增 22%、年增 75%；FY2027 資料中心成長上修到接近 65%（原約 60%），4Q27 資料中心預期季增接近 30%、年增超過一倍。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "FY2028 總營收展望上修到「超過 220 億美元」（年增 80% 以上；投資人日原本 180 億、後來 200 億），資料中心營收預期成長 100%。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "客製晶片（XPU）：FY2028 預期成長超過一倍，FY2029 再成長超過兩倍到 120 億美元以上；新的一級客戶 XPU 案明年開始有營收、下半年量產。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "光通訊：scale-up 光學 FY2028 年底年化營收超過 10 億美元、FY2029 到「數十億」；scale-out 互連 FY2027 約翻倍、FY2028 類似。他說 scale-up 網路從銅線換成光纖「正在發生」。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "交換器：scale-out 交換器 FY2027 超過一倍、FY2028 再超過一倍，scale-up 交換器 FY2028 明顯超過 10 億美元；客戶已轉向乙太網路。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "Lumentum 合併：完成約一年後成本綜效每年超過 10 億美元，FY2031 營收綜效約 110 億美元、合併後非 GAAP 營業利益率目標 50% 以上，預計 2027 年底前完成。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy（董事長兼執行長）"
+    }
+   }
+  ],
+  "qa": [
+   {
+    "q": "Ben Reitzes（Melius）：FY2028 上修之後，2028 日曆年（FY2029）以後靠什麼成長？",
+    "a": "Murphy：投資人日的框架已假設雲端大廠資本支出成長放緩到約 15%–20%；公司自己的動能是明年再一顆 XPU 量產、XPU 周邊晶片放量，以及 scale-up 光學從 0 到年化 10 億美元。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy"
+    }
+   },
+   {
+    "q": "Srini Pajjuri（RBC）：這次上修是不是因為供應變寬鬆？",
+    "a": "Murphy：產能「仍然很緊」，沒有根本改善；上修來自和供應商的合作與預付款。合併 Lumentum 後 2027 日曆年預估營收約 330 億美元（上次說法約 260 億）。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy"
+    }
+   },
+   {
+    "q": "Vivek Arya（BofA）：雲端大廠已能自己整合晶片與光學，Lumentum 交易值得冒險嗎？",
+    "a": "Murphy：scale-up 光學還在「第一局」，客戶仍需要供應商整合；邁威爾類比電路和 Lumentum 雷射可以一起設計，成本綜效只會愈來愈大。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-12-01 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/12/02/marvell-mrvl-q3-2027-earnings-call-transcript/",
+     "speaker": "Matt Murphy"
+    }
+   }
+  ],
   "risks": [
    {
     "t": "成長更集中在資料中心（3Q27 占 84%，通訊與其他年減 9%）：大型雲端客戶的資本支出一旦放緩或轉單，營收會很敏感。",
@@ -2320,11 +2415,8 @@
     "tag": "v"
    }
   ],
-  "next": "4Q27（約 3 月初公布）看三件事：營收是否落在 37.05–40.95 億美元、資料中心是否真的年增一倍、Lumentum 交易的審查進度。",
-  "pending": [
-   "電話會議重點待補完",
-   "待確認：逐字稿尚未取得"
-  ]
+  "next": "4Q27（約 3 月初公布）看三件事：營收是否落在 37.05–40.95 億美元、資料中心是否真的年增一倍、FY2028 超過 220 億美元的展望與 Lumentum 交易審查進度。",
+  "pending": []
  },
  "story": {
   "t": "資料中心客製晶片與光通訊",

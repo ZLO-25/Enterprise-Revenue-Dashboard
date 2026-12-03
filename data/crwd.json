@@ -1298,9 +1298,9 @@
  ],
  "summary": {
   "q": "3Q27",
-  "status": "flash",
+  "status": "final",
   "flashDate": "2026-12-02",
-  "finalDate": null,
+  "finalDate": "2026-12-03",
   "headline": {
    "t": "3Q27 營收 15.83 億美元、年增 28%，高於公司財測上緣（15.29 億）；期末 ARR 62.6 億美元、年增 27%（連續第五季加速）。同日宣布以全股票收購 Zscaler（約 439 億美元），並上修全年財測。",
    "tag": "w",
@@ -1368,8 +1368,85 @@
     }
    ]
   },
-  "mgmt": [],
-  "qa": [],
+  "mgmt": [
+   {
+    "t": "本季淨新增 ARR 4.19 億美元、年增 58%；期末 ARR 62.6 億美元、年增 27%；訂閱毛利率 82.2%、提高 1.6 個百分點。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "George Kurtz（創辦人兼執行長）"
+    }
+   },
+   {
+    "t": "非 GAAP 營業利益 4.05 億美元（營收的 26%，年增 53%）；自由現金流 4.74 億美元（營收的 30%，年增 60%）。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "George Kurtz（創辦人兼執行長）"
+    }
+   },
+   {
+    "t": "Falcon Flex（彈性訂閱）期末 ARR 27.9 億美元、年增 100%；本季新增超過 1,100 個 Flex 客戶、累計超過 4,000 個，轉換後 ARR 平均增加 40% 以上，近 900 個客戶已再次加購。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "George Kurtz（創辦人兼執行長）"
+    }
+   },
+   {
+    "t": "Falcon Guardian 期末 ARR 季增超過一倍、季後突破 1 億美元；雲端安全期末 ARR 超過 10 億美元。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "George Kurtz（創辦人兼執行長）"
+    }
+   },
+   {
+    "t": "全年淨新增 ARR 成長財測中點上調到 45%；這份財測不含已宣布的 Zscaler 收購。合併 Zscaler（期末 ARR 39 億美元）後將以超過 100 億美元期末 ARR 開始新階段。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "George Kurtz（創辦人兼執行長）"
+    }
+   }
+  ],
+  "qa": [
+   {
+    "q": "Saket Kalia（Barclays）：為什麼是現在、為什麼是 Zscaler？",
+    "a": "Kurtz：客戶要用更低成本在一個大平台上得到更好的結果；Zscaler 的網路資料可以餵給 CrowdStrike 的 AI 模型。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "George Kurtz"
+    }
+   },
+   {
+    "q": "Ittai Kidron（Oppenheimer）：營收綜效怎麼來、怎麼衡量？",
+    "a": "Podbere：交易完成後 30 個月內累積到年化約 10 億美元營收綜效，靠交叉銷售、把 Zscaler 產品放進 Falcon Flex、打包託管偵測服務。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "Burt Podbere（CFO）"
+    }
+   },
+   {
+    "q": "Jonathan Ho（William Blair）：5 億美元成本綜效怎麼做到、最大風險是什麼？",
+    "a": "Podbere：完成後 18–24 個月達到年化約 5 億美元，來自資料中心基礎設施與供應商、營運效率；Kurtz 說重點是人、客戶與整合，承認「後面有很多辛苦的工作」。",
+    "tag": "o",
+    "src": {
+     "n": "3Q27 電話會議逐字稿（Motley Fool，2026-11-23 會議）",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/24/crowdstrike-crwd-q3-2027-earnings-call-transcript/",
+     "speaker": "Burt Podbere（CFO）、George Kurtz"
+    }
+   }
+  ],
   "risks": [
    {
     "t": "Zscaler 全股票收購（約 439 億美元）會大幅增加股數；交易完成前要看股東會與主管機關核准，完成後要看整合與每股數字是否真的變好。",
@@ -1385,10 +1462,7 @@
    }
   ],
   "next": "4Q27（約 3 月初公布）看三件事：營收是否落在 16.38–16.44 億美元、期末 ARR 能否達到 67 億美元、Zscaler 交易進度與股數變化。",
-  "pending": [
-   "電話會議重點待補完（電話會議改在 2026-11-23 美東上午 8 點舉行）",
-   "待確認：逐字稿尚未取得"
-  ]
+  "pending": []
  },
  "story": {
   "t": "Falcon 平台與 ARR",
