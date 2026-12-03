@@ -1,7 +1,7 @@
 {
  "version": 1,
- "lastRun": "2026-12-02",
- "lastSuccess": "2026-12-02",
+ "lastRun": "2026-12-03",
+ "lastSuccess": "2026-12-03",
  "companies": {
   "nvda": {
    "state": "completed",
@@ -9,20 +9,6 @@
    "tries": 0,
    "since": "2026-11-18",
    "flashDate": "2026-11-18"
-  },
-  "crwd": {
-   "state": "completed",
-   "target": "3Q27",
-   "tries": 0,
-   "since": "2026-12-02",
-   "flashDate": "2026-12-02"
-  },
-  "mrvl": {
-   "state": "completed",
-   "target": "3Q27",
-   "tries": 0,
-   "since": "2026-12-02",
-   "flashDate": "2026-12-02"
   }
  },
  "fired": {
