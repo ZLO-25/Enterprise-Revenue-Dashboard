@@ -2073,7 +2073,8 @@
  "extra": null,
  "categories": {
   "split": "股票分割",
-  "arch": "AI 晶片世代"
+  "arch": "AI 晶片世代",
+  "reg": "監管與內控"
  },
  "milestones": [
   {
@@ -2165,6 +2166,13 @@
    "cat": "mgmt",
    "t": "黃仁勳辭去總裁、執行長與董事職務，CFO Colette Kress 暫代執行長，董事會不打算讓他回任（董事長於 3Q27 電話會議說明）",
    "src": "https://www.fool.com/earnings/call-transcripts/2026/11/18/nvidia-nvda-q3-2027-earnings-call-transcript/",
+   "st": "p"
+  },
+  {
+   "d": "2026-12-04",
+   "cat": "reg",
+   "t": "向 SEC 申報 NT 10-Q：3Q27（10/25 結束）季報延後申報，原因是董事會調查仍在進行，且發現財務報告內部控制有重大缺失（material weaknesses）；公司表示會在延長期限內申報",
+   "src": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
    "st": "p"
   }
  ],

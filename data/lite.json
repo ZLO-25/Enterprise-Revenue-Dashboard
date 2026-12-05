@@ -1428,6 +1428,13 @@
    "t": "從 JDSU 分拆，在 Nasdaq 掛牌（LITE）；1Q16 是分拆後第一季",
    "src": "https://www.sec.gov/Archives/edgar/data/1633978/000162828015008606/lite_ex991.htm",
    "st": "p"
+  },
+  {
+   "d": "2026-12-01",
+   "cat": "ma",
+   "t": "Marvell 全股票收購案進度：Marvell 遞交 S-4（合併登記與股東會委託書），目標在 2027 年底前完成交易（需雙方股東會與主管機關核准）",
+   "src": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm",
+   "st": "p"
   }
  ],
  "story": {
