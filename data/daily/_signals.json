@@ -2,7 +2,7 @@
  "version": 1,
  "note": "估值訊號狀態與事件（tools/signals.py 寫；提醒，不是買賣建議）",
  "state": {
-  "tsmc.pe": "normal",
+  "tsmc.pe": "cheap",
   "pltr.pe": "rich",
   "nvda.pe": "cheap",
   "anet.pe": "rich",
@@ -311,6 +311,16 @@
    "kind": "back",
    "now": 40.5,
    "thr": 37,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-07",
+   "code": "tsmc",
+   "k": "pe",
+   "name": "本益比",
+   "kind": "cheap",
+   "now": 21.8,
+   "thr": 27,
    "op": "<="
   }
  ]
