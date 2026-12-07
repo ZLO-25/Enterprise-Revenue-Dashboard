@@ -13,7 +13,7 @@
   "aapl.pe": "rich",
   "meta.pe": "normal",
   "avgo.pe": "normal",
-  "mrvl.evS": "normal",
+  "mrvl.evS": "cheap",
   "amd.evS": "rich",
   "panw.evS": "rich",
   "gev.evS": "cheap",
@@ -321,6 +321,16 @@
    "kind": "cheap",
    "now": 21.8,
    "thr": 27,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-07",
+   "code": "mrvl",
+   "k": "evS",
+   "name": "EV/Sales",
+   "kind": "cheap",
+   "now": 12.31,
+   "thr": 14.5,
    "op": "<="
   }
  ]
