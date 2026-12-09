@@ -56,6 +56,20 @@
    "revHigh": 64834000000.0,
    "revN": 33,
    "cur": "USD"
+  },
+  {
+   "date": "2026-12-09",
+   "period": "1Q27",
+   "epsAvg": 38.26467,
+   "epsLow": 37.68,
+   "epsHigh": 40.2,
+   "epsN": 29,
+   "epsBasis": "normalized",
+   "revAvg": 61916689830.0,
+   "revLow": 59678000000.0,
+   "revHigh": 64834000000.0,
+   "revN": 33,
+   "cur": "USD"
   }
  ]
 }
