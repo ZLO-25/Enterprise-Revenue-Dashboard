@@ -1,6 +1,6 @@
 {
  "code": "nvda",
- "fetched": "2026-12-09T13:05Z",
+ "fetched": "2026-12-10T11:23Z",
  "quarters": [
   {
    "q": "1Q27",
@@ -128,9 +128,65 @@
   },
   {
    "q": "3Q27",
-   "end": null,
-   "rows": {},
-   "why": "SEC XBRL 還沒有這一季（10-Q／10-K 尚未申報，或淨利對不上）"
+   "end": "2026-10-25",
+   "rows": {
+    "rev": {
+     "ours": 115844.0,
+     "sec": 115844.0,
+     "c": "Revenues",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    },
+    "gp": {
+     "ours": 86676.0,
+     "sec": 86676.0,
+     "c": "GrossProfit",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    },
+    "opInc": {
+     "ours": 77520.0,
+     "sec": 77520.0,
+     "c": "OperatingIncomeLoss",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    },
+    "ni": {
+     "ours": 65287.0,
+     "sec": 65287.0,
+     "c": "NetIncomeLoss",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    },
+    "eps": {
+     "ours": 2.7,
+     "sec": 2.7,
+     "c": "EarningsPerShareDiluted",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    },
+    "ocf": {
+     "ours": 48253.0,
+     "sec": 48254.0,
+     "c": "NetCashProvidedByUsedInOperatingActivities",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    },
+    "capex": {
+     "ours": 4422.0,
+     "sec": 4422.0,
+     "c": "PaymentsToAcquireProductiveAssets",
+     "acc": "0001045810-26-000101",
+     "filed": "2026-12-09",
+     "ok": true
+    }
+   }
   }
  ]
 }

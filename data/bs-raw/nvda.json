@@ -1,6 +1,6 @@
 {
 "code": "nvda",
-"fetched": "2026-12-09T13:05Z",
+"fetched": "2026-12-10T11:23Z",
 "splits": [
 [
 "2000-06-27",
@@ -5513,8 +5513,8 @@
 "equity": [
 {
 "c": "StockholdersEquity",
-"acc": "0001045810-26-000075",
-"filed": "2026-08-26"
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
 }
 ],
 "shOut": [
@@ -5583,12 +5583,89 @@
 },
 {
 "q": "3Q27",
-"end": null,
-"vals": {},
-"prov": {},
-"why": {
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"end": "2026-10-25",
+"vals": {
+"equity": 266666.0,
+"shOut": 24000.0,
+"dilSh": 24186.0,
+"pretax": 79017.0,
+"tax": 13730.0,
+"buyback": 22122.0,
+"cash": 53512.0,
+"debt": 32371.0,
+"sbc": 2088.0
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
 }
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+},
+{
+"c": "DebtSecuritiesCurrent",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"debt": [
+{
+"c": "LongTermDebt",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001045810-26-000101",
+"filed": "2026-12-09"
+}
+]
+},
+"why": {}
 }
 ],
 "recentOnly": 3
