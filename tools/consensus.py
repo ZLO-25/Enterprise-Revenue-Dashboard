@@ -46,6 +46,11 @@ def num(v):
         return None
 
 
+def has_today(cur, target, t):
+    """今天（台北日期）這一季的快照是否已經存在（例如每日準備稍早已經拍過）。"""
+    return any(x.get("date") == t.isoformat() and x.get("period") == target for x in (cur or {}).get("snapshots", []))
+
+
 def snap(c, target, t):
     import yfinance as yf
     tk = yf.Ticker(c["price"]["yahoo"])
@@ -89,18 +94,25 @@ def main():
         target = next_q(last["q"])
         s, why = None, None
         for i in range(3):
+            # 抓不到（例外）或抓到空的（Yahoo 擋 crumb 時 yfinance 不丟例外、只回空表）都要重試
             try:
                 s, why = snap(c, target, t)
-                break
             except Exception as ex:  # noqa
-                why = repr(ex)[:120]
+                s, why = None, repr(ex)[:120]
+            if s and not (s["epsAvg"] is None and s["revAvg"] is None):
+                break
+            if i < 2:
                 time.sleep(5 * (i + 1))
+        path = os.path.join(ROOT, "data", "consensus", c["code"] + ".json")
+        cur = jload("data", "consensus", c["code"] + ".json", default={"code": c["code"], "snapshots": []})
         if not s or (s["epsAvg"] is None and s["revAvg"] is None):
+            if has_today(cur, target, t):
+                # 每日準備（daily-prep）稍早已拍過今天這張：這次抓不到只是少更新一次，不算失敗、不亮紅燈
+                print(c["code"], "這次抓不到（", why or "兩個預估都空", "），但今天稍早已有快照 → 保留那張，不算失敗")
+                continue
             print(c["code"], "拍照失敗：", why or "兩個預估都空")
             bad += 1
             continue
-        path = os.path.join(ROOT, "data", "consensus", c["code"] + ".json")
-        cur = jload("data", "consensus", c["code"] + ".json", default={"code": c["code"], "snapshots": []})
         cur["snapshots"] = [x for x in cur["snapshots"] if not (x["date"] == s["date"] and x["period"] == s["period"])] + [s]
         cur["snapshots"].sort(key=lambda x: (x["period"], x["date"]))
         print(c["code"], target, f"公布日 {ev['date']}（{days} 天後）", "EPS", s["epsAvg"], s["epsBasis"], "營收", s["revAvg"])
