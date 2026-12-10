@@ -13,13 +13,13 @@
   "aapl.pe": "rich",
   "meta.pe": "normal",
   "avgo.pe": "normal",
-  "mrvl.evS": "normal",
+  "mrvl.evS": "cheap",
   "amd.evS": "rich",
   "panw.evS": "rich",
   "gev.evS": "cheap",
   "googl.evS": "normal",
   "csco.evS": "rich",
-  "asml.pe": "normal",
+  "asml.pe": "cheap",
   "allring.pe": "rich"
  },
  "events": [
@@ -341,6 +341,26 @@
    "kind": "back",
    "now": 12.91,
    "thr": 14.5,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-10",
+   "code": "mrvl",
+   "k": "evS",
+   "name": "EV/Sales",
+   "kind": "cheap",
+   "now": 12.19,
+   "thr": 14.5,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-10",
+   "code": "asml",
+   "k": "pe",
+   "name": "本益比（近四季 EPS）",
+   "kind": "cheap",
+   "now": 33.9,
+   "thr": 40,
    "op": "<="
   }
  ]
