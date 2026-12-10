@@ -196,6 +196,8 @@ tr:last-child td { border-bottom: 0; }
 td .y { display: block; font-size: 0.68rem; }
 td.tot { font-weight: 500; background: var(--wash); }
 .tbl-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+/* 篩選按鈕太多時（例如 NVDA 的事件類別）在手機上換行，不撐出橫向捲動 */
+.tbl-bar .seg { flex-wrap: wrap; max-width: 100%; }
 .btn { font: inherit; font-size: 0.82rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
 .btn:hover { background: var(--wash); }
 .copied { font-size: 0.8rem; color: var(--good-text); }
