@@ -16,6 +16,10 @@
    "tries": 0,
    "since": "2026-12-13",
    "flashDate": "2026-12-13"
+  },
+  "tsmc": {
+   "state": "waiting",
+   "tries": 0
   }
  },
  "fired": {
