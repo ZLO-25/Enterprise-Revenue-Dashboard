@@ -9,6 +9,13 @@
    "tries": 0,
    "since": "2026-11-18",
    "flashDate": "2026-11-18"
+  },
+  "avgo": {
+   "state": "flash",
+   "target": "4Q26",
+   "tries": 0,
+   "since": "2026-12-13",
+   "flashDate": "2026-12-13"
   }
  },
  "fired": {
