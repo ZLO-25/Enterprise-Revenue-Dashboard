@@ -93,7 +93,7 @@ FY2026 = 2025/11/3 ─ 2026/11/1
 ## 電話會議（逐字稿）來源
 
 - 官方：博通投資人關係網站只提供電話會議錄音重播（`https://investors.broadcom.com/`，事件頁例 `https://investors.broadcom.com/events/event-details/q4-2026-broadcom-earnings-conference-call`），**沒有官方逐字稿**。
-- 第三方逐字稿：尚未選定可用來源；選定後在 `summary.*.src.n` 註明網站名稱。讀不到就寫「待確認：逐字稿尚未取得」，不用新聞報導代替。
+- 第三方逐字稿：4Q26 起用 The Singju Post（例 `https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/`，全文一頁含問答；用 WebSearch「singjupost broadcom q? 20xx earnings call transcript」找），在 `summary.*.src.n` 註明網站名稱。讀不到就寫「待確認：逐字稿尚未取得」，不用新聞報導代替。
 - 公司有無非 GAAP EPS：**有**（新聞稿公布 Non-GAAP diluted EPS，例 3Q26 3.32 美元）。市場預期比較時 `cons.actualAlt` 填公司公布的非 GAAP EPS，`basis` 寫「調整後」。
 - 財測口徑：新聞稿給「下一季營收（約數）」＋一個非 GAAP 利潤率（多數季度是調整後 EBITDA ÷ 營收；3Q26 新聞稿寫的是非 GAAP 營業利益 ÷ 營收）。`guidance.items` 收營收（`lo = hi`）與那個利潤率，`note` 寫清楚是哪一種，不和本站 GAAP 數字直接比較。
 

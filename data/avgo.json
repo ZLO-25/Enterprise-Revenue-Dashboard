@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-13",
+ "asOf": "2026-12-15",
  "company": {
   "code": "avgo",
   "name": "博通",
@@ -1386,9 +1386,9 @@
  },
  "summary": {
   "q": "4Q26",
-  "status": "flash",
+  "status": "final",
   "flashDate": "2026-12-13",
-  "finalDate": null,
+  "finalDate": "2026-12-15",
   "headline": {
    "t": "4Q26 營收 354.4 億美元、年增 97%，高於公司給的約 348 億美元財測；GAAP 營業利益率 54.8% 創新高，AI 半導體營收 223 億美元、年增 245%，並給出 1Q27 營收約 387 億美元的財測。",
    "tag": "w",
@@ -1453,11 +1453,97 @@
       "n": "4Q26 財報新聞稿",
       "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm"
      }
+    },
+    {
+     "t": "口頭展望：需求仍然超過供應能力；2027–2028 年會預付晶圓與記憶體貨款，大部分由客戶訂金抵銷。",
+     "tag": "o",
+     "src": {
+      "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+      "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+      "speaker": "Hock Tan（總裁兼執行長）、Amie Thuener（財務長）"
+     }
     }
    ]
   },
-  "mgmt": [],
-  "qa": [],
+  "mgmt": [
+   {
+    "t": "AI 半導體 4Q26 營收 223 億美元、年增 245%，其中客製化 AI 晶片（XPU）年增 270%、約占 AI 營收 75%；非 AI 半導體 43 億美元、季增 3%。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Hock Tan（總裁兼執行長）"
+    }
+   },
+   {
+    "t": "FY2027 AI 營收展望從 1,150 億美元上修到 1,250 億美元；1Q27 AI 營收預期 260 億美元、年增 209%，軟體營收預期 86 億美元、年增 27%。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Hock Tan（總裁兼執行長）"
+    }
+   },
+   {
+    "t": "大量出貨的 XPU 客戶從 2024 年 1 家、2025 年 2 家、FY2026 3 家，到 FY2027 預期 4 家；2028 年預期至少 5 款新一代 XPU 出貨給 4 家客戶。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Hock Tan（總裁兼執行長）"
+    }
+   },
+   {
+    "t": "4Q26 非 GAAP 毛利率 73%、非 GAAP 營業利益率 66.4%（本站 GAAP 口徑是 67.7%、54.8%）；1Q27 非 GAAP 毛利率預期約 71%，原因是 XPU 比重與記憶體含量升高。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Amie Thuener（財務長）"
+    }
+   },
+   {
+    "t": "4Q26 自由現金流 133 億美元（約營收 38%）；FY2027 預估全年股利 2.88 美元，加回購預計 2027 年回饋股東約 340 億美元；殘值保證（替客戶的租賃設備擔保）11/1 餘額 15 億美元，2027 年底的數字逐字稿標了（sic），待確認。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Amie Thuener（財務長）"
+    }
+   }
+  ],
+  "qa": [
+   {
+    "q": "Joseph Moore（Morgan Stanley）：2028 年的成長預測有多大把握？政治、融資、土地電力都有風險。",
+    "a": "Hock Tan：2028 年約 40 個資料中心場址多數已確定，公司自己打折估「大約 60%」會在當年部署。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Hock Tan"
+    }
+   },
+   {
+    "q": "Ben Reitzes（Melius）：毛利率約 71% 會不會繼續往下？營業利益率守得住 66% 嗎？",
+    "a": "Hock Tan：不要假設毛利率不變，它會隨新一代 XPU 變動，所以財測只給下一季；每顆 XPU 價值變高可以抵銷一部分。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Hock Tan"
+    }
+   },
+   {
+    "q": "Vivek Arya（BofA）：還支持 FY2028 AI 營收 2,300 億美元、EPS 30 美元的說法嗎？",
+    "a": "Hock Tan：沒有重申這兩個數字，只說「動能很強」；只有 2 家客戶有殘值保證支持，並提到 Anthropic 上市有幫助。",
+    "tag": "o",
+    "src": {
+     "n": "4Q26 電話會議逐字稿（The Singju Post，2026-12-09 會議）",
+     "url": "https://singjupost.com/broadcom-q4-2026-earnings-call-transcript/",
+     "speaker": "Hock Tan"
+    }
+   }
+  ],
   "risks": [
    {
     "t": "GAAP 毛利率 67.7% 比上季 69.1% 再降 1.4 個百分點：AI 晶片比重升高拉低毛利率，這個趨勢會不會停要看接下來幾季。",
@@ -1470,12 +1556,14 @@
    {
     "t": "成長集中在少數超大型雲端客戶的 AI 客製化晶片，客戶資本支出一放緩，營收會很敏感。",
     "tag": "v"
+   },
+   {
+    "t": "公司開始替 2 家客戶提供融資與殘值保證，2027 年底的金額逐字稿有疑義（待確認，等 10-K）；AI 客戶的財務狀況開始直接影響博通。",
+    "tag": "v"
    }
   ],
   "next": "1Q27（約 3 月上旬公布）看三件事：營收是否達到約 387 億美元的財測、GAAP 毛利率是否止跌、應收帳款與存貨增速是否回到跟營收同步。",
-  "pending": [
-   "電話會議重點待補完"
-  ]
+  "pending": []
  },
  "story": {
   "t": "AI 客製晶片（XPU）與 AI 網路",
