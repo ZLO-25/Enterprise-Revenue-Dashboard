@@ -1,6 +1,6 @@
 {
  "code": "avgo",
- "fetched": "2026-12-16T12:40Z",
+ "fetched": "2026-12-17T03:23Z",
  "quarters": [
   {
    "q": "2Q26",
@@ -124,9 +124,61 @@
   },
   {
    "q": "4Q26",
-   "end": null,
-   "rows": {},
-   "why": "SEC XBRL 還沒有這一季（10-Q／10-K 尚未申報，或淨利對不上）"
+   "end": "2026-11-01",
+   "rows": {
+    "rev": {
+     "ours": 35442,
+     "sec": 35442.0,
+     "c": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "acc": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "ok": true
+    },
+    "gp": {
+     "ours": 23985,
+     "sec": 23985.0,
+     "c": "GrossProfit",
+     "acc": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "ok": true
+    },
+    "opInc": {
+     "ours": 19436,
+     "sec": 19436.0,
+     "c": "OperatingIncomeLoss",
+     "acc": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "ok": true
+    },
+    "ni": {
+     "ours": 15719,
+     "sec": null,
+     "ok": null,
+     "why": "讀不到單季值"
+    },
+    "eps": {
+     "ours": 3.22,
+     "sec": null,
+     "ok": null,
+     "why": "讀不到單季值"
+    },
+    "ocf": {
+     "ours": 14289,
+     "sec": 14289.0,
+     "c": "NetCashProvidedByUsedInOperatingActivities",
+     "acc": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "ok": true
+    },
+    "capex": {
+     "ours": 945,
+     "sec": 945.0,
+     "c": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "acc": "0001730168-26-000094",
+     "filed": "2026-12-16",
+     "ok": true
+    }
+   }
   }
  ]
 }

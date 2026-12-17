@@ -1,6 +1,6 @@
 {
 "code": "avgo",
-"fetched": "2026-12-16T12:40Z",
+"fetched": "2026-12-17T03:23Z",
 "splits": [],
 "niCand": {
 "2017-01-29": 239.0,
@@ -665,12 +665,20 @@
 },
 {
 "q": "4Q26",
-"end": null,
-"vals": {},
-"prov": {},
-"why": {
-"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+"end": "2026-11-01",
+"vals": {
+"sbc": 2041.0
+},
+"prov": {
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001730168-26-000094",
+"filed": "2026-12-16"
 }
+]
+},
+"why": {}
 }
 ],
 "recentOnly": 3
