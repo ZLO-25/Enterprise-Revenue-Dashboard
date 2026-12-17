@@ -6,7 +6,7 @@
   "pltr.pe": "rich",
   "nvda.pe": "cheap",
   "anet.pe": "rich",
-  "delta.pe": "normal",
+  "delta.pe": "rich",
   "msft.pe": "cheap",
   "mu.evS": "normal",
   "amzn.pe": "cheap",
@@ -411,6 +411,16 @@
    "kind": "back",
    "now": 13.35,
    "thr": 14.5,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-17",
+   "code": "delta",
+   "k": "pe",
+   "name": "本益比",
+   "kind": "rich",
+   "now": 31.1,
+   "thr": 26,
    "op": "<="
   }
  ]
