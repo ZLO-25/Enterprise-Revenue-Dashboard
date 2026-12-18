@@ -8,7 +8,7 @@
   "anet.pe": "rich",
   "delta.pe": "rich",
   "msft.pe": "cheap",
-  "mu.evS": "normal",
+  "mu.evS": "rich",
   "amzn.pe": "cheap",
   "aapl.pe": "rich",
   "meta.pe": "normal",
@@ -421,6 +421,16 @@
    "kind": "rich",
    "now": 31.1,
    "thr": 26,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-17",
+   "code": "mu",
+   "k": "evS",
+   "name": "EV/Sales",
+   "kind": "rich",
+   "now": 6.77,
+   "thr": 5.7,
    "op": "<="
   }
  ]
