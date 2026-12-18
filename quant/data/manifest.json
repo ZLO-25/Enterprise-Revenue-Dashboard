@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 02:38 UTC",
+ "updated": "2026-12-18 01:37 UTC",
  "source": "Yahoo Finance（透過 yfinance，Adj Close 還原權息價）",
  "groups": [
   {
@@ -11,8 +11,8 @@
      "note": "價格指數，不含股息；歷史可回溯到 1927 年，適合看 1929 大蕭條等早期事件",
      "file": "prices/_GSPC.json",
      "currency": "USD",
-     "start": "1928-01-11",
-     "end": "2026-12-16",
+     "start": "1928-01-12",
+     "end": "2026-12-17",
      "rows": 24851
     },
     {
@@ -22,8 +22,8 @@
      "file": "prices/_IXIC.json",
      "currency": "USD",
      "start": "1971-02-05",
-     "end": "2026-12-16",
-     "rows": 14084
+     "end": "2026-12-17",
+     "rows": 14085
     },
     {
      "symbol": "SPY",
@@ -182,8 +182,8 @@
      "file": "prices/0050.TW.json",
      "currency": "TWD",
      "start": "2009-01-02",
-     "end": "2026-12-17",
-     "rows": 4395
+     "end": "2026-12-18",
+     "rows": 4396
     },
     {
      "symbol": "006208.TW",
@@ -192,8 +192,8 @@
      "file": "prices/006208.TW.json",
      "currency": "TWD",
      "start": "2012-06-22",
-     "end": "2026-12-17",
-     "rows": 3535
+     "end": "2026-12-18",
+     "rows": 3536
     },
     {
      "symbol": "^TWII",
@@ -202,7 +202,7 @@
      "file": "prices/_TWII.json",
      "currency": "TWD",
      "start": "1997-07-02",
-     "end": "2026-12-17",
+     "end": "2026-12-18",
      "rows": 7220
     },
     {
@@ -212,8 +212,8 @@
      "file": "prices/2330.TW.json",
      "currency": "TWD",
      "start": "2000-01-04",
-     "end": "2026-12-17",
-     "rows": 6702
+     "end": "2026-12-18",
+     "rows": 6703
     },
     {
      "symbol": "2317.TW",
@@ -222,8 +222,8 @@
      "file": "prices/2317.TW.json",
      "currency": "TWD",
      "start": "1993-01-05",
-     "end": "2026-12-17",
-     "rows": 8527
+     "end": "2026-12-18",
+     "rows": 8528
     },
     {
      "symbol": "2454.TW",
@@ -232,8 +232,8 @@
      "file": "prices/2454.TW.json",
      "currency": "TWD",
      "start": "2001-07-23",
-     "end": "2026-12-17",
-     "rows": 6298
+     "end": "2026-12-18",
+     "rows": 6299
     },
     {
      "symbol": "00631L.TW",
@@ -242,8 +242,8 @@
      "file": "prices/00631L.TW.json",
      "currency": "TWD",
      "start": "2014-10-23",
-     "end": "2026-12-17",
-     "rows": 2963
+     "end": "2026-12-18",
+     "rows": 2964
     },
     {
      "symbol": "2327.TW",
@@ -252,8 +252,8 @@
      "file": "prices/2327.TW.json",
      "currency": "TWD",
      "start": "2000-01-04",
-     "end": "2026-12-17",
-     "rows": 6702
+     "end": "2026-12-18",
+     "rows": 6703
     }
    ]
   },
@@ -277,7 +277,7 @@
      "file": "prices/2800.HK.json",
      "currency": "HKD",
      "start": "2008-01-02",
-     "end": "2026-12-17",
+     "end": "2026-12-16",
      "rows": 4672
     }
    ]
@@ -495,8 +495,8 @@
      "file": "prices/BTC-USD.json",
      "currency": "USD",
      "start": "2014-09-17",
-     "end": "2026-12-17",
-     "rows": 4474
+     "end": "2026-12-18",
+     "rows": 4475
     },
     {
      "symbol": "ETH-USD",
@@ -505,8 +505,8 @@
      "file": "prices/ETH-USD.json",
      "currency": "USD",
      "start": "2017-11-09",
-     "end": "2026-12-17",
-     "rows": 3325
+     "end": "2026-12-18",
+     "rows": 3326
     }
    ]
   },
@@ -546,8 +546,8 @@
      "file": "prices/005930.KS.json",
      "currency": "KRW",
      "start": "2000-01-04",
-     "end": "2026-12-17",
-     "rows": 6738
+     "end": "2026-12-18",
+     "rows": 6739
     },
     {
      "symbol": "2308.TW",
@@ -555,8 +555,8 @@
      "file": "prices/2308.TW.json",
      "currency": "TWD",
      "start": "2000-01-04",
-     "end": "2026-12-17",
-     "rows": 6702
+     "end": "2026-12-18",
+     "rows": 6703
     },
     {
      "symbol": "MU",
@@ -645,8 +645,8 @@
      "file": "prices/ASML.AS.json",
      "currency": "EUR",
      "start": "1998-07-20",
-     "end": "2026-12-15",
-     "rows": 7311
+     "end": "2026-12-16",
+     "rows": 7312
     },
     {
      "symbol": "6187.TWO",
@@ -654,8 +654,8 @@
      "file": "prices/6187.TWO.json",
      "currency": "TWD",
      "start": "2007-12-31",
-     "end": "2026-12-17",
-     "rows": 4646
+     "end": "2026-12-18",
+     "rows": 4647
     }
    ]
   }
