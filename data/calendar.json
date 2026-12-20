@@ -13,6 +13,13 @@
   "tsmc": {
    "state": "waiting",
    "tries": 0
+  },
+  "mu": {
+   "state": "flash",
+   "target": "1Q27",
+   "tries": 0,
+   "since": "2026-12-20",
+   "flashDate": "2026-12-20"
   }
  },
  "fired": {
