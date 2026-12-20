@@ -3,13 +3,6 @@
  "lastRun": "2026-12-15",
  "lastSuccess": "2026-12-15",
  "companies": {
-  "avgo": {
-   "state": "completed",
-   "target": "4Q26",
-   "tries": 0,
-   "since": "2026-12-13",
-   "flashDate": "2026-12-13"
-  },
   "tsmc": {
    "state": "waiting",
    "tries": 0
