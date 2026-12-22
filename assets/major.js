@@ -34,11 +34,13 @@ const MAJOR = (() => {
     if (!L.length && !big) return '';
     const after = A ? L.filter(e => e.date > A.date).length : 0;
     const warn = A && (after || big);
-    const li = L.map(e => `<li><b>${md(e.date)}</b> ${esc(story(e, ms) || title(e))} <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.form)} 原文</a></li>`);
+    const row = (e) => `<li><b>${md(e.date)}</b> ${esc(story(e, ms) || title(e))} <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.form)} 原文</a></li>`;
+    const li = (warn ? L.filter(e => e.date > A.date) : L).map(row), before = warn ? L.filter(e => e.date <= A.date).map(row) : [];
     if (big) li.push(`<li><b>股價</b> 分析日（${md(A.date)}）之後${move > 0 ? '漲' : '跌'} ${Math.abs(move).toFixed(0)}%（${px.then} → ${px.now}，${md(px.d)} 收盤），分析裡的本益比已經不是現在的本益比</li>`);
     return `<h3>${L.length ? '重大申報' : '分析之後的變化'} <span class="src-tag src-w" title="申報文件或公司公告">書面</span></h3>
       ${warn ? `<p class="mj-warn">下面的分析是 ${md(A.date)} 寫的，之後又發生了這些事，結論可能過時：</p>` : ''}
       <ul class="sum-list">${li.join('')}</ul>
+      ${before.length ? `<p class="mj-old">分析之前就有的：</p><ul class="sum-list">${before.join('')}</ul>` : ''}
       ${L.length ? '<p class="note">最近 60 天向美國證管會（SEC）申報的執行長／財務長異動、換會計師、延後申報、內控無效等事件。這是提醒，不是買賣建議。</p>' : ''}`;
   }
 
@@ -52,6 +54,7 @@ const MAJOR = (() => {
     let list = D.major || [], px = at && last ? { then: at.c, now: last.c, d: last.d } : null;
     const paint = () => { const h = html(list, D.milestones, D.analysis, px, today); el.innerHTML = h; el.hidden = !h; };
     paint();
+    setTimeout(() => { if (el.previousElementSibling !== head) head.after(el); }, 0);   // 「今日股價」區塊比較晚插入，也放在標題後面：把提醒移回最上面
     const to = () => { if (location.hash === '#major' && !el.hidden) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); };
     to();
     if (!window.fetch) return;

@@ -31,6 +31,7 @@ test('個股頁：分析寫完之後才發生的事、股價變動 20% 以上，
   const h = M.html(L, MS, { date: '2026-11-20' }, { then: 180, now: 141.44, d: '2026-12-21' }, T);
   assert.match(h, /11\/20 寫的.*結論可能過時/s);
   assert.match(h, /跌 21%/);
+  assert.ok(h.indexOf('內部控制') < h.indexOf('分析之前就有的') && h.indexOf('分析之前就有的') < h.indexOf('黃仁勳'));   // 分析之前的事分開列
   assert.doesNotMatch(M.html(L, MS, { date: '2026-12-20' }, { then: 100, now: 119, d: '2026-12-21' }, T), /結論可能過時/);
 });
 
