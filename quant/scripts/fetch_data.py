@@ -26,6 +26,7 @@ TICKERS_FILE = QUANT / "tickers.json"
 ROOT = QUANT  # 下面的 ROOT / "data" / … 都會落在 quant/data/
 OUT_DIR = ROOT / "data" / "prices"
 MANIFEST = ROOT / "data" / "manifest.json"
+PRICE_FIXES = ROOT / "config" / "price-fixes.json"   # 用另一個來源對過的 Yahoo 錯誤（只有非台股；台股用下面的漲跌幅規則）
 
 
 def safe_name(symbol: str) -> str:
@@ -108,6 +109,31 @@ def repair_limit_breaks(symbol: str, s: pd.Series, splits: pd.Series | None = No
     return s, fixes
 
 
+def apply_known_fixes(symbol: str, s: pd.Series, rules=None):
+    """
+    套用 price-fixes.json：某天之前的價格整段乘上 factor（例：ASML.AS 2000 年以前多除了一次 3）。
+    只有「那一天真的還有接近 factor 倍的跳動」才修，所以 Yahoo 自己修好之後不會重複乘。
+    回傳 (修正後序列, [說明])
+    """
+    if rules is None:
+        rules = json.loads(PRICE_FIXES.read_text(encoding="utf-8"))["fixes"] if PRICE_FIXES.exists() else []
+    notes = []
+    for x in rules:
+        if x["symbol"] != symbol:
+            continue
+        i = int(s.index.searchsorted(pd.Timestamp(x["before"])))
+        if i == 0 or i >= len(s):
+            continue
+        j = float(s.iloc[i] / s.iloc[i - 1])
+        if abs(j / x["factor"] - 1) > 0.2:
+            notes.append(f"{x['before']} 沒有 {x['factor']} 倍的跳動了（{j:.2f} 倍），不修正；可以從 price-fixes.json 刪掉這一條")
+            continue
+        s = s.copy()
+        s.iloc[:i] = s.iloc[:i] * x["factor"]
+        notes.append(f"{x['before']} 以前 ×{x['factor']}：{x['why']}；校正後當天 {j / x['factor'] - 1:+.2%}")
+    return s, notes
+
+
 def round_sig(x: float, sig: int = 7) -> float:
     if x == 0 or not math.isfinite(x):
         return x
@@ -167,6 +193,9 @@ def main() -> int:
             s, fixes = repair_limit_breaks(sym, s, splits)
             for d, v, label, after in fixes:
                 print(f"  ! {sym} {d} 單日變動 {v:+.1%} 超過漲跌幅限制：{label}；校正後當天 {after:+.2%}")
+            s, notes = apply_known_fixes(sym, s)
+            for n in notes:
+                print(f"  ! {sym} 已知錯誤：{n}")
             jumps = s.pct_change().abs()
             for d, v in jumps[jumps > 0.6].items():
                 print(f"  ? {sym} {d.date()} 單日變動 {v:+.0%}，請確認資料是否正確")

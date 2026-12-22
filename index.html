@@ -564,7 +564,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .co-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
 .co-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
 /* 公司列表：一行一家公司（2026-11 由卡片改成表格，一個畫面可比較 15～20 家）
-   寬螢幕（≥1100px）三組欄位全部顯示；較窄時用「最新一季｜長期｜估值」切換，一次一組，不需要左右滑。 */
+   寬螢幕（≥1160px）三組欄位全部顯示；較窄時用「最新一季｜長期｜估值」切換，一次一組，不需要左右滑。 */
 @media (max-width: 640px) { .co-search { max-width: none; } }
 .co-empty { padding: 28px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
 .co-empty[hidden] { display: none; }
@@ -623,15 +623,15 @@ table.co-tbl { font-size: 0.84rem; }
 .tag-draft { background: #fbe3d9; color: #8a3210; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag-v { background: #4a3c12; color: #f2d98a; } :root:not([data-theme="light"]) .tag-draft { background: #4d2414; color: #f6b79c; } }
 :root[data-theme="dark"] .tag-v { background: #4a3c12; color: #f2d98a; } :root[data-theme="dark"] .tag-draft { background: #4d2414; color: #f6b79c; }
-@media (max-width: 1099.98px) {
+@media (max-width: 1159.98px) {
   .co-colseg { display: inline-flex; }
   .co-tbl .gc:not(.on) { display: none; }
   .co-tbl thead tr.grp { display: none; }
   .co-tbl td.gs { border-left: 0; }
   .pf { grid-template-columns: minmax(0, 1fr); }
 }
-/* 1100～1279px 全部欄位同時顯示：欄距與公司欄收窄一點，表格才不會比畫面寬（不要左右平移） */
-@media (min-width: 1100px) and (max-width: 1279.98px) {
+/* 1160～1279px 全部欄位同時顯示：欄距與公司欄收窄一點，表格才不會比畫面寬（不要左右平移） */
+@media (min-width: 1160px) and (max-width: 1279.98px) {
   .co-tbl td, .co-tbl thead th { padding-inline: 6px; }
   .co-tbl td.nm { min-width: 11rem; }
 }
@@ -646,14 +646,20 @@ table.co-tbl { font-size: 0.84rem; }
 .go { display: inline-block; text-decoration: none; background: var(--chip-bg); color: var(--chip-ink); font-weight: 600; font-size: 0.86rem; padding: 6px 14px; border-radius: 8px; font-family: var(--font-ui); }
 .go:hover { filter: brightness(0.96); }
 .howto code { font-family: var(--font-data); font-size: 0.82rem; background: var(--wash); padding: 1px 6px; border-radius: 4px; }
-.score th, .score td { text-align: right; }
-.score th:first-child, .score td:first-child { text-align: left; }
-.score td.lbl { font-family: var(--font-cjk); color: var(--ink-2); font-size: 0.78rem; white-space: normal; min-width: 11rem; }
-/* 指標說明：預設隱藏，滑鼠移到指標名稱上（或手機點一下）才用小視窗浮現 */
-.score td.lbl.has-tip { cursor: help; }
-.score td.lbl.has-tip:focus-visible { outline: 2px solid var(--accent, #3b82f6); outline-offset: -2px; }
-.score .tip-i { display: inline-block; margin-left: 4px; color: var(--muted); font-size: 0.7rem; font-family: var(--font-ui); vertical-align: 1px; }
-.score td.lbl.tip-on, .score td.lbl.has-tip:hover { color: var(--ink); }
+.score td, .score thead th { text-align: right; }
+.score td:first-child, .score thead tr:last-child th:first-child { text-align: left; }
+.score td.nm { min-width: 5.6rem; font-size: 0.84rem; }
+.score td.nm a { white-space: normal; }
+.score thead th { padding-inline: 6px; white-space: normal; } .score tbody td { padding: 6px; }
+/* 指標說明：預設隱藏，滑鼠移到指標名稱上（或手機點 ⓘ）才用小視窗浮現 */
+.score th.has-tip:focus-visible { outline: 2px solid var(--accent, #3b82f6); outline-offset: -2px; }
+.score .tip-i { display: inline-block; padding: 2px 3px; margin: -2px -3px -2px 0; color: var(--muted); font-size: 0.72rem; font-family: var(--font-ui); vertical-align: 1px; }
+.score th.tip-on { color: var(--ink); }
+.score-bar { margin-top: 10px; }
+@media (max-width: 560px) {
+  .score.co-tbl { font-size: 0.76rem; } .score.co-tbl thead th { font-size: 0.7rem; padding-inline: 3px; } .score.co-tbl tbody td { padding-inline: 3px; letter-spacing: -0.02em; }
+  .score.co-tbl td.nm { min-width: 4.4rem; font-size: 0.8rem; letter-spacing: 0; padding-left: 8px; } .score.co-tbl thead tr:last-child th:first-child { padding-left: 8px; }
+}
 .score-tip { position: fixed; z-index: 60; max-width: min(320px, calc(100vw - 24px)); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-family: var(--font-cjk); font-size: 0.8rem; line-height: 1.55; box-shadow: 0 6px 20px rgba(0,0,0,0.18); pointer-events: none; }
 .score-tip[hidden] { display: none; }
 .guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
@@ -740,9 +746,12 @@ table.co-tbl { font-size: 0.84rem; }
   <section id="score">
     <div class="sec-head">
       <h2>長期體質記分板</h2>
-      <p class="sub">各家公司的貨幣與規模不同，所以只比「比率」與「成長率」，不比金額。全部用近四季（TTM）計算，把季節性拉平；把滑鼠移到指標名稱上（手機點一下）就會看到怎麼讀。</p>
+      <p class="sub">各家公司的貨幣與規模不同，所以只比「比率」與「成長率」，不比金額。全部用近四季（TTM）計算，把季節性拉平。<b>點指標名稱可以排序</b>（再點一次反過來）；滑鼠移到指標名稱上，或手機點 ⓘ，會看到怎麼讀。</p>
     </div>
-    <div class="tbl-wrap"><table id="scoreTbl" class="score"></table></div>
+    <div class="sec-tabs" id="scoreSec" role="tablist" aria-label="記分板的產業"></div>
+    <div class="co-status score-bar"><span id="scoreCount" aria-live="polite"></span>
+      <div class="seg co-colseg" id="scoreSeg" role="group" aria-label="記分板的指標"><button type="button" data-g="grow" aria-pressed="true">成長</button><button type="button" data-g="steady" aria-pressed="false">穩不穩</button><button type="button" data-g="earn" aria-pressed="false">獲利</button><button type="button" data-g="price" aria-pressed="false">價格</button></div></div>
+    <div class="co-box"><table id="scoreTbl" class="co-tbl score"></table></div>
   </section>
 
   <section id="compare">
@@ -3571,26 +3580,74 @@ applyFilter();
 FUT.home(document.getElementById('futures'), 'data/futures/', 'futures/');
 
 /* ---------- 記分板 ---------- */
-const ROWS = [
-  ['3 年營收年化成長（CAGR）', s => pc(s.M.cagr3), '近四季營收對 3 年前近四季營收的年化成長率。回答「平均每年長多少」。'],
-  ['5 年營收年化成長（CAGR）', s => pc(s.M.cagr5), '同上，拉長到 5 年。資料不足 5 年顯示「—」。'],
-  ['近四季營收年增', s => `<span class="${cls(s.M.ttmRevYoy)}">${sp(s.M.ttmRevYoy)}</span>`, '最近四季加總對前一個四季加總。比單季年增率平滑。'],
-  ['連續營收年增季數', s => `${s.M.streak} 季`, '從最新一季往回數，連續幾季的營收年增率為正。看成長穩不穩。'],
-  ['近 20 季年增為正的比例', s => pc(s.M.posShare, 0), '最近 20 季中有幾成的季度營收年增為正。越接近 100% 越穩。'],
-  ['毛利率（近四季加權）', s => pc(s.M.gmNow), '近四季毛利 ÷ 近四季營收。看定價能力與成本結構。'],
-  ['毛利率 3 年變化', s => `<span class="${cls(s.M.gmDelta)}">${LT.pp(s.M.gmDelta)}</span>`, '今天的近四季毛利率減 3 年前的近四季毛利率。正值代表越做越好賺。'],
-  ['營業利益率（近四季加權）', s => pc(s.M.omNow), '扣掉研發、行銷、管理費用後的本業獲利率。'],
-  ['淨利率（近四季）', s => pc(s.M.ttmNm), '近四季淨利 ÷ 近四季營收。'],
-  ['自由現金流率（近四季）', s => pc(s.M.ttmFcfM), '（營業現金流 − 資本支出）÷ 營收。接近或高於淨利率，代表獲利有變成現金。'],
-  ['近四季 EPS 年增', s => `<span class="${cls(s.M.ttmEpsYoy)}">${sp(s.M.ttmEpsYoy)}</span>`, '近四季 EPS 對前一個四季 EPS。EPS 由負轉正或基期極小時會失真。'],
-  ['本益比（最新月底）', s => s.P.has ? (s.P.latestPe != null ? s.P.pe : (s.P.peNoisy ? `<span title="${s.P.peTip}">${s.P.pe}</span>` : `<span class="st-plan">${s.P.pe}</span>`)) : '—', '月底收盤價 ÷ 當時已公布的近四季 EPS。虧損或累積未滿四季時不計算。美股為稀釋 EPS，台積電、台達電、三星為基本 EPS。'],
-  ['本益比近 10 年百分位', s => s.P.pct, '最新本益比在近 10 年每月本益比中的位置（只用有本益比的月份，少於 24 個月不算）。數字越小代表歷史上越少月份比現在便宜。高低不代表貴或便宜。'],
-  ['盈餘殖利率減公債（百分點）', s => { const e = s.D.buffett && s.D.buffett.ey; return e && e.spread != null ? `<span class="${cls(e.spread)}">${e.spread > 0 ? '+' : e.spread < 0 ? '−' : ''}${Math.abs(e.spread).toFixed(1)}</span>` : '<span class="st-plan">—</span>'; }, '盈餘殖利率（100 ÷ 本益比）減十年期公債殖利率。台股用台灣公債、美股用美國公債，歐元與韓元公司網站沒有該國公債資料，不算。用來提醒股票跟公債比一比（意譯：利率越高，所有資產的價值被拉得越低），不是買賣訊號。'],
-  ['資料年數', s => `${s.M.years} 年`, '這個板收錄了幾年的季度資料；年數越長，長期指標越可靠。'],
+/* 一列一家公司（2026-12-22 由「一欄一家」轉過來：38 家時表格有 4,354px 寬，要一直往右滑）。
+   欄位分四組（每組最多 4 欄，360px 寬的手機放得下）：寬螢幕全部顯示；窄螢幕用 #scoreSeg 一次顯示一組，不用左右滑。樣式沿用公司列表的 .co-tbl。
+   t 欄名（短）、n 完整名稱、v 排序用的數字、h 畫面、d 怎麼讀 */
+const SCORE = [
+  { g: 'grow', t: '3 年<br>年化成長', n: '3 年營收年化成長（CAGR）', v: s => num(s.M.cagr3),
+    h: s => pc(s.M.cagr3),
+    d: '近四季營收對 3 年前近四季營收的年化成長率。回答「平均每年長多少」。' },
+  { g: 'grow', t: '5 年<br>年化成長', n: '5 年營收年化成長（CAGR）', v: s => num(s.M.cagr5),
+    h: s => pc(s.M.cagr5),
+    d: '同上，拉長到 5 年。資料不足 5 年顯示「—」。' },
+  { g: 'grow', t: '近四季<br>營收年增', n: '近四季營收年增', v: s => num(s.M.ttmRevYoy),
+    h: s => `<span class="${cls(s.M.ttmRevYoy)}">${sp(s.M.ttmRevYoy)}</span>`,
+    d: '最近四季加總對前一個四季加總。比單季年增率平滑。' },
+  { g: 'grow', t: 'EPS<br>年增', n: '近四季 EPS 年增', v: s => num(s.M.ttmEpsYoy),
+    h: s => `<span class="${cls(s.M.ttmEpsYoy)}">${sp(s.M.ttmEpsYoy)}</span>`,
+    d: '近四季 EPS 對前一個四季 EPS。EPS 由負轉正或基期極小時會失真。' },
+  { g: 'steady', t: '連續年增<br>季數', n: '連續營收年增季數', v: s => num(s.M.streak),
+    h: s => `${s.M.streak}`,
+    d: '從最新一季往回數，連續幾季的營收年增率為正。看成長穩不穩。' },
+  { g: 'steady', t: '20 季<br>年增比例', n: '近 20 季年增為正的比例', v: s => num(s.M.posShare),
+    h: s => pc(s.M.posShare, 0),
+    d: '最近 20 季中有幾成的季度營收年增為正。越接近 100% 越穩。' },
+  { g: 'steady', t: '毛利率<br>3 年變化', n: '毛利率 3 年變化（百分點）', v: s => num(s.M.gmDelta),
+    h: s => `<span class="${cls(s.M.gmDelta)}">${String(LT.pp(s.M.gmDelta)).replace(' 個百分點', '')}</span>`,
+    d: '今天的近四季毛利率減 3 年前的近四季毛利率。正值代表越做越好賺。' },
+  { g: 'steady', t: '資料<br>年數', n: '資料年數', v: s => num(s.M.years),
+    h: s => `${s.M.years}`,
+    d: '這個板收錄了幾年的季度資料；年數越長，長期指標越可靠。' },
+  { g: 'earn', t: '毛利率', n: '毛利率（近四季加權）', v: s => num(s.M.gmNow),
+    h: s => pc(s.M.gmNow),
+    d: '近四季毛利 ÷ 近四季營收。看定價能力與成本結構。' },
+  { g: 'earn', t: '營業<br>利益率', n: '營業利益率（近四季加權）', v: s => num(s.M.omNow),
+    h: s => pc(s.M.omNow),
+    d: '扣掉研發、行銷、管理費用後的本業獲利率。' },
+  { g: 'earn', t: '淨利率', n: '淨利率（近四季）', v: s => num(s.M.ttmNm),
+    h: s => pc(s.M.ttmNm),
+    d: '近四季淨利 ÷ 近四季營收。' },
+  { g: 'earn', t: '自由現金<br>流率', n: '自由現金流率（近四季）', v: s => num(s.M.ttmFcfM),
+    h: s => pc(s.M.ttmFcfM),
+    d: '（營業現金流 − 資本支出）÷ 營收。接近或高於淨利率，代表獲利有變成現金。' },
+  { g: 'price', t: '本益比<br>（月底）', n: '本益比（最新月底）', v: s => num(s.P.latestPe),
+    h: s => s.P.has ? (s.P.latestPe != null ? s.P.pe : (s.P.peNoisy ? `<span title="${s.P.peTip}">${s.P.pe}</span>` : `<span class="st-plan">${s.P.pe}</span>`)) : '—',
+    d: '月底收盤價 ÷ 當時已公布的近四季 EPS。虧損或累積未滿四季時不計算。美股為稀釋 EPS，台積電、台達電、三星為基本 EPS。' },
+  { g: 'price', t: '10 年<br>百分位', n: '本益比近 10 年百分位', v: s => num(s.D.valuation && s.D.valuation.stats ? s.D.valuation.stats.pct10 : null),
+    h: s => s.P.pct,
+    d: '最新本益比在近 10 年每月本益比中的位置（只用有本益比的月份，少於 24 個月不算）。數字越小代表歷史上越少月份比現在便宜。高低不代表貴或便宜。' },
+  { g: 'price', t: '殖利率<br>減公債', n: '盈餘殖利率減公債（百分點）', v: s => num(s.D.buffett && s.D.buffett.ey ? s.D.buffett.ey.spread : null),
+    h: s => { const e = s.D.buffett && s.D.buffett.ey; return e && e.spread != null ? `<span class="${cls(e.spread)}">${e.spread > 0 ? '+' : e.spread < 0 ? '−' : ''}${Math.abs(e.spread).toFixed(1)}</span>` : '<span class="st-plan">—</span>'; },
+    d: '盈餘殖利率（100 ÷ 本益比）減十年期公債殖利率。台股用台灣公債、美股用美國公債，歐元與韓元公司網站沒有該國公債資料，不算。用來提醒股票跟公債比一比（意譯：利率越高，所有資產的價值被拉得越低），不是買賣訊號。' },
 ];
-$('#scoreTbl').innerHTML = `<thead><tr><th>指標</th>${S.map(s => `<th>${s.c.name}</th>`).join('')}</tr></thead><tbody>` +
-  ROWS.map((r, i) => `<tr><td class="lbl has-tip" tabindex="0" data-tip="${i}" aria-describedby="scoreTip">${r[0]}<span class="tip-i" aria-hidden="true">ⓘ</span></td>${S.map(s => `<td>${r[1](s)}</td>`).join('')}</tr>`).join('') + '</tbody>';
-/* 指標說明小視窗：滑鼠移入顯示、移開消失；鍵盤 Tab 到也會顯示；觸控裝置（沒有滑鼠）點一下顯示、再點或點別處收起 */
+const SGRP = { grow: '成長', steady: '穩不穩', earn: '獲利', price: '價格' };
+let scSec = DEFAULT_SEC, scG = 'grow', scK = null, scDir = -1;
+function renderScore() {
+  const list = S.filter(s => scSec === ALL || (s.c.sector || '其他') === scSec);
+  if (scK != null) list.sort((a, b) => { const va = SCORE[scK].v(a), vb = SCORE[scK].v(b); return va == null && vb == null ? 0 : va == null ? 1 : vb == null ? -1 : (va - vb) * scDir; });
+  const gc = (C, i) => `gc g-${C.g}${C.g === scG ? ' on' : ''}${i && SCORE[i - 1].g !== C.g ? ' gs' : ''}`;
+  $('#scoreTbl').innerHTML = `<thead><tr class="grp"><th></th>${Object.keys(SGRP).map(g => `<th colspan="${SCORE.filter(C => C.g === g).length}" class="gc g-${g}${g === scG ? ' on' : ''}"><span>${SGRP[g]}</span></th>`).join('')}</tr>
+    <tr><th>公司</th>${SCORE.map((C, i) => `<th class="sortable has-tip ${gc(C, i)}" tabindex="0" data-tip="${i}" aria-label="${C.n}" aria-describedby="scoreTip" aria-sort="${scK === i ? (scDir < 0 ? 'descending' : 'ascending') : 'none'}">${C.t}<span class="tip-i" aria-hidden="true">ⓘ</span><span class="ar">${scK === i ? (scDir < 0 ? '↓' : '↑') : ''}</span></th>`).join('')}</tr></thead><tbody>` +
+    list.map(s => `<tr class="row"><td class="nm"><a href="${s.c.path}">${s.c.name}</a></td>${SCORE.map((C, i) => `<td class="${gc(C, i)}">${C.h(s)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  $('#scoreSec').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sec === scSec)));
+  $('#scoreCount').textContent = `顯示 ${list.length} / ${S.length} 家${scSec === ALL ? '' : `（${scSec}）`}`;
+}
+$('#scoreSec').innerHTML = [ALL, ...SECTORS].map(t => `<button type="button" role="tab" data-sec="${t}">${t}<span class="n">${cnt(t)}</span></button>`).join('');
+$('#scoreSec').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { scSec = b.dataset.sec; renderScore(); } });
+$('#scoreSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; scG = b.dataset.g; syncSeg('scoreSeg', 'g', scG);
+  $('#scoreTbl').querySelectorAll('.gc').forEach(el => el.classList.toggle('on', el.classList.contains('g-' + scG))); });
+renderScore();
+/* 指標說明小視窗：滑鼠移入顯示、移開消失；鍵盤 Tab 到也會顯示；觸控裝置（沒有滑鼠）點 ⓘ 顯示、再點或點別處收起；點欄名是排序 */
 (() => {
   const tbl = $('#scoreTbl'), tipEl = document.createElement('div');
   tipEl.className = 'score-tip'; tipEl.id = 'scoreTip'; tipEl.setAttribute('role', 'tooltip'); tipEl.hidden = true;
@@ -3600,20 +3657,27 @@ $('#scoreTbl').innerHTML = `<thead><tr><th>指標</th>${S.map(s => `<th>${s.c.na
     if (cur) cur.classList.remove('tip-on');
     shownAt = Date.now();
     cur = td; td.classList.add('tip-on');
-    tipEl.textContent = ROWS[+td.dataset.tip][2]; tipEl.hidden = false;
+    tipEl.textContent = SCORE[+td.dataset.tip].n + '：' + SCORE[+td.dataset.tip].d; tipEl.hidden = false;
     const r = td.getBoundingClientRect(), t = tipEl.getBoundingClientRect(), vw = document.documentElement.clientWidth;
     const left = Math.max(12, Math.min(r.left, vw - t.width - 12));
     const top = r.bottom + 6 + t.height > window.innerHeight - 8 ? r.top - t.height - 6 : r.bottom + 6;
     tipEl.style.left = left + 'px'; tipEl.style.top = Math.max(8, top) + 'px';
   };
   const hide = () => { if (cur) cur.classList.remove('tip-on'); cur = null; tipEl.hidden = true; };
-  const cell = (e) => e.target.closest && e.target.closest('td.has-tip');
+  const cell = (e) => e.target.closest && e.target.closest('th.has-tip');
   tbl.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const td = cell(e); if (td && td !== cur) show(td); } });
   tbl.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse') { const td = cell(e); if (td && !td.contains(e.relatedTarget)) hide(); } });
-  tbl.addEventListener('click', (e) => { const td = cell(e); if (!td) return; if (e.pointerType === 'mouse') return; td === cur && Date.now() - shownAt > 350 ? hide() : show(td); });  /* 點一下時 focus 會先觸發顯示，所以剛顯示的不要馬上收起 */
-  tbl.addEventListener('focusin', (e) => { const td = cell(e); if (td) show(td); });
+  const sortBy = (i) => { if (scK === i) { if (scDir < 0) scDir = 1; else { scK = null; scDir = -1; } } else { scK = i; scDir = -1; } hide(); renderScore(); };
+  let touch = false;   // 觸控時 focus 會跟著點擊來，不能讓「點欄名排序」順便跳出說明
+  tbl.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+  tbl.addEventListener('click', (e) => {
+    const td = cell(e); if (!td) return;
+    if (e.target.closest('.tip-i') && touch) { td === cur && Date.now() - shownAt > 350 ? hide() : show(td); return; }
+    sortBy(+td.dataset.tip);
+  });
+  tbl.addEventListener('focusin', (e) => { const td = cell(e); if (td && !touch) show(td); });
   tbl.addEventListener('focusout', hide);
-  tbl.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  tbl.addEventListener('keydown', (e) => { touch = false; const td = cell(e); if (e.key === 'Escape') hide(); else if (td && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const i = +td.dataset.tip; sortBy(i); tbl.querySelector(`th[data-tip="${i}"]`).focus(); } });
   document.addEventListener('pointerdown', (e) => { if (cur && !cell(e)) hide(); });
   window.addEventListener('scroll', hide, { passive: true });
   tbl.parentElement.addEventListener('scroll', hide, { passive: true });
@@ -3722,6 +3786,6 @@ new MutationObserver(rebuild).observe(document.documentElement, { attributes: tr
 
 </div>
 <div id="quant-dca-view" hidden></div>
-<script id="sb-cfg" type="application/json">{"title":"企業財報追蹤板","qv":"467ea4b4","early":true,"rates":true,"companies":[{"code":"tsmc","name":"台積電","ticker":"2330","sector":"半導體","path":"tsmc/"},{"code":"pltr","name":"Palantir","ticker":"PLTR","sector":"軟體與網路服務","path":"pltr/"},{"code":"nvda","name":"輝達","ticker":"NVDA","sector":"半導體","path":"nvda/"},{"code":"tsla","name":"特斯拉","ticker":"TSLA","sector":"電動車與太空","path":"tsla/"},{"code":"anet","name":"Arista","ticker":"ANET","sector":"硬體與網通","path":"anet/"},{"code":"spcx","name":"SpaceX","ticker":"SPCX","sector":"電動車與太空","path":"spcx/"},{"code":"samsung","name":"三星電子","ticker":"005930","sector":"半導體","path":"samsung/"},{"code":"delta","name":"台達電","ticker":"2308","sector":"硬體與網通","path":"delta/"},{"code":"msft","name":"微軟","ticker":"MSFT","sector":"軟體與網路服務","path":"msft/"},{"code":"mu","name":"美光","ticker":"MU","sector":"半導體","path":"mu/"},{"code":"amzn","name":"亞馬遜","ticker":"AMZN","sector":"軟體與網路服務","path":"amzn/"},{"code":"aapl","name":"蘋果","ticker":"AAPL","sector":"硬體與網通","path":"aapl/"},{"code":"meta","name":"Meta","ticker":"META","sector":"軟體與網路服務","path":"meta/"},{"code":"avgo","name":"博通","ticker":"AVGO","sector":"半導體","path":"avgo/"},{"code":"mrvl","name":"邁威爾","ticker":"MRVL","sector":"半導體","path":"mrvl/"},{"code":"amd","name":"超微","ticker":"AMD","sector":"半導體","path":"amd/"},{"code":"crwd","name":"CrowdStrike","ticker":"CRWD","sector":"軟體與網路服務","path":"crwd/"},{"code":"panw","name":"Palo Alto Networks","ticker":"PANW","sector":"軟體與網路服務","path":"panw/"},{"code":"rklb","name":"火箭實驗室","ticker":"RKLB","sector":"電動車與太空","path":"rklb/"},{"code":"gev","name":"GE Vernova","ticker":"GEV","sector":"能源與電力","path":"gev/"},{"code":"googl","name":"Google","ticker":"GOOGL","sector":"軟體與網路服務","path":"googl/"},{"code":"csco","name":"思科","ticker":"CSCO","sector":"硬體與網通","path":"csco/"},{"code":"asml","name":"艾司摩爾","ticker":"ASML","sector":"半導體","path":"asml/"},{"code":"allring","name":"萬潤","ticker":"6187","sector":"半導體","path":"allring/"},{"code":"gd","name":"通用動力","ticker":"GD","sector":"國防與航太","path":"gd/"},{"code":"lmt","name":"洛克希德馬丁","ticker":"LMT","sector":"國防與航太","path":"lmt/"},{"code":"ceg","name":"星座能源","ticker":"CEG","sector":"能源與電力","path":"ceg/"},{"code":"lhx","name":"L3哈里斯","ticker":"LHX","sector":"國防與航太","path":"lhx/"},{"code":"rtx","name":"雷神技術","ticker":"RTX","sector":"國防與航太","path":"rtx/"},{"code":"etn","name":"伊頓","ticker":"ETN","sector":"能源與電力","path":"etn/"},{"code":"bwxt","name":"BWX科技","ticker":"BWXT","sector":"能源與電力","path":"bwxt/"},{"code":"xom","name":"埃克森美孚","ticker":"XOM","sector":"能源與電力","path":"xom/"},{"code":"ge","name":"奇異航太","ticker":"GE","sector":"國防與航太","path":"ge/"},{"code":"yageo","name":"國巨","ticker":"2327","sector":"硬體與網通","path":"yageo/"},{"code":"lite","name":"朗美通","ticker":"LITE","sector":"硬體與網通","path":"lite/"},{"code":"cohr","name":"高意","ticker":"COHR","sector":"硬體與網通","path":"cohr/"},{"code":"fn","name":"Fabrinet","ticker":"FN","sector":"硬體與網通","path":"fn/"},{"code":"axti","name":"AXT","ticker":"AXTI","sector":"半導體","path":"axti/"}],"root":"","page":"home","code":""}</script><script src="assets/sidebar.js?v=6b319f4a"></script>
+<script id="sb-cfg" type="application/json">{"title":"企業財報追蹤板","qv":"f6da0426","early":true,"rates":true,"companies":[{"code":"tsmc","name":"台積電","ticker":"2330","sector":"半導體","path":"tsmc/"},{"code":"pltr","name":"Palantir","ticker":"PLTR","sector":"軟體與網路服務","path":"pltr/"},{"code":"nvda","name":"輝達","ticker":"NVDA","sector":"半導體","path":"nvda/"},{"code":"tsla","name":"特斯拉","ticker":"TSLA","sector":"電動車與太空","path":"tsla/"},{"code":"anet","name":"Arista","ticker":"ANET","sector":"硬體與網通","path":"anet/"},{"code":"spcx","name":"SpaceX","ticker":"SPCX","sector":"電動車與太空","path":"spcx/"},{"code":"samsung","name":"三星電子","ticker":"005930","sector":"半導體","path":"samsung/"},{"code":"delta","name":"台達電","ticker":"2308","sector":"硬體與網通","path":"delta/"},{"code":"msft","name":"微軟","ticker":"MSFT","sector":"軟體與網路服務","path":"msft/"},{"code":"mu","name":"美光","ticker":"MU","sector":"半導體","path":"mu/"},{"code":"amzn","name":"亞馬遜","ticker":"AMZN","sector":"軟體與網路服務","path":"amzn/"},{"code":"aapl","name":"蘋果","ticker":"AAPL","sector":"硬體與網通","path":"aapl/"},{"code":"meta","name":"Meta","ticker":"META","sector":"軟體與網路服務","path":"meta/"},{"code":"avgo","name":"博通","ticker":"AVGO","sector":"半導體","path":"avgo/"},{"code":"mrvl","name":"邁威爾","ticker":"MRVL","sector":"半導體","path":"mrvl/"},{"code":"amd","name":"超微","ticker":"AMD","sector":"半導體","path":"amd/"},{"code":"crwd","name":"CrowdStrike","ticker":"CRWD","sector":"軟體與網路服務","path":"crwd/"},{"code":"panw","name":"Palo Alto Networks","ticker":"PANW","sector":"軟體與網路服務","path":"panw/"},{"code":"rklb","name":"火箭實驗室","ticker":"RKLB","sector":"電動車與太空","path":"rklb/"},{"code":"gev","name":"GE Vernova","ticker":"GEV","sector":"能源與電力","path":"gev/"},{"code":"googl","name":"Google","ticker":"GOOGL","sector":"軟體與網路服務","path":"googl/"},{"code":"csco","name":"思科","ticker":"CSCO","sector":"硬體與網通","path":"csco/"},{"code":"asml","name":"艾司摩爾","ticker":"ASML","sector":"半導體","path":"asml/"},{"code":"allring","name":"萬潤","ticker":"6187","sector":"半導體","path":"allring/"},{"code":"gd","name":"通用動力","ticker":"GD","sector":"國防與航太","path":"gd/"},{"code":"lmt","name":"洛克希德馬丁","ticker":"LMT","sector":"國防與航太","path":"lmt/"},{"code":"ceg","name":"星座能源","ticker":"CEG","sector":"能源與電力","path":"ceg/"},{"code":"lhx","name":"L3哈里斯","ticker":"LHX","sector":"國防與航太","path":"lhx/"},{"code":"rtx","name":"雷神技術","ticker":"RTX","sector":"國防與航太","path":"rtx/"},{"code":"etn","name":"伊頓","ticker":"ETN","sector":"能源與電力","path":"etn/"},{"code":"bwxt","name":"BWX科技","ticker":"BWXT","sector":"能源與電力","path":"bwxt/"},{"code":"xom","name":"埃克森美孚","ticker":"XOM","sector":"能源與電力","path":"xom/"},{"code":"ge","name":"奇異航太","ticker":"GE","sector":"國防與航太","path":"ge/"},{"code":"yageo","name":"國巨","ticker":"2327","sector":"硬體與網通","path":"yageo/"},{"code":"lite","name":"朗美通","ticker":"LITE","sector":"硬體與網通","path":"lite/"},{"code":"cohr","name":"高意","ticker":"COHR","sector":"硬體與網通","path":"cohr/"},{"code":"fn","name":"Fabrinet","ticker":"FN","sector":"硬體與網通","path":"fn/"},{"code":"axti","name":"AXT","ticker":"AXTI","sector":"半導體","path":"axti/"}],"root":"","page":"home","code":""}</script><script src="assets/sidebar.js?v=6b319f4a"></script>
 <script>window.ERD_ALERTS={"base":"data/alerts/","kbar":"data/kbar/","fut":"data/futures/","link":"alerts/","watch":"futures/","banner":true}</script><script src="assets/alerts.js?v=a9f2f91d" defer></script>
 </body></html>

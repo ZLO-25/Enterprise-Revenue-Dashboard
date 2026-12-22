@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from fetch_data import repair_limit_breaks  # noqa: E402
+from fetch_data import apply_known_fixes, repair_limit_breaks  # noqa: E402
 
 
 def ser(pairs):
@@ -57,6 +57,29 @@ class RepairTest(unittest.TestCase):
         out, fixes = repair_limit_breaks("AAPL", s)
         self.assertEqual(fixes, [])
         self.assertTrue(out.equals(s))
+
+
+class KnownFixes(unittest.TestCase):
+    """Yahoo 的 ASML.AS 在 2000 年以前多除了一次 3（實際數字，2026-12-22 用那斯達克的 ASML 對照過）。"""
+    S = [("1999-12-30", 13.6214), ("1999-12-31", 13.6214), ("2000-01-03", 42.4389), ("2000-01-04", 40.4012)]
+
+    def test_asml_before_2000(self):
+        out, notes = apply_known_fixes("ASML.AS", ser(self.S))
+        self.assertAlmostEqual(out.iloc[0], 13.6214 * 3)
+        self.assertAlmostEqual(out.iloc[2], 42.4389)
+        self.assertAlmostEqual(out.iloc[2] / out.iloc[1] - 1, 0.0385, places=3)
+        self.assertEqual(len(notes), 1)
+
+    def test_not_applied_twice(self):
+        once, _ = apply_known_fixes("ASML.AS", ser(self.S))
+        twice, notes = apply_known_fixes("ASML.AS", once)
+        self.assertTrue(twice.equals(once))
+        self.assertIn("不修正", notes[0])
+
+    def test_other_symbols_untouched(self):
+        s = ser(self.S)
+        out, notes = apply_known_fixes("AAPL", s)
+        self.assertTrue(out.equals(s)); self.assertEqual(notes, [])
 
 
 if __name__ == "__main__":
