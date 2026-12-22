@@ -23,6 +23,10 @@ on:
         description: "就算這週抓過也重抓"
         type: boolean
         default: false
+      probe:
+        description: "只試探：印出資產頁前幾列的原始 HTML 與解析結果（不寫檔；來源改版時用）"
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
@@ -35,8 +39,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: 試探資產頁
+        if: ${{ inputs.probe }}
+        run: python3 tools/mcap_fetch.py --probe
       - name: 確認這週是否已抓過
         id: chk
+        if: ${{ !inputs.probe }}
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; else python3 tools/mcap_fetch.py --check; fi
       - uses: actions/setup-python@v5

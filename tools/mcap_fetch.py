@@ -3,6 +3,7 @@
 
     python3 tools/mcap_fetch.py --check   只確認這週是否已抓過（寫 stale=true/false 到 GITHUB_OUTPUT）
     python3 tools/mcap_fetch.py           抓資料、核對、寫檔（失敗不覆蓋舊檔，exit 1 → 紅燈）
+    python3 tools/mcap_fetch.py --probe   只試探資產頁：印出前幾列的原始 HTML 與解析結果，不寫檔（來源改版時用）
 
   三張榜（各取前 30）：
     global  全球公司   主來源 companiesmarketcap（CSV）      核對 Yahoo（yfinance，換成美元）
@@ -97,6 +98,17 @@ def cmc_assets(html):
     if len(rows) < 30:
         raise RuntimeError(f"資產頁只讀到 {len(rows)} 列（網站格式可能改了）")
     return rows
+
+
+def probe():
+    """來源改版時先看這個：前 3 列原始 HTML＋解析出來的前 12 列（都是公開網頁內容，不含任何金鑰）"""
+    html = get(CMC["assets"])
+    trs = [t for t in re.split(r"<tr[\s>]", html)[1:] if "company-name" in t]
+    print(f"頁面 {len(html):,} 字、含 company-name 的列 {len(trs)}")
+    for t in trs[:3]:
+        print("-----\n" + re.sub(r"\s+", " ", t)[:900])
+    for r in cmc_assets(html)[:12]:
+        print(r)
 
 
 # ---------- 核對來源 ----------
@@ -368,5 +380,7 @@ def main():
 if __name__ == "__main__":
     if "--check" in sys.argv:
         check()
+    elif "--probe" in sys.argv:
+        probe()
     else:
         main()
