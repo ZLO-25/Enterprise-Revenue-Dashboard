@@ -265,18 +265,18 @@
    "trigger": "trig_01CpC7MUpPAfrWAZfS4yxSxW",
    "freq": "台北週二～六 08:18",
    "method": "Claude 排程照 docs/SCHEDULE_PROMPT.md：先跑 python3 tools/daily.py brief --wait-prep（叫醒每日準備並等它做完），只做今天該做的公司更新並 push",
-   "retry": "缺跑的日子由隔天的排程補做（brief 會列出缺跑每天發生的事；連續缺 2 天以上亮紅燈）；積壓做不完時，當天最多加跑一次（觸發自己再跑一次），其餘留給明天"
+   "retry": "缺跑的日子由隔天的排程補做（brief 會列出缺跑每天發生的事；連續缺 2 天以上亮紅燈）；整週額度用完時，週日 06:00 的每週新聞排程最後一步會叫醒它補跑一次；積壓做不完時，當天最多加跑一次，其餘留給明天"
   },
   {
    "id": "news",
    "group": "routine",
-   "label": "每週新聞＋總經週報＋token",
+   "label": "每週新聞＋總經週報＋token＋補跑檢查",
    "workflow": null,
    "branch": null,
    "kind": "weekly",
    "trigger": "trig_01RyLx6r8GG3Zj8MJuboqA8L",
    "freq": "每週日 06:00",
-   "method": "Claude 排程照 docs/WEEKLY_NEWS_PROMPT.md：整理過去一週的大新聞、總經一週摘要，並記錄 token 用量（data/token-usage.json）",
+   "method": "Claude 排程照 docs/WEEKLY_NEWS_PROMPT.md：整理過去一週的大新聞、總經一週摘要，補記 token 用量（data/token-usage.json），最後檢查每日檢查有沒有缺跑，有就叫醒它補跑一次",
    "retry": "超過 9 天沒跑，由每日檢查補觸發一次（3 天內不重複）；排程本身沒有重試"
   },
   {

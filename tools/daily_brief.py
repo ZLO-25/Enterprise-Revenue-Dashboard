@@ -9,13 +9,14 @@
 讀 consensus 快照、算本益比……每多一步，Claude 就要把前面的內容重讀一次（token 隨步驟數增加）。
 這支把「固定規則就能決定的事」一次做完，Claude 只讀這一頁，再決定要不要深入。
 
-輸出 ⑩「補跑與優先順序」（缺跑、積壓時才出現）與 ⑪「今天要讀的指令附件」告訴 Claude 要開 docs/schedule/ 的哪幾份；安靜日一份都不用開。
+輸出 ⑩「補跑與優先順序」（缺跑、積壓時才出現）、⑪「今天要讀的指令附件」告訴 Claude 要開 docs/schedule/ 的哪幾份、⑫「重大申報」（有才出現）；安靜日一份都不用開。
 """
 import contextlib, datetime, io, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import daily  # noqa: E402
+import major as MJ  # noqa: E402
 import pe as PE  # noqa: E402
 
 LIGHTS = os.path.join(ROOT, "data", "brief-lights.json")
@@ -77,6 +78,14 @@ def stages(today):
 
 # 每次排程最多處理幾家（積壓時分次做；剩下的留給下一次，狀態檔會記得）
 CAPS = {"flash": 2, "complete": 2, "verify": 3}
+# 財報季（同一天 ≥3 家要快報）：先讓每一家的數字上線，補完、核對、分析等人少的日子再做。
+# 為什麼：每週額度用完整個排程就停（2026-12 有 7 天沒跑），一家完整做完約是快報的好幾倍；先做最有用的部分。
+SEASON_AT, SEASON_CAPS = 3, {"flash": 4, "complete": 0, "verify": 0}
+
+
+def caps_for(need):
+    """回傳 (今天的上限, 是不是財報季模式)。"""
+    return (SEASON_CAPS, True) if len(need["flash"]) >= SEASON_AT else (CAPS, False)
 TRIGGERS = {"daily": "trig_01CpC7MUpPAfrWAZfS4yxSxW", "trend": "trig_014e4JKi6EaLkTFUV2aAVc4U", "news": "trig_01RyLx6r8GG3Zj8MJuboqA8L"}
 NEWS_FIRST = "2026-11-22"  # 每週新聞排程第一次該跑的日子（週日）；沒有紀錄時從這天起算
 
@@ -109,13 +118,45 @@ def missed_detail(today):
     return [f"{d[5:]}：" + ("、".join(sorted(set(v))) if v else "無事") for d, v in hit.items()]
 
 
+def redo_analysis(today, days=45):
+    """分析寫完之後，又出現重要申報（換執行長、內控無效…）的公司：結論可能過時，要更新。回傳 [(代號, 分析日期, 件數)]。"""
+    feed = jload("data", "sec-feed.json", default={}) or {}
+    cut = (today - datetime.timedelta(days=days)).isoformat()
+    out = []
+    for c in daily.enabled():
+        A = jload("data", "analysis", c["code"] + ".json", default=None)
+        if not A:
+            continue
+        n = [e for e in ((feed.get("companies") or {}).get(c["code"]) or {}).get("major") or [] if e.get("high") and e["date"] > A["date"] and e["date"] >= cut]
+        if n:
+            out.append((c["code"], A["date"], len(n)))
+    return out
+
+
+def catchup(today):
+    """每週日排程最後一步：額度剛重置，缺跑或積壓就叫醒每日檢查補跑一次（今天已補過就不再叫）。"""
+    cal = daily.load_cal()
+    ms = daily.missed_days(cal.get("lastSuccess"), today)
+    need = stages(today)
+    todo = [f"缺跑 {len(ms)} 天（{'、'.join(d[5:] for d in ms)}）"] if ms else []
+    todo += [f"{label} {len(need[k])} 家" for k, label in (("flash", "待快報"), ("complete", "待補完")) if need[k]]
+    if not todo:
+        return "補跑檢查：沒有缺跑、沒有積壓，不用補"
+    if (cal.get("fired") or {}).get("extra") == today.isoformat():
+        return "補跑檢查：" + "、".join(todo) + "；今天已經補觸發過，不重複"
+    return ("補跑檢查：" + "、".join(todo) + f" → 先 python3 tools/daily.py mark extra 並 push，再 fire_trigger {TRIGGERS['daily']} 一次；回報寫一行")
+
+
 def plan_part(today, need):
     cal = daily.load_cal()
+    CAPS, season = caps_for(need)
     fired = cal.get("fired", {})
     out, left = [], []
     for k, label in (("flash", "快報"), ("complete", "補完"), ("verify", "核對")):
         xs = need[k]
         now, later = xs[:CAPS[k]], xs[CAPS[k]:]
+        if later and not now:
+            out.append(f"{label}：今天不做，留到之後 {'、'.join(later)}")
         if now:
             out.append(f"{label}：今天做 {'、'.join(now)}" + (f"；留到下一次 {'、'.join(later)}" if later else ""))
         left += later
@@ -126,6 +167,8 @@ def plan_part(today, need):
     if md:
         lines.append(f"缺跑 {len(md)} 天（每天一行，回報 ② 照抄）：")
         lines += ["  " + x for x in md]
+    if season:
+        lines.append(f"財報季模式：{len(need['flash'])} 家同時要快報 → 今天只做快報（最多 {CAPS['flash']} 家），補完、核對、公司分析等快報清完再做")
     if out:
         lines.append("優先順序（快報 → 補完 → 核對 → 新聞 → 日期待辦；同一類最早到期的先做）：")
         lines += ["  " + x for x in out]
@@ -351,8 +394,12 @@ def main():
     plan = plan_part(today, need)
     if plan:
         print("\n⑩ 補跑與優先順序：\n  " + "\n  ".join(plan))
-    for k in CAPS:
-        need[k] = need[k][:CAPS[k]]
+    caps, season = caps_for(need)
+    for k in caps:
+        need[k] = need[k][:caps[k]]
+    if season:
+        need["analysis"] = []
+    majors, redo = MJ.brief_lines(today), ([] if season else redo_analysis(today))
     files = []
     if need["flash"] or need["est"]:
         files.append("docs/schedule/flash.md（" + "、".join(need["flash"] + need["est"]) + "）")
@@ -362,7 +409,9 @@ def main():
         files.append("docs/schedule/verify.md（" + "、".join(need["verify"]) + "；用年度申報核對時再讀 docs/schedule/profile.md）")
     if need["analysis"]:
         files.append("docs/schedule/analysis.md（分析待寫：" + "、".join(need["analysis"]) + "）")
-    quiet = not (need["flash"] or need["est"] or need["complete"] or need["verify"] or need["analysis"])
+    if redo and not need["analysis"]:
+        files.append("docs/schedule/analysis.md（「重大申報後更新」一節：" + redo[0][0] + "）")
+    quiet = not (need["flash"] or need["est"] or need["complete"] or need["verify"] or need["analysis"] or majors or redo)
     print("\n⑪ 今天要讀的指令附件：" + ("無（安靜日：不讀附件，直接回報 → done）" if quiet else ""))
     for f in files:
         print("  · " + f)
@@ -371,6 +420,15 @@ def main():
         print("  · SEC 收件匣（Actions 已預抓新聞稿／XBRL 核對表，先看這個再決定要不要開網頁）：python3 tools/daily.py inbox " + " ".join(sec_codes))
     if need["stuck"]:
         print("  · 卡住的公司（" + "、".join(need["stuck"]) + "）只在回報置頂，不處理")
+    if majors or redo:
+        print("\n⑫ 重大申報（SEC；做法在 docs/SCHEDULE_PROMPT.md「⑫ 重大申報」）：")
+        for x in majors:
+            print("  · 還沒寫進時間軸：" + x)
+        for i, (code, d, n) in enumerate(redo):
+            print(f"  · 分析可能過時：{code} 的分析是 {d} 寫的，之後有 {n} 件重大申報 → " + ("今天更新這一家" if i == 0 and not need["analysis"] else "留到之後（一天最多更新一家，新一季的分析優先）"))
+    for x in (jload("data", "status", "latest.json", default={}) or {}).get("issues") or []:
+        if x["days"] >= 3:
+            print(f"\n通報還開著 {x['days']} 天：#{x['no']} {x['title']}（{x['url']}）→ 回報 ⑤ 寫一行，能修就修，修好就關掉")
     print("\n資料誠實：讀不到就 null＋「待確認」；validate 沒過不發佈。")
 
 

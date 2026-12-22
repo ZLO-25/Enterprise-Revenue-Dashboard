@@ -8,16 +8,17 @@
  每週日 06:00
    │
    ├─ ① 取得 repo，python3 tools/daily.py brief 只看「③ 新聞範圍」（過去一週或上次新聞日至今）
-   ├─ ② Sonnet 子代理：24 家公司各一次標題層級搜尋，只回傳「達標」的候選（附來源、日期）
+   ├─ ② Sonnet 子代理：所有啟用中的公司各一次標題層級搜尋，只回傳「達標」的候選（附來源、日期）
    ├─ ③ 主流程：公司公告／申報證實 → 已證實；只有媒體 → 待確定；寫進 milestones[]
    ├─ ④ validate → build → commit → push → 更新 Artifact（有寫入才做）
    ├─ ④b 總經一週摘要：python3 tools/daily.py macro（只讀檔，不搜尋、不花子代理）→ 照抄進回報
-   └─ ⑤ 記 token：tokens fill → 補上週各排程的實際結算 → tokens auto weekly-news → push，然後回報
+   ├─ ⑤ 記 token：tokens fill → 補上週各排程的實際結算 → tokens auto weekly-news → push
+   └─ ⑥ 補跑檢查：daily.py catchup → 這週每日檢查有缺跑或積壓就叫醒它一次（額度週日 01:00 剛重置），然後回報
 ```
 
 ## 步驟
 1. 取得 repo（`add_repo` owner `ZLO-25`、repo `Enterprise-Revenue-Dashboard`、access `push`），clone 一次、`register_repo_root`。先讀 `CLAUDE.md`（資料誠實規則）。
-2. `python3 tools/daily.py brief --wait-prep` 不用跑（週日不是檢查日）；若今天是週日且要順便刷新資料，用 `mcp__github__actions_run_trigger` 觸發 `daily-prep.yml` 一次，不必等。接著 `python3 tools/daily.py news-scope`：印出新聞範圍（從上次「每週新聞」日期到今天，最長 14 天；沒有紀錄就是過去 7 天）與 24 家公司代號、名稱、現有 `milestones` 最後一筆日期（避免重複寫），以及核心故事線與類別。
+2. `python3 tools/daily.py brief --wait-prep` 不用跑（週日不是檢查日）；若今天是週日且要順便刷新資料，用 `mcp__github__actions_run_trigger` 觸發 `daily-prep.yml` 一次，不必等。接著 `python3 tools/daily.py news-scope`：印出新聞範圍（從上次「每週新聞」日期到今天，最長 14 天；沒有紀錄就是過去 7 天）與所有啟用中公司的代號、名稱、現有 `milestones` 最後一筆日期（避免重複寫），以及核心故事線與類別。
 3. **用一個 Sonnet 子代理做搜尋**（Agent，`model: "sonnet"`，同一回合送出所有搜尋，不要一家一個子代理）。給它範圍、公司清單與下面「達標標準」，要求只回傳達標候選：公司、日期、一句話、來源名稱與網址、是公司公告還是媒體。不要叫它判斷投資意義。
 4. 達標標準（和舊每日 ④ 相同）：財測或營運變化（預告財報、上下修財測、重大訂單或合約）、資本動作（併購、分割、大額回購、增資、股利變動）、人事（執行長、財務長異動）、監管與法律（出口管制、反壟斷、重大訴訟、調查）、產業事件（主要客戶或對手財報出現與本公司直接相關的訊息）。股價漲跌本身不算。
 5. 主流程對每個候選：能開到公司公告或申報文件就標「已證實」（附連結）；只有媒體報導 → 「待確定」，寫媒體名稱，`unc:1`，`note` 以「待確定：」開頭。寫進該公司 `data/<代號>.json` 的 `milestones[]`（格式 `{d, cat, t, src, st:"p", unc?, note?}`，見 docs/DATA_SCHEMA.md 的 milestones[]；`src` 必填）；沒達標的不寫。**類別先對核心故事線**：寫入前看該公司頂層 `story`（`python3 tools/daily.py story` 一次列出全部公司的故事線與類別）。事件是在推進那條線（新世代量產、關鍵客戶或合約、監管核准、主要產能、故事線的挫折）→ `cat` 用 `story.cats` 裡的類別，頁面會自動標「核心」；不是 → 用一般類別。不可為了湊「核心」硬歸類；拿不準就用一般類別，並在回報寫一句。回報裡把歸到核心故事線的事件標「核心」。候選是併購、出售或分拆業務、新增或裁撤部門 → 回報加一行「<公司> 的公司簡介可能需要更新（原因）」，不自己改簡介。
@@ -30,11 +31,12 @@
    - 有「停更？」「抓不到」「連結失效」：原樣列進回報，不自己改 `data/macro/config.json`（檢修表在 docs/MACRO.md，等 ZL 說要修再修）。
 7. `python3 tools/daily.py mark news`（記錄本週新聞已跑），和下一步一起 commit。
 8. **記 token**（最後一步，不要省）：
-   - 先補實際結算：`python3 tools/daily.py tokens fill` 會列出還是「估計」的排程紀錄（最多 7 筆）。對每一筆呼叫 `list_events(session_id=<id>, kinds=["result"], limit=100)`，取**時間最早的那筆** result（排程本身那一回合；之後若有人工對話不要算進去），把各模型 modelUsage 的 inputTokens、cacheReadInputTokens、cacheCreationInputTokens、outputTokens 相加，連同 total_cost_usd、num_turns 寫回：
-     `python3 tools/daily.py tokens exact <id> --cost <total_cost_usd> --input N --cache-read N --cache-write N --output N --turns <num_turns>`
-     讀不到（has_more 要往前翻才找到就翻一次，仍沒有就跳過）維持估計值，回報寫一行。
-   - 再記本次：`python3 tools/daily.py tokens auto weekly-news`（自動讀本工作階段紀錄檔，含子代理，並重寫 reports/token-usage.md；不用 get_session，那個欄位不存在）。
+   - 先補實際結算：`python3 tools/daily.py tokens fill` 會列出「待補」（執行過、還沒有數字）與還是「估計」的排程紀錄。對每一筆呼叫 `list_events(session_id=<id>, kinds=["result"], limit=100)`，取**時間最早的那筆** result（排程本身那一回合；之後若有人工對話不要算進去），把 `total_cost_usd`、`num_turns` 和整段 `modelUsage` 貼進指令，加總交給程式，不要自己算：
+     `python3 tools/daily.py tokens exact <id> --cost <total_cost_usd> --turns <num_turns> --usage '{"<模型>":{"inputTokens":N,"cacheReadInputTokens":N,"cacheCreationInputTokens":N,"outputTokens":N,"costUSD":N}, …}'`
+     讀不到（has_more 要往前翻才找到就翻一次，仍沒有就跳過）：估計值維持原樣；「待補」的留到下週再試一次，第二次仍讀不到就 `tokens drop <id>`，回報寫一行。
+   - 再記本次：`python3 tools/daily.py tokens auto weekly-news`（讀不到工作階段紀錄檔時會自動記到「待補」，下週日補上，是正常結果）。
    - commit「token 用量 <日期>」並 push main（和步驟 7 同一個 commit 也可以）。
+8b. **補跑檢查**（前面都 push 完才做）：`python3 tools/daily.py catchup`。它說「不用補」就結束；說要補時：`python3 tools/daily.py mark extra` → commit → push main → `fire_trigger`（`trig_01CpC7MUpPAfrWAZfS4yxSxW`）**一次**。每日檢查會在它自己的討論串補做，不在這裡做它的工作。`fire_trigger` 失敗就在回報寫一行，不重試超過 1 次。
 9. 回報（繁體中文，10～16 行）：
 
 ```
@@ -45,7 +47,8 @@
 總經（公式判斷，不是買賣建議）：照步驟 6c 的輸出，依序寫 資料與健康｜換燈（轉差在前，★＝核心）｜提醒新出現與消失｜警訊計數｜台灣燈號；沒有變化就寫「本週沒有換燈、提醒沒有變」一行
 本週估值訊號：讀 data/daily/_signals.json 最近 7 天的 events（比門檻貴／便宜 15% 以上、回到附近），每則一行；沒有就寫「本週沒有」。提醒，不是買賣建議
 上週 token：照 reports/token-usage.md 最近一週那張表的合計與每個排程的平均
-本次新聞排程用量：總 xx、約 $xx（不含子代理）
+本次新聞排程用量：總 xx、約 $xx（記到待補時寫「下週日補上」）
+補跑檢查：照步驟 8b 的輸出寫一行（不用補／已叫醒每日檢查補 N 天）
 ```
 
 ## 晚跑或補跑

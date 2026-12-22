@@ -35,6 +35,8 @@ python3 tools/daily.py          # 每日排程今天的工作清單與狀態（s
 python3 tools/daily.py story    # 各公司核心故事線與類別（寫 milestones 前先對；屬於故事線的事件 cat 用 story.cats）
 python3 tools/daily.py brief    # 每日排程的一頁摘要（清單＋股價＋論點卡轉差＋本益比＋今天要讀哪些附件）
 python3 tools/daily.py inbox [代號]      # SEC 收件匣：Actions（daily-prep）預抓的財報新聞稿 data/inbox/<代號>/pr-*.txt＋XBRL 核對表（快報、核對先看，tools/sec_inbox.py）
+python3 tools/daily.py catchup        # 週日排程最後一步：每日檢查有缺跑或積壓時，說要不要補觸發
+python3 tools/daily.py major-done <申報編號> --note "原因"   # 重大申報看過、不用寫進時間軸
 python3 tools/daily.py macro          # 總經一週摘要：換燈、觀念提醒的新增與消失、警訊計數、資料健康（每週日排程用；只讀檔，tools/macro_brief.py）
 python3 tools/daily.py trend-facts    # 世界趨勢月報的事實表（網站財報數字一頁，tools/trend_facts.py）
 python3 tools/company_brief.py <代號>  # 分析用的公司一頁摘要（不要整份讀 data/<代號>.json；含巴菲特＋蒙格檢查表摘要）
@@ -61,9 +63,10 @@ python3 tools/tw_sbc.py <tw-raw 分支的 raw/<股票代號>/fs> <代號>   # �
 
 ## 每日準備與系統健康
 - GitHub 排程固定晚 4～6 小時、每個工作一天只跑 1～3 次（實測 2026-11），加備援班沒用。每日檢查用 `python3 tools/daily.py brief --wait-prep` 手動觸發 Actions 的 `daily-prep`（SEC 清單、預估快照、叫醒股價與期貨、算健康狀態）並等它做完。
+- 重大申報監看：`tools/major.py`（由 `sec_feed.py` 呼叫，只由 Actions 跑）看換執行長／財務長、換會計師、財報不可依賴、延後申報、內控無效，寫進 `data/sec-feed.json` 的 `major[]`；首頁與個股頁直接讀，摘要 ⑫ 列出還沒寫進 milestones 的。判斷規則改了要同時改 `tools/tests/test_major.py`。
 - SEC 收件匣：`tools/sec_inbox.py`（只由 Actions 的 daily-prep 跑）寫 `data/inbox/`（新聞稿文字＋XBRL 核對表）並重算 `data/bs-raw/`；只是「準備」與「核對」，不自動改 `data/<代號>.json`。
 - 所有自動工作登記在 `data/status/jobs.json`（頻率、做法、重試；Claude 維護，文字照 workflow 與程式實際寫的）；新增 workflow 或 Claude 排程要同時登記，`tools/tests/test_jobs.py` 會擋。重試用 `tools/retry.sh <次數> <第一次等待秒數> <指令…>`。
-- 系統健康：`python3 tools/status.py` → `data/status/latest.json`（只由 Actions 寫，網站「系統健康」頁讀它）；紅燈才開 issue。估值門檻被穿越的訊號：`tools/signals.py` → `data/daily/_signals.json`（只由 Actions 寫）。
+- 系統健康：`python3 tools/status.py` → `data/status/latest.json`（只由 Actions 寫，網站「系統健康」頁讀它）；紅燈才開 issue。「有跑但其實壞掉」也要亮：資料是空的、跑到時間上限被取消、沒設通知管道、issue 開著沒處理。新增檢查時看**資料內容**，不要只看 workflow 有沒有成功。估值門檻被穿越的訊號：`tools/signals.py` → `data/daily/_signals.json`（只由 Actions 寫）。
 
 ## 總經儀表板（macro/）
 - 說明在 [`docs/MACRO.md`](docs/MACRO.md)。指標清單、四階段對照表、外部連結在 `data/macro/config.json`（Claude 維護）；`data/macro/latest.json` **只由 GitHub Actions（macro-weekly，`tools/macro_fetch.py`）寫入**，Claude 不手填、不修改；美元・利率・通膨對照圖的 `data/macro/overlay.json` 同樣只由 macro-weekly（`tools/macro_overlay.py`）寫。daily-prep 平日每天叫醒它一次，18 小時內沒抓過就重抓（2026-11-22 起，日資料才不會落後好幾天）。

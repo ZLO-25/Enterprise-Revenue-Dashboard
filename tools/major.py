@@ -4,7 +4,7 @@
 因此晚了 8 天才上站，季報裡「內部控制無效」的結論也沒人看到。這支補上這一塊。
 
   看哪些（label 是頁面上的說法）：
-    8-K 5.02   高階主管異動   ← 只有提到執行長／財務長的離任或任命才算重要（一般董事改選、薪酬不算）
+    8-K 5.02   高階主管異動   ← 只有提到執行長／財務長的離任、任命或復職才算重要（一般董事改選、薪酬不算）
     8-K 4.01   更換會計師
     8-K 4.02   先前的財報不可再依賴
     8-K 1.03   破產或接管      8-K 3.01  不符上市規定或下市通知
@@ -32,7 +32,7 @@ ITEMS = {"4.02": ("nonreliance", "先前的財報不可再依賴"), "4.01": ("au
 ROLE = r"(chief executive officer|chief financial officer|\bCEO\b|\bCFO\b|principal financial officer|principal executive officer)"
 LEAVE = r"(resign\w*|retire\w*|step(?:s|ped|ping)? down|depart\w*|terminat\w*|separat\w*|cease[sd]? to (?:be|serve)|removed)"
 STAY = r"\b(?:remain\w*|continu\w*)\b.{0,60}?" + ROLE
-JOIN = r"(?:appoint\w*|named?|names|elect\w*|promot\w*|succeed\w*|assum\w*)"
+JOIN = r"(?:(?:re)?appoint\w*|reinstat\w*|named?|names|elect\w*|promot\w*|succeed\w*|assum\w*)"
 
 
 def acc_key(acc):
@@ -50,14 +50,14 @@ def sentences(text):
 
 
 def item_text(text, item):
-    """8-K 裡某個 Item 的內文（到下一個 Item 或簽名為止）；找不到標題就回傳全文。"""
+    """8-K 裡某個 Item 的內文（到下一個 Item 或簽名為止）；找不到標題就回傳全文。內文裡也會提到「Item 5.02」這幾個字，所以取最長的那一段。"""
     t = re.sub(r"\s+", " ", text or "")
-    m = list(re.finditer(r"item\s*" + re.escape(item) + r"\b", t, re.I))
-    if not m:
-        return t
-    body = t[m[-1].end():]
-    end = re.search(r"item\s*\d\.\d\d\b|signatures?\s+pursuant", body, re.I)
-    return body[:end.start()] if end else body
+    bodies = []
+    for m in re.finditer(r"item\s*" + re.escape(item) + r"\b", t, re.I):
+        body = t[m.end():]
+        end = re.search(r"item\s*\d\.\d\d\b|signatures?\s+pursuant", body, re.I)
+        bodies.append(body[:end.start()] if end else body)
+    return max(bodies, key=len) if bodies else t
 
 
 def exec_change(text):

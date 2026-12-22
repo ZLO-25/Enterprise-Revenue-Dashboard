@@ -382,6 +382,10 @@ def tokens_block(today):
         s["tokens"] += n; s["usd"] = round(s["usd"] + r.get("costUsd", 0), 2); s["runs"] += 1
         runs.append({"date": r["date"], "routine": names.get(r["routine"], r["routine"]), "tokens": n, "usd": r.get("costUsd", 0),
                      "turns": r.get("turns"), "exact": bool(r.get("exact"))})
+    # 執行過但數字還沒補上的（容器讀不到紀錄檔時先記在 pending）：明細照列，tokens 是 null，不計入每週合計
+    runs += [{"date": r["date"], "routine": names.get(r["routine"], r["routine"]), "tokens": None, "usd": None, "turns": None, "exact": False, "pending": True}
+             for r in T.get("pending") or [] if r["date"] >= cut]
+    runs.sort(key=lambda r: r["date"])
     return [weeks[w] for w in sorted(weeks)], runs[::-1][:30]
 
 

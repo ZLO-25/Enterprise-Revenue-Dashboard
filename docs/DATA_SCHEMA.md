@@ -201,7 +201,13 @@ data/<代號>.json ──► assets/adapters.js（轉接層：各種格式 → �
 只用 `tools/daily.py`（`set`／`try`／`done`）改這個檔案，不手改。`companies.json` 每家有 `tz`（公布時區 US／TW／KR…），美股另有 `cik`（SEC 申報清單用）。
 
 ### `data/sec-feed.json`
-`{"fetched","companies":{"<代號>":{"earnings8k":[{date,acc,doc}],"periodic":[{date,form,period,acc,doc}]}}}`：最近 3 筆 8-K Item 2.02（財報新聞稿）與 10-Q／10-K 申報，由 `.github/workflows/sec-feed.yml` 每週二至六 07:05（台北）寫入，Claude 不手填。已實測 GitHub Actions 讀得到 data.sec.gov（容器內讀不到）。
+`{"fetched","companies":{"<代號>":{"earnings8k":[{date,acc,doc}],"periodic":[{date,form,period,acc,doc}],"major":[…]}}}`：最近 3 筆 8-K Item 2.02（財報新聞稿）與 10-Q／10-K 申報，由 `.github/workflows/sec-feed.yml` 每週二至六 07:05（台北）寫入，Claude 不手填。已實測 GitHub Actions 讀得到 data.sec.gov（容器內讀不到）。
+
+`major[]`（2026-12 起，規則唯一出處 `tools/major.py`）＝最近 120 天財報以外的重要申報：`{date, form, item?, kind, label, who?, high, quote?, url, acc, doc, unread?}`
+- `kind`：`exec` 高階主管異動（8-K 5.02）、`auditor` 換會計師、`nonreliance` 財報不可再依賴、`bankruptcy`、`listing` 下市通知、`late` 延後申報（NT 10-Q／K）、`controls` 季報年報裡公司對揭露控制的結論
+- `high:true` 才會出現在首頁、個股頁與每日摘要 ⑫。`exec` 要讀到「執行長／財務長 離任、任命或復職」那一句才是 true；`controls` 要讀到「not effective」才是 true。`quote` 是原文那一句（查證用）
+- `unread:true`＝這次沒讀到原文，不判斷，下次再讀。台股、韓股、ASML（交 6-K）沒有這些資料
+- 處理完的定義：該公司 `milestones[].src` 含同一個申報編號，或 `data/calendar.json` 的 `majorDone` 有它（`daily.py major-done`）
 
 ## 一頁季度摘要、財測歷史、市場預期（2026-11 新增，階段 2）
 

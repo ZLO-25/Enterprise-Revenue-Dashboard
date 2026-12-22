@@ -23,6 +23,7 @@
 .st-sum{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .st-pill{font-size:.85rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .st-pill.red{border-color:var(--bad-text);color:var(--bad-text);font-weight:600}
+.st-iss{margin:4px 0 0;padding-left:1.1em}.st-iss li{overflow-wrap:anywhere}
 .st-bar{height:8px;border-radius:4px;background:var(--s1);min-width:2px}
 @media (max-width:640px){.st-tbl{font-size:.85rem}.st-tbl th,.st-tbl td{padding:7px 6px}.st-tbl .hide-s{display:none}.st-tbl td{overflow-wrap:anywhere}}
 </style>
@@ -47,6 +48,7 @@
     <p class="lede">這頁回答一個問題：「現在哪些自動工作有跑、哪些資料過期了？」紅燈代表需要你注意（同時會開 GitHub issue 寄信），黃燈只是提醒，綠燈代表正常。每一列都寫了多久跑一次、怎麼跑、失敗會怎麼重試。</p>
     <div class="meta-row"><span id="stSub">讀取中…</span></div>
     <div class="st-sum" id="stSum"></div>
+    <div id="stIss" hidden></div>
   </header>
 
   <section id="actions">
@@ -134,6 +136,10 @@
     var all = S.actions.concat(S.routines), red = all.filter(function (r) { return r.light === "red"; }).length + S.companies.filter(function (r) { return r.light === "red"; }).length;
     var yel = all.filter(function (r) { return r.light === "yellow"; }).length;
     $("stSum").innerHTML = '<span class="st-pill ' + (red ? "red" : "") + '">' + (red ? "紅燈 " + red + " 項" : "沒有紅燈") + "</span>" + (yel ? '<span class="st-pill">提醒 ' + yel + " 項</span>" : "");
+    var iss = S.issues || [];
+    $("stIss").hidden = !iss.length;
+    $("stIss").innerHTML = iss.length ? '<p class="note"><b>還沒處理的通報（GitHub issue）</b></p><ul class="st-iss">' + iss.map(function (i) {
+      return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">#' + esc(i.no) + " " + esc(i.title) + "</a>　開了 " + esc(i.days) + " 天</li>"; }).join("") + "</ul>" : "";
     tbl($("stAct"), JOB_HEAD("工作"), S.actions.map(jobRow), "沒有資料");
     tbl($("stRou"), JOB_HEAD("排程"), S.routines.map(jobRow), "沒有資料");
     tbl($("stOnd"), JOB_HEAD("工作"), ond.map(jobRow), "沒有資料");
@@ -152,6 +158,7 @@
         "</td><td class='hide-s' style='width:40%'><div class='st-bar' style='width:" + Math.max(2, Math.round(t.tokens / mx * 100)) + "%;background:var(--s1)'></div></td></tr>";
     }), "還沒有紀錄（排程第一次記錄後出現）");
     tbl($("stTokRuns"), [["日期", ""], ["排程", ""], ["總 token", "n"], ["回覆次數", "n hide-s"], ["約 USD", "n"], ["來源", ""]], (S.tokenRuns || []).map(function (r) {
+      if (r.pending) return "<tr><td class='n'>" + esc(r.date.slice(5)) + "</td><td>" + esc(r.routine) + "</td><td class='n'>—</td><td class='n hide-s'>—</td><td class='n'>—</td><td>待補（每週日補上）</td></tr>";
       return "<tr><td class='n'>" + esc(r.date.slice(5)) + "</td><td>" + esc(r.routine) + "</td><td class='n'>" + (r.tokens / 1e6).toFixed(2) + "M</td><td class='n hide-s'>" + esc(r.turns == null ? "—" : r.turns) +
         "</td><td class='n'>$" + Number(r.usd).toFixed(2) + "</td><td>" + (r.exact ? "實際結算" : "估計") + "</td></tr>";
     }), "還沒有紀錄");
