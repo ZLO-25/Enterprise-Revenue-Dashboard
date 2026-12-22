@@ -96,6 +96,10 @@ python3 tools/tw_sbc.py <tw-raw 分支的 raw/<股票代號>/fs> <代號>   # �
 ## 風險指標（夏普率等）
 - 年化報酬、最大回撤、夏普率、Sortino 只在 `assets/risk.js` 算（回測、ETF、個股頁共用；前端算、0 token），無風險利率讀 `quant/data/rates.json`（只由 Actions rates-weekly 寫）。只是參考，不進論點卡、估值門檻、每日檢查。說明在 `docs/QUANT.md`。
 
+## 手機版面
+- 參考用章節（教學、數據表、小辭典、來源）在 `<section>` 加 `data-fold`：手機預設收合、桌機照常展開（`assets/fold.js`；章節一定要有 `.sec-head h2`）。新頁面沿用，冒煙測試會檢查。
+- 回測股價的來源錯誤只在 `quant/config/price-fixes.json` 修，要有查證紀錄（`docs/QUANT.md`）。
+
 ## 回測頁的歷次股災回顧
 - 事件清單在 `quant/config/crashes.json`（Claude 維護，只放名稱與時間視窗）；跌幅、天數、回本時間**一律由 `quant/js/engine.js` 的 `crashInWindow()` 用指數歷史資料算**，不手填、不引用社群貼文或媒體的數字。算不出來就顯示沒有資料或待確認。說明在 `docs/QUANT.md`。
 

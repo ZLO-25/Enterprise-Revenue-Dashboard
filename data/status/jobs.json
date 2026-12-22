@@ -87,7 +87,7 @@
    "branch": "main",
    "kind": "daily",
    "freq": "台北週二～六 06:30；quant/tickers.json 或 quant/scripts 改動 push 到 main 時也跑；可手動觸發",
-   "method": "先跑回測校正規則單元測試，再跑 quant/scripts/fetch_data.py 用 yfinance 下載價格，只寫 quant/data 並提交",
+   "method": "先跑回測校正規則單元測試，再跑 quant/scripts/fetch_data.py 用 yfinance 下載價格，照 quant/config/price-fixes.json 修正已查證的來源錯誤，只寫 quant/data 並提交",
    "retry": "下載整支最多試 3 次（失敗後等 120、240 秒；重跑只會覆寫價格檔，安全）；某檔抓不到沿用上次資料，只有全部失敗才標紅燈；提交推送最多 3 次（各等 15 秒）；沒有備援班次，下一個平日排程自然補上"
   },
   {

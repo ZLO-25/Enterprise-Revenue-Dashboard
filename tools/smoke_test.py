@@ -323,7 +323,7 @@ def main():
                 if path == "/":
                     # 體質記分板：一列一家公司；選「全部」後每一組欄位都不可以比畫面寬
                     pg.click('#scoreSec button[data-sec="全部"]', timeout=5000)
-                    rows, want = pg.evaluate("[document.querySelectorAll('#scoreTbl tbody tr').length, ALL.length]")
+                    rows, want = pg.evaluate("[document.querySelectorAll('#scoreTbl tbody tr').length, Number(document.querySelector('#scoreSec button[data-sec=全部] .n').textContent)]")
                     if rows != want or rows < 20:
                         errs.append(f"記分板應有 {want} 列，實際 {rows}")
                     for g in ("steady", "earn", "price", "grow"):
