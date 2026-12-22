@@ -54,6 +54,28 @@ class Transcript(unittest.TestCase):
         r = T.load()["runs"][0]
         self.assertTrue(r["exact"]); self.assertEqual(r["costUsd"], 2.5); self.assertEqual(r["turns"], 40)
 
+    def test_missing_transcript_goes_pending_then_exact(self):
+        """容器讀不到紀錄檔（2026-12-06 起）：先記待補、不寫數字；之後用 modelUsage 補成實際結算。"""
+        env = {"CLAUDE_CODE_SESSION_ID": "nope", "CLAUDE_CODE_REMOTE_SESSION_ID": "cse_ABC"}
+        T.auto(datetime.date(2026, 12, 22), ["daily"], env=env, home=self.home)
+        T.auto(datetime.date(2026, 12, 22), ["daily"], env=env, home=self.home)      # 重跑不會變兩筆
+        d = T.load()
+        self.assertEqual(d["runs"], [])
+        self.assertEqual(d["pending"], [{"date": "2026-12-22", "routine": "daily", "session": "session_ABC"}])
+        u = {"claude-opus-5-6": {"inputTokens": 50, "cacheReadInputTokens": 3000, "cacheCreationInputTokens": 200, "outputTokens": 10, "costUSD": 2.88},
+             "claude-haiku-5-5": {"inputTokens": 100, "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0, "outputTokens": 5, "costUSD": 0.02}}
+        T.exact(["session_ABC", "--cost", "2.899", "--turns", "55", "--usage", json.dumps(u)])
+        d = T.load()
+        self.assertNotIn("pending", d)
+        r = d["runs"][0]
+        self.assertEqual((T.total(r), r["model"], r["turns"], r["exact"], r["date"]), (3365, "claude-opus-5-6", 55, True, "2026-12-22"))
+
+    def test_exact_without_numbers_refused(self):
+        T.put_pending(datetime.date(2026, 12, 22), "daily", "session_ABC")
+        with self.assertRaises(SystemExit):
+            T.exact(["session_ABC", "--cost", "1"])
+        self.assertEqual(T.load()["runs"], [])
+
     def test_rates_from_exact_runs(self):
         runs = [{"exact": True, "models": {"claude-opus-5-5": {"input": 0, "cacheRead": 2_000_000, "cacheWrite": 0, "output": 0, "costUsd": 1.0}}}]
         self.assertAlmostEqual(T.rates(runs)["opus"], 0.5)

@@ -86,6 +86,7 @@ const LT = (() => {
   /* ---------- 公司頁的「長期觀察」卡片 ---------- */
   function render(el, N, M) {
     if (typeof ANALYSIS !== 'undefined') ANALYSIS.mount(el.closest('section'), N);
+    if (typeof MAJOR !== 'undefined') MAJOR.mount(N);   // 放在分析卡上面：先看「之後又發生什麼」，再看結論
     if (typeof THESIS !== 'undefined') THESIS.mount(el.closest('section'), N);
     if (typeof BUFFETT !== 'undefined') BUFFETT.mount(el.closest('section'), N);
     if (typeof F13LINE !== 'undefined') F13LINE.mount(el.closest('section'), N);

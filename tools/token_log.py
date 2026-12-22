@@ -15,12 +15,16 @@
   │ 排程結束後才有，所以由下一次每週新聞排程用 `tokens fill` 列出要補的，  │
   │ 再 `tokens exact <session> --cost X ...` 把估計換成實際（exact=true）  │
   └──────────────────────────────────────────────────────────────────────┘
+  2026-12-06 起容器裡常常找不到 ① 的紀錄檔：`tokens auto` 改成先把這次的工作階段記到 pending（待補），
+  不再失敗；每週新聞排程的 `tokens fill` 會把它和估計值一起列出來，用 ② 補成實際數字。
 
 用法：
   python3 tools/daily.py tokens auto <排程名>    讀本工作階段紀錄檔，記一筆（排程最後一步用這個）
   python3 tools/daily.py tokens add <排程名> --session S --input N --cache-read N --cache-write N --output N --cost X [--exact] [--turns N] [--date D]
-  python3 tools/daily.py tokens exact <session> --cost X [--input N --cache-read N --cache-write N --output N --turns N]
-  python3 tools/daily.py tokens fill             列出還是估計值、需要用 list_events 補實際結算的 session
+  python3 tools/daily.py tokens exact <session> --cost X --turns N --usage '<result 事件的 modelUsage 那段 JSON>'   （程式自己加總；估計值與待補都用這個）
+  python3 tools/daily.py tokens exact <session> --cost X [--input N --cache-read N --cache-write N --output N --turns N]   （沒有 modelUsage 時）
+  python3 tools/daily.py tokens fill             列出待補、還是估計值的 session（用 list_events 補實際結算）
+  python3 tools/daily.py tokens drop <session>   讀不到結算的待補項目：移出清單（不記數字）
   python3 tools/daily.py tokens report           重寫 reports/token-usage.md（每週一張表）
   python3 tools/daily.py tokens week             印最近 7 天各排程用量
 排程名固定：daily（每日檢查）、weekly-news（每週新聞）、trend（趨勢月報）、mcap（市值檢查）、daily-shadow（新版測試）
@@ -141,8 +145,36 @@ def estimate(models, runs):
 
 
 def put(d, run):
+    drop_pending(d, run.get("session"))
     d["runs"] = [r for r in d["runs"] if not (run["session"] and r.get("session") == run["session"])] + [run]
     d["runs"].sort(key=lambda r: (r["date"], r.get("routine", "")))
+
+
+def drop_pending(d, sid):
+    left = [x for x in d.get("pending") or [] if x["session"] != sid]
+    if left:
+        d["pending"] = left
+    else:
+        d.pop("pending", None)
+
+
+def put_pending(today, name, sid):
+    """紀錄檔讀不到：先記下是哪個工作階段（不寫任何數字），之後用執行結算補。"""
+    d = load()
+    if any(r.get("session") == sid for r in d["runs"]):
+        print(f"{sid} 已經有紀錄，不用補"); return
+    d["pending"] = [x for x in d.get("pending") or [] if x["session"] != sid] + [{"date": today.isoformat(), "routine": name, "session": sid}]
+    save(d)
+    print(f"容器裡找不到工作階段紀錄檔：已把 {name} {today.isoformat()}（{sid}）記到待補清單，每週新聞排程會用執行結算補上數字")
+
+
+def from_usage(u):
+    """result 事件的 modelUsage → {模型: 欄位}（程式加總，不要自己心算）。"""
+    out = {}
+    for m, x in u.items():
+        out[m] = {"input": int(x.get("inputTokens", 0)), "cacheRead": int(x.get("cacheReadInputTokens", 0)), "cacheWrite": int(x.get("cacheCreationInputTokens", 0)),
+                  "output": int(x.get("outputTokens", 0)), "costUsd": round(float(x.get("costUSD", 0)), 4)}
+    return out
 
 
 def auto(today, a, env=None, home=None):
@@ -154,11 +186,12 @@ def auto(today, a, env=None, home=None):
     if not uuid:
         sys.exit("讀不到 CLAUDE_CODE_SESSION_ID：不是在 Claude Code 工作階段裡執行，無法自動記錄")
     main, subs = transcript_files(uuid, home)
-    if not main:
-        sys.exit(f"找不到工作階段紀錄檔（{uuid}.jsonl）")
-    models = sum_transcript(main + subs)
+    models = sum_transcript(main + subs) if main else None
     if not models:
-        sys.exit("紀錄檔裡沒有任何用量")
+        sid = norm_session(env.get("CLAUDE_CODE_REMOTE_SESSION_ID", ""))
+        if not sid:
+            sys.exit(f"找不到工作階段紀錄檔（{uuid}.jsonl），也讀不到遠端工作階段代號，無法記錄")
+        return put_pending(today, name, sid)
     d = load()
     R = rates(d["runs"])
     for m, s in models.items():
@@ -204,26 +237,44 @@ def add(today, a):
 
 def exact(a):
     sid, o = norm_session(a[0]), opts(a[1:])
+    if "cost" not in o:
+        sys.exit("用法：tokens exact <session> --cost X --turns N --usage '<modelUsage JSON>'")
     d = load()
-    hit = [r for r in d["runs"] if r.get("session") == sid]
-    if not hit:
-        sys.exit(f"沒有 {sid} 的紀錄")
-    r = hit[0]
+    r = next((x for x in d["runs"] if x.get("session") == sid), None)
+    if r is None:
+        p = next((x for x in d.get("pending") or [] if x["session"] == sid), None)
+        if not p:
+            sys.exit(f"沒有 {sid} 的紀錄（待補清單也沒有；要新增用 tokens add）")
+        r = {"date": p["date"], "routine": p["routine"], "session": sid, "model": "", **{k: 0 for k in FIELDS}}
+        put(d, r)
+    if "usage" in o:
+        r["models"] = from_usage(json.loads(o["usage"]))
+        r["model"] = max(r["models"], key=lambda m: total(r["models"][m]))
+        for k in FIELDS:
+            r[k] = sum(x[k] for x in r["models"].values())
     r["costUsd"] = round(float(o["cost"]), 2)
     for src, dst in (("input", "input"), ("cache-read", "cacheRead"), ("cache-write", "cacheWrite"), ("output", "output"), ("turns", "turns")):
         if src in o:
             r[dst] = int(o[src])
+    if total(r) == 0:
+        sys.exit("沒有用量數字：請加 --usage 或 --input／--cache-read／--cache-write／--output")
+    if o.get("note"):
+        r["note"] = o["note"]
     r["exact"], r["src"] = True, "result"
     save(d)
     print(f"{r['date']} {r['routine']} 換成實際結算：{fmt(total(r))} tokens、${r['costUsd']}")
 
 
 def fill():
-    rs = [r for r in load()["runs"] if not r.get("exact") and r.get("session", "").startswith("session_")]
-    if not rs:
+    d = load()
+    pend = d.get("pending") or []
+    rs = [r for r in d["runs"] if not r.get("exact") and r.get("session", "").startswith("session_")]
+    if not rs and not pend:
         print("沒有需要補實際結算的紀錄"); return
-    print("用 list_events(session_id=<下列 id>, kinds=[\"result\"], limit=100) 讀「第一筆」result 的 total_cost_usd 與 modelUsage，"
-          "再 tokens exact <id> --cost X --input … --cache-read … --cache-write … --output … --turns <num_turns>：")
+    print("用 list_events(session_id=<下列 id>, kinds=[\"result\"], limit=100) 讀「第一筆」result 的 total_cost_usd、num_turns、modelUsage，"
+          "再 tokens exact <id> --cost <total_cost_usd> --turns <num_turns> --usage '<modelUsage JSON>'（讀不到就 tokens drop <id>，不要手填）：")
+    for r in pend:
+        print(f"  {r['session']}  {r['date']} {NAMES.get(r['routine'], r['routine'])}  待補（還沒有數字）")
     for r in rs[-7:]:
         print(f"  {r['session']}  {r['date']} {NAMES.get(r['routine'], r['routine'])}  目前估計 ${r['costUsd']}")
 
@@ -260,6 +311,8 @@ def report():
     L += ["## 每次明細（最近 30 筆）", "", "| 日期 | 排程 | 總 token | 回覆次數 | 約 USD | 來源 |", "| --- | --- | --- | --- | --- | --- |"]
     for r in d["runs"][-30:][::-1]:
         L.append(f"| {r['date']} | {NAMES.get(r['routine'], r['routine'])} | {fmt(total(r))} | {r.get('turns', '—')} | {r['costUsd']:.2f} | {'執行結算' if r.get('exact') else '紀錄檔（估計）'} |")
+    if d.get("pending"):
+        L += ["", "待補（執行過、數字還沒補上，不計入上面的合計）：" + "、".join(f"{x['date']} {NAMES.get(x['routine'], x['routine'])}" for x in d["pending"])]
     with open(REPORT, "w", encoding="utf8") as f:
         f.write("\n".join(L).rstrip() + "\n")
     print(f"已寫 reports/token-usage.md（{len(W)} 週）")
@@ -288,6 +341,8 @@ def main(today, a):
         add(today, a[1:]); return report()
     if cmd == "exact":
         exact(a[1:]); return report()
+    if cmd == "drop":
+        d = load(); drop_pending(d, norm_session(a[1])); save(d); print("已移出待補清單"); return report()
     if cmd == "fill":
         return fill()
     if cmd == "report":

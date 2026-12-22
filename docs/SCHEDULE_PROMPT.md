@@ -33,7 +33,7 @@
 ## ⓪ 準備（一回合）
 1. clone（沒權限先 `add_repo`：owner `ZLO-25`、repo `Enterprise-Revenue-Dashboard`、access `push`）。
 2. `python3 tools/daily.py brief --wait-prep`（**Bash 的 timeout 設 300000**，它最多會等 4 分鐘）。GitHub 排程固定晚 4～6 小時，所以不等排程：這一步會手動觸發 Actions 的 `daily-prep`（SEC 清單、預估快照、股價、期貨、系統健康狀態），等它做完（最多 4 分鐘）再 pull。輸出第一行是結果；「✗」開頭 → 回報 ⑤ 寫一行（資料可能是舊的），其餘照做。若第一行說 gh 不可用且你有 GitHub 工具，用 `mcp__github__actions_run_trigger` 觸發 `daily-prep.yml`（ref main）一次就好，不用等。（測試模式 `--today` 不會觸發也不會等。）**它印的就是今天的工作範圍**，各段意思：
-   ① 到期要快報 ② 進行中（補完／核對） ④ 未來 7 天 ⑤ 卡住 ⑥ 日期待辦（照每項的「做法」做） ⑦ 股價 ⑧ 論點卡轉差（體質／估值分兩行；估值紅燈是股價變貴，不置頂） ⑨ 本益比 ⑩ 補跑與優先順序（有缺跑或積壓才出現） ⑪ 要讀哪些附件（含「分析待寫」→ docs/schedule/analysis.md：財報補完後跑公司分析 skill，結論放個股頁標題下方）。
+   ① 到期要快報 ② 進行中（補完／核對） ④ 未來 7 天 ⑤ 卡住 ⑥ 日期待辦（照每項的「做法」做） ⑦ 股價 ⑧ 論點卡轉差（體質／估值分兩行；估值紅燈是股價變貴，不置頂） ⑨ 本益比 ⑩ 補跑與優先順序（有缺跑或積壓才出現） ⑪ 要讀哪些附件（含「分析待寫」→ docs/schedule/analysis.md：財報補完後跑公司分析 skill，結論放個股頁標題下方） ⑫ 重大申報（有才出現，做法見下面「⑫ 重大申報」） 最後可能有「通報還開著」（GitHub issue 3 天以上沒處理 → 回報 ⑤ 寫一行，能修就修、修好就關）。
    - 「缺跑」有日期 → 回報寫明補了哪幾天（到期判斷會自動包含）。
    - ⑦ 股價有 ✗ → 手動觸發 prices-monthly 一次（`mcp__github__actions_run_trigger`），回報說明；仍然不可自己填股價。
 3. 只讀 ⑪ 列出的附件，照附件做（附件是舊版同一節的原文，拆出來而已）。
@@ -46,13 +46,27 @@
             ──► 每類有上限（快報 2、補完 2、核對 3），超過的「留到下一次」
             ──► 每家做完：validate → commit → push → daily.py set（做一家存一家）
             ──► 還有積壓：今天加跑一次（fire_trigger，每天最多一次），其餘明天
+            ──► 整週額度用完：週日 01:00（台北）重置，週日 06:00 的每週新聞排程最後一步會檢查並叫醒這份排程補跑
 ```
+- **先看是不是已經有人補過**：這次執行如果是「額度用完被中斷、重置後才接著跑」的，先 `git pull` 再跑一次 `brief`。`data/calendar.json` 的 `lastSuccess` 已經是今天（或比這次原定日期晚），而且 ⑩ 沒有積壓 → 回報一行「<原定日期> 的檢查已由之後的執行補做」就結束，不重做、不提問。同時有好幾個被中斷的執行醒來時，每一個都照這條，所以只有第一個會真的做事。
+- **財報季模式**（⑩ 會寫「財報季模式」）：同一天有 3 家以上要快報時，只做快報（最多 4 家），補完、核對、公司分析等快報清完的日子再做。用意是額度有限時先讓每一家的數字上線。
 - **做一家存一家**：每家公司 validate 通過就立刻 commit＋push＋`daily.py set`，不要等全部做完。中途額度用完時，做完的不會遺失，下一次也不會重做。
 - **不重複寫**：開始快報前先檢查 `data/<代號>.json` 最後一季是不是已經是目標季度（上一次可能已 push 資料、還沒 set 狀態）。已經有而且 validate 通過 → 只補 `daily.py set`，不重寫。
-- **新聞**：每日檢查不搜尋新聞（2026-11-18 起）；每週日 06:00 由另一個排程（docs/WEEKLY_NEWS_PROMPT.md）做。
+- **新聞**：每日檢查不搜尋新聞（2026-11-18 起）；每週日 06:00 由另一個排程（docs/WEEKLY_NEWS_PROMPT.md）做；它也負責週日的補跑檢查與補記 token。
 - **缺跑日的回報**：② 段照抄 ⑩ 的每日一行，不為每一天各寫一份回報。
 - **加跑與補觸發**：⑩ 說要 fire_trigger 時才做，做完立刻 `python3 tools/daily.py mark extra`（或 `mark trend`）並 push `data/calendar.json`，避免重複觸發。
 - **股價、市場預期快照、SEC 清單、市值、期貨**都是 GitHub Actions 做的，額度用完也照常跑，不需要補；市場預期**不回補**的規則不變。
+
+## ⑫ 重大申報（摘要 ⑫ 有列出才做）
+Actions 每天看 SEC 有沒有財報以外的重要申報（規則在 `tools/major.py`）：執行長或財務長離任、任命、復職（8-K 5.02）、換會計師（4.01）、先前財報不可依賴（4.02）、破產（1.03）、下市通知（3.01）、季報年報延後申報（NT 10-Q／NT 10-K）、公司自己說揭露控制無效（10-Q／10-K）。首頁與個股頁會自動顯示申報類型；Claude 要做的是補上中文說明。
+```
+ 「還沒寫進時間軸」 ──► WebFetch 讀原文（連結在摘要裡）──► 寫進 data/<代號>.json 的 milestones[]（src 放那份申報的連結 → 清單自動消掉）
+                                                        └► 不值得寫（例：只是前一份的重複說明）→ python3 tools/daily.py major-done <編號> --note "原因"
+ 「分析可能過時」   ──► 一天最多一家：照 docs/schedule/analysis.md「重大申報後更新」
+```
+- 一次最多處理 5 份，讀不到原文就留著，回報 ⑤ 寫一行「待確認：原文讀不到」。
+- **同一件事後來有變化時**（例：執行長辭職後又復職），舊的 milestones 留著、加一句「見下一筆」，並檢查該公司 `summary.risks`、`summary.mgmt` 有沒有因此變成錯的說法，一起更新。
+- 執行長異動、財報不可依賴、破產、下市 → 回報 ① 置頂，PushNotification 標題寫公司與事件。
 
 ## ⑥ 日期待辦（摘要 ⑥ 有列出才做）
 要等某個日期或外部事件的事（例：Anthropic 上市、12 月初第一次預估本益比快照）都放在 `data/watchlist.json`，不寫死在這份指令。
@@ -69,7 +83,7 @@
 3. commit（繁中，例「NVDA 3Q27 快報」）→ push main。
 4. Artifact：有變動時 publish `dist/artifacts/all.html` 到 `companies.json` 的 `site.artifact`（先 `action:"read"` 再 publish），`label` 寫這次變動。
 5. `python3 tools/daily.py done && python3 tools/daily.py save-lights`，commit＋push `data/calendar.json`、`data/brief-lights.json`（可和上一步同一個 commit）。某家失敗也要 `done`（失敗由 `try` 計數接手）；整個排程沒跑完才不 `done`。
-6. **記 token**（最後一步，不要省）：`python3 tools/daily.py tokens auto daily`（自動讀本工作階段紀錄檔，含子代理，並重寫 reports/token-usage.md；不用 get_session，那個欄位不存在），commit＋push `data/token-usage.json`、`reports/token-usage.md`（和第 5 步同一個 commit）。測試模式的排程名寫 `daily-shadow`。指令失敗就在回報寫一行原因，不要手填數字。
+6. **記 token**（最後一步，不要省）：`python3 tools/daily.py tokens auto daily`，commit＋push `data/token-usage.json`、`reports/token-usage.md`（和第 5 步同一個 commit）。它讀得到工作階段紀錄檔就直接記；讀不到（2026-12-06 起常見）會自動把這次記到「待補」，由每週新聞排程補上實際數字，這是正常結果，回報不用提。不要手填數字。測試模式的排程名寫 `daily-shadow`。
 7. PushNotification：沒事的日子一行；有快報或紅燈時標題寫公司與重點。
 
 ## 每日回報（最後一則訊息；固定五段，沒事的日子只有三四行）

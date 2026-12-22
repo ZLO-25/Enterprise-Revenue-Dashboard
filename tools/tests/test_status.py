@@ -38,6 +38,56 @@ class RunAge(unittest.TestCase):
         self.assertEqual(S.eval_run_age("daily", None, None, t("2026-11-18T01:00:00"))[0], "yellow")
 
 
+class Stalled(unittest.TestCase):
+    """卡住被取消：GitHub 記成 cancelled，不是 failure，以前健康頁看不出來（2026-12-19～20 總經連續 6 次）。"""
+    OK = t("2026-12-18T00:00:00")
+
+    def run_(self, con, start, end):
+        return {"conclusion": con, "run_started_at": start, "created_at": start, "updated_at": end}
+
+    def test_counts_long_cancelled_after_success(self):
+        runs = [self.run_("cancelled", "2026-12-20T01:00:00Z", "2026-12-20T01:20:10Z"), self.run_("cancelled", "2026-12-19T01:00:00Z", "2026-12-19T01:20:10Z"),
+                self.run_("cancelled", "2026-12-19T02:00:00Z", "2026-12-19T02:00:20Z"),          # 排隊時被取代，不算
+                self.run_("cancelled", "2026-12-17T01:00:00Z", "2026-12-17T01:20:10Z")]          # 成功之前的，不算
+        self.assertEqual(S.stalled_runs(runs, self.OK), 2)
+        light, note = S.eval_run_age("weekly", self.OK, None, t("2026-12-20T02:00:00"), 2)
+        self.assertEqual(light, "yellow")
+        self.assertIn("2 次卡住", note)
+
+
+class McapRow(unittest.TestCase):
+    NOW = t("2026-12-22T01:00:00")
+
+    def doc(self, **kw):
+        return dict({"runDate": "2026-12-19", "fetchedAt": "2026-12-19T00:00:00Z", "assetsAsOf": None, "lists": {"global": [1], "us": [1], "assets": [1]}}, **kw)
+
+    def test_empty_list_is_red_even_if_job_succeeded(self):
+        r = S.mcap_row(self.doc(lists={"global": [1], "us": [1], "assets": []}), self.NOW)
+        self.assertEqual(r["light"], "red")
+        self.assertIn("全球資產", r["note"])
+
+    def test_fallback_yellow_old_red_ok_green(self):
+        self.assertEqual(S.mcap_row(self.doc(assetsAsOf="2026-12-05"), self.NOW)["light"], "yellow")
+        self.assertEqual(S.mcap_row(self.doc(runDate="2026-12-01"), self.NOW)["light"], "red")
+        self.assertEqual(S.mcap_row(self.doc(), self.NOW)["light"], "green")
+        self.assertEqual(S.mcap_row(None, self.NOW)["light"], "yellow")
+
+
+class ChannelsAndIssues(unittest.TestCase):
+    def test_no_channel_yellow_only_when_known(self):
+        row = lambda: {"light": "green", "note": "ok"}
+        self.assertEqual(S.no_channel(row(), "false")["light"], "yellow")
+        self.assertEqual(S.no_channel(row(), "true")["light"], "green")
+        self.assertEqual(S.no_channel(row(), None)["light"], "green")
+        self.assertEqual(S.no_channel({"light": "red", "note": "x"}, "false")["note"], "x")
+
+    def test_pick_issues(self):
+        R = [{"number": 110, "title": "市值排名檢查：有問題", "html_url": "u", "created_at": "2026-12-13T00:00:00Z"},
+             {"number": 111, "title": "PR", "html_url": "u", "created_at": "2026-12-13T00:00:00Z", "pull_request": {}},
+             {"number": 112, "title": S.HEALTH_ISSUE, "html_url": "u", "created_at": "2026-12-13T00:00:00Z"}]
+        self.assertEqual([(x["no"], x["days"]) for x in S.pick_issues(R, t("2026-12-22T01:00:00"))], [(110, 9)])
+
+
 class MacroRowTest(unittest.TestCase):
     """總經資料的內容檢查：壞掉要看得到，但不要因為一條序列晚公布就寄信。"""
     NOW = S.parse("2026-11-21T18:00:00Z")
@@ -60,6 +110,9 @@ class MacroRowTest(unittest.TestCase):
         self.assertEqual(r["light"], "yellow")
         self.assertIn("甲", r["note"])
         self.assertIn("404", r["note"])
+
+    def test_five_days_yellow(self):
+        self.assertEqual(S.macro_row(self.doc(updated="2026-11-16 18:00 UTC"), self.NOW)["light"], "yellow")
 
     def test_old_file_red(self):
         r = S.macro_row(self.doc(updated="2026-11-09 00:00 UTC"), self.NOW)

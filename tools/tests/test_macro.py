@@ -1,8 +1,10 @@
 """總經儀表板（tools/macro_fetch.py）的公式測試：FRED 解析、頻率判斷、年增率、方向燈、衰退期間、設定檔檢查。"""
+import io
 import json
 import os
 import sys
 import unittest
+import urllib.error
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -457,6 +459,49 @@ class BuildDocTest(unittest.TestCase):
         self.assertEqual(len(doc["unavailable"]), 4)
         self.assertTrue(all(u.startswith("待確認：") for u in doc["unavailable"]))
         self.assertEqual([x["key"] for x in doc["health"]["stale"]], ["b"])  # 沿用太久的舊資料會被標成停更
+
+
+class GuardTest(unittest.TestCase):
+    """來源沒回應時：不能整支卡住（2026-12-19～20 連續 6 次被 20 分鐘上限取消）。"""
+
+    def setUp(self):
+        self.t, self.calls = 0.0, []
+        self.g = M.Guard(budget=720, limit=3, clock=lambda: self.t)
+
+    def dead(self, req, timeout):
+        self.calls.append(req.full_url)
+        self.t += timeout
+        raise TimeoutError("timed out")
+
+    def get(self, url, opener, **k):
+        return M.fetch_bytes(url, guard=self.g, opener=opener, sleep=lambda s: None, **k)
+
+    def test_dead_host_is_skipped_after_three_urls(self):
+        for i in range(10):
+            with self.assertRaises(Exception):
+                self.get(f"https://dead.example/{i}", self.dead)
+        self.assertEqual(len(self.calls), 9)                    # 3 個網址 × 3 次，之後不再試
+        self.assertEqual(self.get("https://ok.example/a", lambda r, timeout: io.BytesIO(b"hi")), b"hi")   # 別的網站不受影響
+
+    def test_total_budget(self):
+        self.t = 721
+        with self.assertRaises(M.SkipHost):
+            self.get("https://ok.example/a", lambda r, timeout: io.BytesIO(b"hi"))
+
+    def test_http_404_is_an_answer(self):
+        def nf(req, timeout):
+            raise urllib.error.HTTPError(req.full_url, 404, "nf", {}, None)
+        for i in range(5):
+            with self.assertRaises(urllib.error.HTTPError):
+                self.get(f"https://a.example/{i}", nf, tries=1)
+        self.assertEqual(self.g.fails["a.example"], 0)
+
+    def test_success_resets(self):
+        for _ in range(2):
+            with self.assertRaises(TimeoutError):
+                self.get("https://a.example/x", self.dead, tries=1)
+        self.get("https://a.example/y", lambda r, timeout: io.BytesIO(b"1"))
+        self.assertEqual(self.g.fails["a.example"], 0)
 
 
 class ConfigTest(unittest.TestCase):

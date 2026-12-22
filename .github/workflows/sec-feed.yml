@@ -5,6 +5,14 @@ on:
   schedule:
     - cron: "5 23 * * 1-5"      # 台北 07:05（週二～六）
   workflow_dispatch:
+    inputs:
+      check:
+        description: "只印結果、不寫檔（測試用）"
+        type: boolean
+        default: false
+      max_docs:
+        description: "重大申報這次最多讀幾份原文（平常留空；新增很多公司後第一次可填 200）"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -19,8 +27,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: tools/retry.sh 3 60 python3 tools/sec_feed.py
+      - if: ${{ inputs.check }}
+        run: python3 tools/sec_feed.py --check
+        env: { MAJOR_MAX_DOCS: "${{ inputs.max_docs }}" }
+      - if: ${{ !inputs.check }}
+        run: tools/retry.sh 3 60 python3 tools/sec_feed.py
+        env: { MAJOR_MAX_DOCS: "${{ inputs.max_docs }}" }
       - name: 有變動才提交
+        if: ${{ !inputs.check }}
         run: |
           git config user.name "feed-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

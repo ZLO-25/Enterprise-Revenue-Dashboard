@@ -445,6 +445,12 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .an-pre { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem; line-height: 1.45; background: var(--chip-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
 .an-more { margin-top: 14px; font: inherit; font-size: 0.86rem; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
 .an-more:hover { background: var(--chip-bg); }
+/* 重大申報提醒框（assets/major.js）：標題與分析卡之間 */
+.mj-card { margin-top: 14px; border-left: 4px solid var(--bad-text); min-width: 0; }
+.mj-card h3 { font-size: 1rem; margin: 0 0 6px; }
+.mj-card li { overflow-wrap: anywhere; }
+.mj-old { margin: 10px 0 4px; color: var(--muted); font-size: 0.88rem; }
+.mj-warn { margin: 0 0 6px; font-weight: 600; color: var(--bad-text); }
 .sum-card h3 { font-size: 1rem; margin: 18px 0 6px; }
 .sum-head { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
 .sum-list { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
@@ -593,6 +599,7 @@ const EVCAL = (() => {
   function pick(o) {
     const today = o.today, limit = o.limit || 3, items = [];
     if (o.alerts && o.alerts.length) items.push({ kind: 'alert', text: '系統有 ' + o.alerts.length + ' 個紅燈：' + o.alerts.slice(0, 2).join('；') + (o.alerts.length > 2 ? '…' : ''), href: o.statusHref });
+    (o.majors || []).forEach(m => items.push({ kind: 'major', text: m.text, href: m.href }));   // 重大申報（assets/major.js 算好，最近 10 天）
     const ev = sortEv(o.events || []);
     const fmt = (e) => (e.d === today ? '今天' : mdw(e.d)) + ' ' + e.name + ' ' + e.t + (e.est ? '（預估）' : '（已公告）');
     ev.filter(e => e.d === today).forEach(e => items.push({ kind: 'event', text: fmt(e), href: e.href }));

@@ -13,6 +13,8 @@
   python3 tools/daily.py set CODE completed|verified|waiting|stuck
   python3 tools/daily.py try CODE [--note 原因]   記一次失敗重試（滿 5 次自動轉 stuck）
   python3 tools/daily.py watch-done ID [--note 結果]   data/watchlist.json 的日期待辦做完了
+  python3 tools/daily.py major-done ACC --note 原因   重大申報看過了、不用寫進時間軸（要寫的直接寫 milestones，src 放申報連結就會自動消掉）
+  python3 tools/daily.py catchup              每週日排程最後一步：有缺跑或積壓就說要不要補觸發每日檢查
   python3 tools/daily.py brief [--wait-prep]  一頁摘要（--wait-prep：先叫醒 GitHub 的每日準備並等它做完，正式排程用；--today 測試模式不叫醒）（清單＋股價＋論點卡轉差＋本益比＋今天要讀哪些附件）
   python3 tools/daily.py save-lights          排程做完時記下論點卡燈號（明天比較轉差）
   python3 tools/daily.py news-scope           每週新聞（週日 06:00）的範圍與公司清單
@@ -22,7 +24,7 @@
   python3 tools/daily.py inbox [CODE…]        SEC 收件匣：Actions 預抓的財報新聞稿＋XBRL 核對表（快報、核對先看這個）
   python3 tools/daily.py trend-facts          世界趨勢月報的事實表（各公司最新一季、四大雲端資本支出、記憶體毛利率）
   python3 tools/daily.py pending              待確認分級（近期／近三年／歷史）統計，寫 reports/pending.md
-  python3 tools/daily.py tokens add|report|week   排程 token 用量紀錄（每週統計 → reports/token-usage.md）
+  python3 tools/daily.py tokens auto|fill|exact|report|week   排程 token 用量紀錄（每週統計 → reports/token-usage.md）
   python3 tools/daily.py done                  整個排程成功跑完 → 記 lastSuccess ＝ 今天（台北）
   --today YYYY-MM-DD 可指定日期（測試用）
 公布日一律從 data/<代號>.json 的 events[] 讀（唯一來源）。events 裡「早於今天」的項目還在，就代表還沒處理。
@@ -314,6 +316,13 @@ def main():
         return cmd_try(a[1], note, today)
     if a[0] == "watch-done":
         return cmd_watch_done(a[1], note, today)
+    if a[0] == "major-done":
+        if not note:
+            sys.exit("major-done 要加 --note 說明為什麼不用寫進時間軸")
+        cal = load_cal(); cal.setdefault("majorDone", {})[a[1]] = {"d": today.isoformat(), "note": note}; save_cal(cal); print(f"majorDone.{a[1]} =", note); return
+    if a[0] == "catchup":
+        import daily_brief
+        return print(daily_brief.catchup(today))
     if a[0] == "mark":  # 記錄「今天已補觸發過」：extra（每日排程加跑）、trend（趨勢月報補跑），避免重複觸發
         cal = load_cal(); cal.setdefault("fired", {})[a[1]] = today.isoformat(); save_cal(cal); print(f"fired.{a[1]} =", today); return
     if a[0] == "done":

@@ -21,6 +21,7 @@
   首頁另有 {{COMPANIES}}、{{DATASETS}}、{{SITE_TITLE}}、{{REPO}}
 新增公司只要補 companies.json、data/<code>.json 與 companies/<code>/SOURCES.md；資料符合 v1 就用 templates/generic.frag.html，不必改本檔。
 """
+import datetime as dt
 import json, os, re, sys, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +30,7 @@ import health as HEALTH
 import thesis as THESIS
 import buffett as BUFFETT
 import daily_calc as DAILY
+import major as MAJOR
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if "--root" in sys.argv:
@@ -89,6 +91,17 @@ def home_data(datasets, slim):
         out[c] = h
     assert not any("full" in (h.get("analysis") or {}) for h in out.values()), "首頁不能帶分析全文 analysis.full"
     return out
+
+
+def close_on(path, day):
+    """data/daily/<代號>.json 裡 day 當天（沒開盤就往前找最近一個交易日，最多 7 天）的收盤價：{d, c}；沒有就 None，不推算。"""
+    if not day or not os.path.exists(path):
+        return None
+    with open(path, encoding="utf8") as f:
+        rows = [r for r in json.load(f).get("rows") or [] if r[0] <= day]
+    if not rows or (dt.date.fromisoformat(day) - dt.date.fromisoformat(rows[-1][0])).days > 7:
+        return None
+    return {"d": rows[-1][0], "c": rows[-1][1]}
 
 
 def js_json(obj):
@@ -328,7 +341,7 @@ def main():
                                  for c in cfg["companies"] if c.get("enabled")]}
     theme = read("assets", "theme.css")
     common = read("assets", "common.js")
-    LONGTERM = read("assets", "risk.js") + "\n" + read("assets", "adapters.js") + "\n" + read("assets", "longterm.js") + "\n" + read("assets", "summary.js") + "\n" + read("assets", "thesis.js") + "\n" + read("assets", "buffett.js") + "\n" + read("assets", "f13line.js") + "\n" + read("assets", "analysis.js") + "\n" + read("assets", "health.js") + "\n" + read("assets", "valuation.js") + "\n" + read("assets", "daily.js") + "\n" + read("assets", "today.js")
+    LONGTERM = read("assets", "risk.js") + "\n" + read("assets", "adapters.js") + "\n" + read("assets", "longterm.js") + "\n" + read("assets", "summary.js") + "\n" + read("assets", "thesis.js") + "\n" + read("assets", "buffett.js") + "\n" + read("assets", "f13line.js") + "\n" + read("assets", "major.js") + "\n" + read("assets", "analysis.js") + "\n" + read("assets", "health.js") + "\n" + read("assets", "valuation.js") + "\n" + read("assets", "daily.js") + "\n" + read("assets", "today.js")
     if cfg["site"].get("perf"):
         # 效能開關（companies.json site.perf）：圖表延後到捲近才畫、關進場動畫。false 或沒有這個欄位 = 舊行為
         LONGTERM = "window.__PERF = true;\n" + LONGTERM
@@ -337,6 +350,8 @@ def main():
     ALERTSJS = read("assets", "alerts.js")
     pages_url = cfg["site"]["pagesUrl"]
     companies = [c for c in cfg["companies"] if c.get("enabled")]
+    fp = os.path.join(ROOT, "data", "sec-feed.json")
+    sec_feed = json.loads(read("data", "sec-feed.json")) if os.path.exists(fp) else {}
     rates_cache = BUFFETT.load_rates(ROOT)
     idx_cache = BUFFETT.load_index_prices(ROOT)
     tidx_cache = BUFFETT.load_total_index_prices(ROOT)
@@ -373,10 +388,13 @@ def main():
             # 首頁「本益比（今日）」欄的備援值（頁面打開時另外讀 data/daily/_pe.json，取比較新的）；形狀同 prices_daily.pe_summary
             L = (data["daily"] or {}).get("latest") or {}
             data["dpe"] = {"d": L["d"], "pe": L.get("pe"), "why": (L.get("why") or {}).get("pe"), "q": L.get("q"), "fetched": dd.get("fetched")} if L.get("d") else None
+        # 重大申報（換執行長、內控無效…）：頁面打開時會另外讀 majorUrl 的最新檔；這裡放建置時的版本當備援
+        data["major"] = MAJOR.for_page(sec_feed, c["code"])
         ap = os.path.join(ROOT, "data", "analysis", c["code"] + ".json")
         if os.path.exists(ap):
             # 公司分析（觀點）：個股頁標題下方的「結論＋重點」，more 展開全文。首頁展開列只帶精簡版（HOME_ANALYSIS）
             data["analysis"] = json.load(open(ap, encoding="utf8"))
+            data["analysisPx"] = close_on(dp, data["analysis"].get("date")) if c.get("price") else None
         pp = os.path.join(ROOT, "data", "profile", c["code"] + ".json")
         if os.path.exists(pp):
             # 主力產品／痛點／護城河：草稿也放進首頁展開列，但頁面會標「草稿・待 ZL 確認」（status:"approved" 才拿掉標籤）
@@ -388,6 +406,7 @@ def main():
         depth = c["path"].count("/")
         build = lambda home, chart: fill(frag, [("{{THEME}}", theme), ("{{COMMON_JS}}", common), ("{{LONGTERM_JS}}", LONGTERM),
                                                ("{{CHARTJS}}", chart), ("{{DATA}}", js_json(data)), ("{{HOME}}", home)])
+        data["majorUrl"] = "../" * depth + "data/sec-feed.json"
         if c.get("price"):
             data["dailyUrl"] = "../" * depth + "data/daily/" + c["code"] + ".json"
             # 個股頁「今日股價與估值」的 K 棒檢視：選到 K 棒且區塊進入畫面時才動態載入這三支 script（不內嵌，公司頁維持輕量）
@@ -407,6 +426,7 @@ def main():
             assert site_frag.count("</header>") == 1, f"{c['template']}.frag.html 的 </header> 不是剛好一個"
             site_frag = site_frag.replace("</header>", link + "</header>", 1)
         write(page(c["title"], c["description"], site_frag, "../" * depth, "company", c["code"]), c["path"], "index.html")
+        data["majorUrl"] = pages_url + "data/sec-feed.json"
         if c.get("price"):
             data["dailyUrl"] = pages_url + "data/daily/" + c["code"] + ".json"   # Artifact／合併版：讀 GitHub Pages 上的檔（讀不到就用建置時的版本）
             data["kbar"] = None   # Artifact 不能載入站內 script：K 棒按鈕改成連到網站的看盤頁

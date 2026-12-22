@@ -18,6 +18,7 @@ const EVCAL = (() => {
   function pick(o) {
     const today = o.today, limit = o.limit || 3, items = [];
     if (o.alerts && o.alerts.length) items.push({ kind: 'alert', text: '系統有 ' + o.alerts.length + ' 個紅燈：' + o.alerts.slice(0, 2).join('；') + (o.alerts.length > 2 ? '…' : ''), href: o.statusHref });
+    (o.majors || []).forEach(m => items.push({ kind: 'major', text: m.text, href: m.href }));   // 重大申報（assets/major.js 算好，最近 10 天）
     const ev = sortEv(o.events || []);
     const fmt = (e) => (e.d === today ? '今天' : mdw(e.d)) + ' ' + e.name + ' ' + e.t + (e.est ? '（預估）' : '（已公告）');
     ev.filter(e => e.d === today).forEach(e => items.push({ kind: 'event', text: fmt(e), href: e.href }));

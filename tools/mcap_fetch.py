@@ -3,6 +3,7 @@
 
     python3 tools/mcap_fetch.py --check   只確認這週是否已抓過（寫 stale=true/false 到 GITHUB_OUTPUT）
     python3 tools/mcap_fetch.py           抓資料、核對、寫檔（失敗不覆蓋舊檔，exit 1 → 紅燈）
+    python3 tools/mcap_fetch.py --probe   只試探資產頁：印出前幾列的原始 HTML 與解析結果，不寫檔（來源改版時用）
 
   三張榜（各取前 30）：
     global  全球公司   主來源 companiesmarketcap（CSV）      核對 Yahoo（yfinance，換成美元）
@@ -12,7 +13,7 @@
   兩個來源差超過 config.tolerancePct（預設 10%）→ 該列標「待確認」，數字照主來源顯示，不自己改。
   只有一個來源（例如白銀，沒有官方地上存量）→ 標「單一來源」。
 """
-import csv, datetime as dt, io, json, os, re, sys, time, urllib.request
+import csv, datetime as dt, glob, io, json, os, re, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "mcap")
@@ -82,7 +83,7 @@ def cmc_assets(html):
     rows = []
     for tr in re.split(r"<tr[\s>]", html)[1:]:
         nm = re.search(r'class="company-name"[^>]*>(.*?)</div>', tr, re.S)
-        cd = re.search(r'class="company-code"[^>]*>(?:<[^>]+>)*\s*([^<]*?)\s*<', tr, re.S)
+        cd = re.search(r'class="company-code"[^>]*>(.*?)</div>', tr, re.S)
         sorts = [num(x) for x in re.findall(r'data-sort="([-0-9.eE]+)"', tr)]
         sorts = [x for x in sorts if x is not None]
         if not nm or len(sorts) < 2:
@@ -91,12 +92,40 @@ def cmc_assets(html):
         if not caps:
             continue
         name = re.sub(r"<[^>]+>", "", nm.group(1)).strip()
-        code = (cd.group(1).strip() if cd else "").upper()
+        # 2026-12 起網站把名次也塞進代號欄：<span class="rank">1</span>GOLD → 先拿掉名次再取文字
+        code = re.sub(r'<span class="rank">.*?</span>', "", cd.group(1), flags=re.S) if cd else ""
+        code = re.sub(r"<[^>]+>", "", code).strip().upper()
         rows.append({"name": name, "symbol": code, "cap": caps[0]})
     rows.sort(key=lambda x: -x["cap"])
     if len(rows) < 30:
         raise RuntimeError(f"資產頁只讀到 {len(rows)} 列（網站格式可能改了）")
+    known = sum(1 for r in rows[:50] if r["symbol"] and not r["symbol"].isdigit())
+    if known < 30:   # 代號全讀成名次時，後面會把每一列都當成 ETF 濾掉、榜單變空白：在這裡就擋下來，改沿用舊資料
+        raise RuntimeError(f"資產頁前 50 列只有 {known} 列讀得到代號（網站格式可能改了）")
     return rows
+
+
+def last_assets():
+    """最近一次「不是空的」全球資產榜：先看 latest.json，再往回找 history。回傳 (列, 日期)；都沒有回傳 ([], None)"""
+    files = [LATEST] + sorted(glob.glob(os.path.join(DIR, "history", "*.json")), reverse=True)
+    for p in files:
+        if os.path.exists(p):
+            d = json.load(open(p, encoding="utf8"))
+            rows = (d.get("lists") or {}).get("assets")
+            if rows:
+                return rows, d.get("assetsAsOf") or d.get("runDate")
+    return [], None
+
+
+def probe():
+    """來源改版時先看這個：前 3 列原始 HTML＋解析出來的前 12 列（都是公開網頁內容，不含任何金鑰）"""
+    html = get(CMC["assets"])
+    trs = [t for t in re.split(r"<tr[\s>]", html)[1:] if "company-name" in t]
+    print(f"頁面 {len(html):,} 字、含 company-name 的列 {len(trs)}")
+    for t in trs[:3]:
+        print("-----\n" + re.sub(r"\s+", " ", t)[:900])
+    for r in cmc_assets(html)[:12]:
+        print(r)
 
 
 # ---------- 核對來源 ----------
@@ -290,13 +319,11 @@ def main():
         for i, r in enumerate(lst):
             r["rank"] = i + 1
         lists["assets"] = lst[:top]
-    else:
-        old = json.load(open(LATEST, encoding="utf8")) if os.path.exists(LATEST) else {}
-        if old.get("lists", {}).get("assets"):
-            lists["assets"] = old["lists"]["assets"]
-            assets_asof = old.get("runDate")
-        else:
-            lists["assets"] = []
+        if len(lists["assets"]) < top:
+            warn.append(f"待確認：全球資產榜整理後只剩 {len(lists['assets'])} 列（應為 {top}），本週資產榜沿用上次")
+            assets = None
+    if not assets:
+        lists["assets"], assets_asof = last_assets()
 
     # 合理性檢查：沒過就不寫檔（舊檔保留），讓 Actions 紅燈
     for k in ("global", "us"):
@@ -368,5 +395,7 @@ def main():
 if __name__ == "__main__":
     if "--check" in sys.argv:
         check()
+    elif "--probe" in sys.argv:
+        probe()
     else:
         main()

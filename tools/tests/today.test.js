@@ -65,3 +65,8 @@ test('ics：只含已公告、全天事件、換行 CRLF', () => {
   assert.ok(!/AVGO/.test(s));
   assert.ok(s.includes('\r\n'));
 });
+
+test('pick：重大申報排在紅燈之後、財報事件之前', () => {
+  const r = T.pick({ today: '2026-12-15', limit: 3, statusHref: 's/', alerts: ['A'], events: [ev('2026-12-15', 'Z', false)], majors: [{ text: '輝達 有重大申報', href: 'nvda/#major' }] });
+  assert.deepEqual(r.items.map(i => i.kind), ['alert', 'major', 'event']);
+});
