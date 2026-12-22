@@ -1,0 +1,289 @@
+{
+ "note": "股價試算（assets/whatif.js）與 tools/daily_calc.py 的共用案例：同一組財報、不同股價，兩邊算出來要一樣。改公式時用 python3 tools/tests/test_whatif.py --write 重產，再跑兩邊測試。",
+ "quarters": [
+  {
+   "q": "1Q25",
+   "eps": 1.0,
+   "rd": "2025-02-01",
+   "rev": 100.0,
+   "ocf": 30.0,
+   "capex": 10.0,
+   "shOut": 10.0,
+   "debt": 50.0,
+   "cash": 150.0
+  },
+  {
+   "q": "2Q25",
+   "eps": 1.1,
+   "rd": "2025-05-01",
+   "rev": 110.0,
+   "ocf": 33.0,
+   "capex": 10.0,
+   "shOut": 10.0,
+   "debt": 50.0,
+   "cash": 150.0
+  },
+  {
+   "q": "3Q25",
+   "eps": 0.9,
+   "rd": "2025-08-01",
+   "rev": 95.0,
+   "ocf": 25.0,
+   "capex": 10.0,
+   "shOut": 10.0,
+   "debt": 50.0,
+   "cash": 150.0
+  },
+  {
+   "q": "4Q25",
+   "eps": 1.2,
+   "rd": "2025-11-01",
+   "rev": 120.0,
+   "ocf": 41.0,
+   "capex": 10.0,
+   "shOut": 10.0,
+   "debt": 50.0,
+   "cash": 150.0
+  }
+ ],
+ "thesis": {
+  "metrics": [
+   {
+    "k": "pe",
+    "name": "本益比",
+    "op": "<=",
+    "thr": 12,
+    "group": "val"
+   },
+   {
+    "k": "evS",
+    "name": "EV/Sales",
+    "op": "<=",
+    "thr": 1.5,
+    "group": "val"
+   },
+   {
+    "k": "fcfY",
+    "name": "FCF 殖利率",
+    "op": ">=",
+    "thr": 15,
+    "group": "val"
+   }
+  ]
+ },
+ "med5": 18.0,
+ "base": 40.0,
+ "prices": {
+  "40.0": {
+   "pe": 9.5,
+   "vsMed5": -47.2,
+   "mcap": 400.0,
+   "ps": 0.94,
+   "evS": 0.71,
+   "fcfY": 22.25,
+   "caps": [
+    {
+     "k": "pe",
+     "name": "本益比",
+     "op": "<=",
+     "thr": 12,
+     "now": 9.5,
+     "room": 26.3,
+     "px": 50.4,
+     "ok": true
+    },
+    {
+     "k": "evS",
+     "name": "EV/Sales",
+     "op": "<=",
+     "thr": 1.5,
+     "now": 0.71,
+     "room": 111.3,
+     "px": 73.75,
+     "ok": true
+    },
+    {
+     "k": "fcfY",
+     "name": "FCF 殖利率",
+     "op": ">=",
+     "thr": 15,
+     "now": 22.25,
+     "room": 48.3,
+     "px": 59.33,
+     "ok": true
+    }
+   ],
+   "eps4": 4.2
+  },
+  "21.3": {
+   "pe": 5.1,
+   "vsMed5": -71.7,
+   "mcap": 213.0,
+   "ps": 0.5,
+   "evS": 0.27,
+   "fcfY": 41.78,
+   "caps": [
+    {
+     "k": "pe",
+     "name": "本益比",
+     "op": "<=",
+     "thr": 12,
+     "now": 5.1,
+     "room": 135.3,
+     "px": 50.4,
+     "ok": true
+    },
+    {
+     "k": "evS",
+     "name": "EV/Sales",
+     "op": "<=",
+     "thr": 1.5,
+     "now": 0.27,
+     "room": 455.6,
+     "px": 73.75,
+     "ok": true
+    },
+    {
+     "k": "fcfY",
+     "name": "FCF 殖利率",
+     "op": ">=",
+     "thr": 15,
+     "now": 41.78,
+     "room": 178.5,
+     "px": 59.33,
+     "ok": true
+    }
+   ],
+   "eps4": 4.2
+  },
+  "63.7": {
+   "pe": 15.2,
+   "vsMed5": -15.6,
+   "mcap": 637.0,
+   "ps": 1.5,
+   "evS": 1.26,
+   "fcfY": 13.97,
+   "caps": [
+    {
+     "k": "pe",
+     "name": "本益比",
+     "op": "<=",
+     "thr": 12,
+     "now": 15.2,
+     "room": -21.1,
+     "px": 50.4,
+     "ok": false
+    },
+    {
+     "k": "evS",
+     "name": "EV/Sales",
+     "op": "<=",
+     "thr": 1.5,
+     "now": 1.26,
+     "room": 19.0,
+     "px": 73.75,
+     "ok": true
+    },
+    {
+     "k": "fcfY",
+     "name": "FCF 殖利率",
+     "op": ">=",
+     "thr": 15,
+     "now": 13.97,
+     "room": -6.9,
+     "px": 59.33,
+     "ok": false
+    }
+   ],
+   "eps4": 4.2
+  },
+  "155.5": {
+   "pe": 37.0,
+   "vsMed5": 105.6,
+   "mcap": 1555.0,
+   "ps": 3.66,
+   "evS": 3.42,
+   "fcfY": 5.72,
+   "caps": [
+    {
+     "k": "pe",
+     "name": "本益比",
+     "op": "<=",
+     "thr": 12,
+     "now": 37.0,
+     "room": -67.6,
+     "px": 50.4,
+     "ok": false
+    },
+    {
+     "k": "evS",
+     "name": "EV/Sales",
+     "op": "<=",
+     "thr": 1.5,
+     "now": 3.42,
+     "room": -56.1,
+     "px": 73.75,
+     "ok": false
+    },
+    {
+     "k": "fcfY",
+     "name": "FCF 殖利率",
+     "op": ">=",
+     "thr": 15,
+     "now": 5.72,
+     "room": -61.9,
+     "px": 59.33,
+     "ok": false
+    }
+   ],
+   "eps4": 4.2
+  }
+ },
+ "lossEps": [
+  -1.0,
+  -1.1,
+  -0.9,
+  -1.2
+ ],
+ "loss": {
+  "pe": null,
+  "vsMed5": null,
+  "mcap": 400.0,
+  "ps": 0.94,
+  "evS": 0.71,
+  "fcfY": 22.25,
+  "caps": [
+   {
+    "k": "pe",
+    "name": "本益比",
+    "op": "<=",
+    "thr": 12,
+    "now": null,
+    "room": null,
+    "px": null,
+    "ok": null
+   },
+   {
+    "k": "evS",
+    "name": "EV/Sales",
+    "op": "<=",
+    "thr": 1.5,
+    "now": 0.71,
+    "room": 111.3,
+    "px": 73.75,
+    "ok": true
+   },
+   {
+    "k": "fcfY",
+    "name": "FCF 殖利率",
+    "op": ">=",
+    "thr": 15,
+    "now": 22.25,
+    "room": 48.3,
+    "px": 59.33,
+    "ok": true
+   }
+  ],
+  "eps4": -4.2
+ }
+}

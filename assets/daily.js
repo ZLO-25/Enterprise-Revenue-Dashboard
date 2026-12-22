@@ -2,7 +2,7 @@
    資料兩個來源，取比較新的那個：
      1. 頁面打開時讀 D.dailyUrl（data/daily/<代號>.json；Actions 每天更新，不必重建網站）
      2. 建置時放進頁面的 D.daily（讀不到檔案時用，例如 Artifact 連不到 GitHub Pages）
-   前端只顯示，不重算公式。放在標題（header.masthead）正下方。
+   前端只顯示，不重算公式（「股價試算」assets/whatif.js 例外：換一個股價用同一套公式再算一次，和 daily_calc.py 共用測試案例）。放在標題（header.masthead）正下方。
    例外：52 週高低點下面那一行「近 3 年最大回撤、夏普率」由 assets/risk.js（全站唯一的風險指標計算處）用同一份每日收盤價算，
    無風險利率讀 quant/data/rates.json（只由 Actions rates-weekly 寫）。只是參考，不進論點卡、估值門檻、每日檢查。 */
 const DAILY = (() => {
@@ -73,6 +73,7 @@ const DAILY = (() => {
       <div class="kpi"><span class="label">市值</span><span class="value" style="font-size:var(--step-2)">${L.mcap != null ? money(L.mcap, cur) : `<small>${WHY[W.mcap] || '待確認'}</small>`}</span><span class="delta">${L.mcap != null ? `收盤價 × ${esc(L.shQ)} 期末股數${L.shLatest ? '' : '（最新一季股數待確認）'}` : '期末流通股數待確認'}</span></div>
       <div class="kpi"><span class="label">股價營收比（P/S）</span><span class="value">${L.ps != null ? x1(L.ps) : '<small>—</small>'}</span><span class="delta">${L.evS != null ? 'EV/Sales ' + x1(L.evS) : ''}${L.fcfY != null ? `<br>FCF 殖利率 ${nf(L.fcfY)}%` : ''}</span></div>
     </div>
+    <div id="dyWhat"></div>
     <details class="card wide"><summary>分析師預估（他們不用這個做決定）</summary><div class="kpis"><div class="kpi"><span class="label">預估本益比（分析師預估）</span><span class="value">${L.fpe != null ? (noisy(L.fpe) ? '<small>不適用</small>' : x1(L.fpe)) : `<small>${WHY[W.fpe] || '—'}</small>`}</span><span class="delta">${L.fSnap ? `用 ${esc(L.fSnap)} 月底預估快照${L.few ? '・人數少' : ''}` : '2026-11 月底起逐月存檔'}</span></div></div></details>
     <div class="card wide">
       ${caps ? `<h3>離論點卡的估值門檻多遠</h3><ul class="sum-list">${caps}</ul>` : ''}
@@ -89,6 +90,7 @@ const DAILY = (() => {
         股價：Yahoo Finance 日線收盤（分割調整、不含股利調整），還沒收盤的當天不收。${chk}
         圖為近 5 年（上市未滿 5 年從上市起）。預估本益比用分析師預估，不是財報數字。抓取時間 ${esc((X.fetched || '').replace('T', ' ').replace('Z', ' UTC'))}。</p>
     </div>`;
+    if (typeof WHATIF !== 'undefined') WHATIF.mount(sec.querySelector('#dyWhat'), X, D, { nf, money, sg });
     riskLine(sec.querySelector('#dyRisk'), X, D, cur);
     const S0 = X.series || [];
     const first = S0.length ? S0[0][0] : null;

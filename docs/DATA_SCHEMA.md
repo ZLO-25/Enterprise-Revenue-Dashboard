@@ -319,9 +319,11 @@ data/<代號>.json ──► assets/adapters.js（轉接層：各種格式 → �
  "rows":[["2026-11-17",204.64],…],            # 近 5 年收盤價（上市未滿 5 年從上市月起）；還沒收盤的當天不收；核對不過的那天是 null
  "check":{"d","ok":true|false|null,"src":"證交所","note":"…"} | null,   # 只有台股有（最新一天對官方收盤價，差 >0.5% → null）
  "calc":{"latest":{d,c,prevD,prevC,chg,hi52,lo52,fromHi,pe,eps4,q,med5,vsMed5,fpe,ntm,fSnap,few,mcap,shQ,shLatest,ps,evS,fcfY,
-                   caps:[{k,name,op,thr,now,room,px,ok}],why:{…}},
+                   caps:[{k,name,op,thr,now,room,px,ok}],why:{…},
+                   inp:{sh,rev,debt,cash,fcf}},     # 近四季營收與自由現金流、期末股數／有息負債／現金（百萬）；只給「股價試算」用
          "series":[[d,c,pe],…]}}             # 由 tools/daily_calc.py 公式算出，頁面只顯示
 ```
+個股頁「股價試算」（`assets/whatif.js`）用同一套公式換一個股價再算一次，只在瀏覽器裡算、不存檔；公式改了要兩邊一起改，共用案例是 `tools/tests/whatif_cases.json`（重產：`python3 tools/tests/test_whatif.py --write`）。
 公式見 `tools/daily_calc.py` 開頭。市值的股數用「最近一季有公布期末流通股數」的季度（`shQ`；不是最新一季時 `shLatest:false`，頁面會標出）。
 `build.py` 建置時用現在的財報再算一次放進頁面（`D.daily`）當備援；頁面打開時讀 `D.dailyUrl`，兩者取較新的。
 

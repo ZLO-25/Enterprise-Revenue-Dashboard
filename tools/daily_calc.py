@@ -154,6 +154,8 @@ def latest(Q, quarters, rows, prices=None, valuation=None, thesis=None, rates=No
             else:
                 L["fcfY"] = r((ocf - cap) / mc * 100)
             L["_sh"], L["_rev"], L["_debt"], L["_cash"], L["_fcf"] = sh, rev, Q[k].get("debt"), Q[k].get("cash"), (None if ocf is None or cap is None else ocf - cap)
+            # 個股頁「股價試算」（assets/whatif.js）用的原始輸入：同一組數字換一個股價再算一次，公式要和這裡一樣（共用案例 tools/tests/whatif_cases.json）
+            L["inp"] = {"sh": sh, "rev": r(rev), "debt": Q[k].get("debt"), "cash": Q[k].get("cash"), "fcf": r(L["_fcf"])}
     # 距估值上限（只有已確認的論點卡）
     caps = []
     for m in (thesis or {}).get("metrics", []):
