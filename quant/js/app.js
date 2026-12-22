@@ -5,13 +5,13 @@
 import {
   lumpSumVsDca, rollingComparison, assetAllocation, volatilityStats,
   yearlyTimingTest, toDay, fromDay, monthlyContribution, drawdownEpisodes, crashInWindow, crashCompare,
-} from "./engine.js?v=467ea4b4";
-import { DATA_BASE, CRASH_CONFIG, MACRO_LATEST } from "./config.js?v=467ea4b4";
-import { themeColors, axisBase } from "./theme.js?v=467ea4b4";
+} from "./engine.js?v=f6da0426";
+import { DATA_BASE, CRASH_CONFIG, MACRO_LATEST } from "./config.js?v=f6da0426";
+import { themeColors, axisBase } from "./theme.js?v=f6da0426";
 import {
   normMode, hashValue, VIEW_LABELS, valueTraceSpecs, metricRows, winnerStrategy,
   annualColumns, showBuysPanel, showLsMarks,
-} from "./view-mode.js?v=467ea4b4";
+} from "./view-mode.js?v=f6da0426";
 // [主站] 所有選取都限定在量化容器內，不會選到主站的元素
 const QROOT = document.getElementById("quant-dca-view") || document;
 

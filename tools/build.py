@@ -359,7 +359,7 @@ def main():
                                  for c in cfg["companies"] if c.get("enabled")]}
     theme = read("assets", "theme.css")
     common = read("assets", "common.js")
-    LONGTERM = read("assets", "risk.js") + "\n" + read("assets", "adapters.js") + "\n" + read("assets", "longterm.js") + "\n" + read("assets", "summary.js") + "\n" + read("assets", "thesis.js") + "\n" + read("assets", "buffett.js") + "\n" + read("assets", "f13line.js") + "\n" + read("assets", "major.js") + "\n" + read("assets", "analysis.js") + "\n" + read("assets", "health.js") + "\n" + read("assets", "valuation.js") + "\n" + read("assets", "whatif.js") + "\n" + read("assets", "daily.js") + "\n" + read("assets", "today.js")
+    LONGTERM = read("assets", "risk.js") + "\n" + read("assets", "adapters.js") + "\n" + read("assets", "longterm.js") + "\n" + read("assets", "summary.js") + "\n" + read("assets", "thesis.js") + "\n" + read("assets", "buffett.js") + "\n" + read("assets", "f13line.js") + "\n" + read("assets", "major.js") + "\n" + read("assets", "analysis.js") + "\n" + read("assets", "health.js") + "\n" + read("assets", "valuation.js") + "\n" + read("assets", "whatif.js") + "\n" + read("assets", "daily.js") + "\n" + read("assets", "today.js") + "\n" + read("assets", "fold.js")
     if cfg["site"].get("perf"):
         # 效能開關（companies.json site.perf）：圖表延後到捲近才畫、關進場動畫。false 或沒有這個欄位 = 舊行為
         LONGTERM = "window.__PERF = true;\n" + LONGTERM
@@ -520,7 +520,7 @@ def main():
     mx = fill(read("templates", "macro.frag.html"), [("{{THEME}}", theme), ("{{HOME}}", "../"), ("{{MACRO_BASE}}", "../data/macro/"),
               ("{{MACRO_CFG}}", js_json(mc)), ("{{CAPEX_CHAIN}}", js_json(chain)), ("{{CHARTJS}}", LOCAL_CHART.format(rel="../")),
               ("{{MXO_JS}}", "../assets/macro_overlay.js?v=" + asset_ver("assets", "macro_overlay.js")),
-              ("{{MXO_LWC}}", "../assets/vendor/lightweight-charts.standalone.production.js")])
+              ("{{MXO_LWC}}", "../assets/vendor/lightweight-charts.standalone.production.js"), ("{{FOLD_JS}}", read("assets", "fold.js"))])
     write(page("總經儀表板", "照愛榭克（Izaax）景氣循環框架整理的美國與台灣總體經濟指標：就業、消費、投資、庫存、信用、通膨與利率，每週自動更新。", mx, "../", "macro"), "macro", "index.html")
     print("macro/index.html（總經儀表板）")
     # 世界科技趨勢月報頁（讀 reports/trend/*_世界趨勢.md 與 LEDGER.md，建置時內嵌）

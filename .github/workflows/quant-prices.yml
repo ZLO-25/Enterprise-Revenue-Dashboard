@@ -13,6 +13,10 @@ on:
       - "quant/tickers.json"
       - "quant/scripts/**"
   workflow_dispatch:
+    inputs:
+      probe:
+        description: "只查不寫：代號（逗號分開）起日 迄日，例 ASML.AS,ASML 1999-12-20 2000-01-14（空白＝正常更新）"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -30,11 +34,18 @@ jobs:
           cache: pip
           cache-dependency-path: quant/scripts/requirements.txt
       - run: pip install -r quant/scripts/requirements.txt
+      - name: 只查某段日子的原始股價（不寫檔）
+        if: inputs.probe != ''
+        env: { PROBE: "${{ inputs.probe }}" }
+        run: |
+          set -f; python tools/price_probe.py $PROBE
       - name: 單元測試（台股資料校正規則）
         run: python -m unittest discover -s quant/tests -p 'test_*.py'
       - name: 下載最新價格
+        if: inputs.probe == '' || inputs.probe == null
         run: tools/retry.sh 3 120 python quant/scripts/fetch_data.py
       - name: 有變動才提交
+        if: inputs.probe == '' || inputs.probe == null
         run: |
           git config user.name "quant-prices-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
