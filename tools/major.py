@@ -119,7 +119,8 @@ def judge(c, text):
         if c["form"].endswith("/A"):      # 更正版（多半補充薪酬）：原始那一份已經看過，不再當成新事件
             return {"high": False}
         r = exec_change(text)
-        return {"high": bool(r), "who": r[0] if r else None, "quote": r[1] if r else None}
+        # 沒判成換執行長／財務長的，也留 5.02 開頭一小段：判錯時看清單就抓得到（頁面不顯示）
+        return {"high": bool(r), "who": r[0] if r else None, "quote": r[1] if r else item_text(text, "5.02").strip()[:300]}
     if c["kind"] == "controls":
         ok, q = controls(text)
         return {"high": ok is False, "ok": ok, "quote": q if ok is False else None}

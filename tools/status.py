@@ -6,10 +6,11 @@
 工作清單只有一份：data/status/jobs.json（Claude 維護；每個工作的 freq 頻率、method 做法、retry 重試、group 分類）。
   group=actions   排程的 GitHub workflow（在 main）→ 輸出 actions，依 kind 判斷多久沒成功算紅燈
   group=routine   Claude 排程（daily、news、trend、mcap）→ 輸出 routines
-  group=check     不是 workflow 的檢查列（sec-feed-file：SEC 清單檔案時間；macro-data：總經資料內容）→ 輸出在 actions
+  group=check     不是 workflow 的檢查列（sec-feed-file：SEC 清單檔案時間；macro-data、mcap-data：資料內容，不是只看有沒有跑）→ 輸出在 actions
   group=ondemand  不定期工作（ci、bs-fetch、rd-twse、sec-raw、tw-raw）→ 輸出 ondemand，只顯示最近一次執行，燈號固定 gray
 每一列都帶 group／freq／method／retry。新增 workflow 或 Claude 排程要同時登記到 jobs.json，tools/tests/test_jobs.py 會擋。
-GitHub API 查詢失敗時最多試 3 次（等 2、4 秒）。輸出 version 2（新增 ondemand、group／freq／method／retry）。
+GitHub API 查詢失敗時最多試 3 次（等 2、4 秒）。輸出 version 2（新增 ondemand、group／freq／method／retry；2026-12 加 issues：還開著的 GitHub 通報）。
+「有跑但其實壞掉」也要看得到：跑到時間上限被取消（stalled_runs）、榜單是空的（mcap_row）、提醒沒有管道（no_channel）。
 用法：
   python3 tools/status.py              算完寫 data/status/latest.json，印摘要；有紅燈也不報錯（issue 由 workflow 開）
   python3 tools/status.py --no-api     不查 GitHub 執行紀錄（本機測試用；沒有 GITHUB_TOKEN 也會自動略過）
@@ -47,8 +48,21 @@ def weekend_allow_h(now):
     return 48 if (now + TPE).weekday() in (6, 0, 1) else 0
 
 
-def eval_run_age(kind, last_ok, last_done, now):
-    """依最後成功時間與最後一次完成的結果，判斷燈號。回傳 (燈, 說明)。"""
+def stalled_runs(runs, last_ok, minutes=8):
+    """最後一次成功之後，跑了 minutes 分鐘以上才被取消的次數＝卡住、撞到時間上限（GitHub 記成 cancelled，不算 failure，所以以前看不出來）。
+    排隊時被新的一班取代也叫 cancelled，但只花幾秒，不算。"""
+    n = 0
+    for r in runs:
+        if r["conclusion"] not in ("cancelled", "timed_out"):
+            continue
+        end, start = parse(r["updated_at"]), parse(r.get("run_started_at") or r["created_at"])
+        if (last_ok is None or end > last_ok) and (end - start).total_seconds() >= minutes * 60:
+            n += 1
+    return n
+
+
+def eval_run_age(kind, last_ok, last_done, now, stalled=0):
+    """依最後成功時間、最後一次完成的結果、之後卡住幾次，判斷燈號。回傳 (燈, 說明)。"""
     if last_ok is None:
         return "yellow", "查不到成功紀錄"
     age_h = (now - last_ok).total_seconds() / 3600
@@ -57,6 +71,8 @@ def eval_run_age(kind, last_ok, last_done, now):
         return "red", f"最近一次失敗（{fmt_tpe(last_done['at'])}），最後成功在 {age_h:.0f} 小時前"
     if age_h > lim:
         return "red", f"已 {age_h:.0f} 小時沒有成功（上限 {lim:.0f}）"
+    if stalled:
+        return "yellow", f"{age_h:.0f} 小時前成功，但之後有 {stalled} 次卡住、撞到時間上限被取消"
     return "green", f"{age_h:.0f} 小時前成功"
 
 
@@ -107,11 +123,14 @@ def actions_block(now, use_api):
                 runs = fetch_runs(repo, wf, token)
                 ok = next((parse(r["updated_at"]) for r in runs if r["conclusion"] == "success"), None)
                 done = {"conclusion": runs[0]["conclusion"], "at": parse(runs[0]["updated_at"])} if runs else None
-                row["light"], row["note"] = eval_run_age(kind, ok, done, now)
+                row["light"], row["note"] = eval_run_age(kind, ok, done, now, stalled_runs(runs, ok))
                 row["lastOk"] = ok.strftime("%Y-%m-%dT%H:%MZ") if ok else None
             except Exception as e:  # noqa: BLE001
                 row["note"] = f"查詢失敗：{type(e).__name__}"
+        if j["id"] == "alerts-daily":
+            no_channel(row, os.environ.get("ALERT_CHANNELS"))
         rows.append(row)
+    rows.append(mcap_row(jload("data", "mcap", "latest.json", default=None), now))
     rows.append(macro_row(jload("data", "macro", "latest.json", default=None), now))
     rows.append(f13_row(jload("data", "13f", "latest.json", default=None), now))
     rows.append(capex_row(now))
@@ -148,6 +167,39 @@ def ondemand_block(now, use_api):
     return rows
 
 
+def no_channel(row, flag):
+    """到價提醒：程式每天都「成功」，但一個通知管道都沒設定時，其實什麼都不會寄出 → 黃燈講清楚。
+    flag 由 daily-prep 傳入，只有 "true"／"false"（有沒有設定），不含任何金鑰；沒傳就不判斷。"""
+    if flag == "false" and row["light"] == "green":
+        row["light"], row["note"] = "yellow", "程式有跑，但還沒設定任何通知管道（Gmail／ntfy／Telegram），所以不會收到通知。設定方法在 docs/ALERTS.md"
+    return row
+
+
+def mcap_row(doc, now):
+    """市值排名頁的資料內容：排程有跑不代表榜單有東西（2026-12-12 起全球資產榜是空的，燈卻是綠的）。
+      紅：有一張榜是空的，或資料超過 16 天（連續兩週沒更新）　黃：資產榜是沿用舊的、或超過 9 天"""
+    cj = check_job("mcap-data")
+    row = {"id": "mcap-data", "label": cj["label"], "kind": "weekly", "light": "yellow", "note": "還沒有資料檔", **info(cj)}
+    if not doc or not doc.get("runDate"):
+        return row
+    names = {"global": "全球公司", "us": "美股", "assets": "全球資產"}
+    L = doc.get("lists") or {}
+    empty = [n for k, n in names.items() if not L.get(k)]
+    age = (now.date() - dt.date.fromisoformat(doc["runDate"])).days
+    row["lastOk"] = doc.get("fetchedAt")
+    if empty:
+        row["light"], row["note"] = "red", f"「{'、'.join(empty)}」榜是空的（{doc['runDate']} 抓的資料）"
+    elif age > 16:
+        row["light"], row["note"] = "red", f"資料已 {age} 天沒有更新"
+    elif doc.get("assetsAsOf"):
+        row["note"] = f"全球資產榜這次抓不到，沿用 {doc['assetsAsOf']} 的舊資料"
+    elif age > 9:
+        row["note"] = f"資料已 {age} 天沒有更新"
+    else:
+        row["light"], row["note"] = "green", f"{age} 天前更新，三張榜都有資料（{'／'.join(str(len(L[k])) for k in names)} 列）"
+    return row
+
+
 def f13_row(doc, now):
     """13F 大師持股：季資料，看「最新一季的季末離現在幾天」，不是檔案時間（一季沒新申報不算壞）。
     季末後最多 45 天公開，所以正常情況下最新一季的季末最多約 135 天前；超過 140 天黃燈、155 天紅燈（排程多半壞了）。"""
@@ -171,7 +223,7 @@ def f13_row(doc, now):
 def macro_row(doc, now):
     """總經儀表板的資料內容（不是 workflow 有沒有跑，而是抓回來的東西對不對）。
       紅：資料檔超過 10 天沒更新（排程每週兩次＋每天被叫醒一次，10 天沒動代表壞了），或一半以上的序列抓不到
-      黃：有序列太久沒有新資料（來源停更、改代號）、有序列這次抓不到、有外部連結 404
+      黃：超過 4 天沒更新、有序列太久沒有新資料（來源停更、改代號）、有序列這次抓不到、有外部連結 404
     """
     cj = check_job("macro-data")
     row = {"id": "macro-data", "label": cj["label"], "kind": "weekly", "light": "yellow", "note": "還沒有資料檔", **info(cj)}
@@ -188,6 +240,8 @@ def macro_row(doc, now):
         row["light"], row["note"] = "red", f"資料檔已 {age_d:.0f} 天沒有更新"
     elif len(failed) > total / 2:
         row["light"], row["note"] = "red", f"{len(failed)} 條序列抓不到（共 {total} 條），來源可能改了格式"
+    elif age_d > 4:
+        row["light"], row["note"] = "yellow", f"資料檔已 {age_d:.0f} 天沒有更新（平常平日每天更新）"
     elif stale or failed or dead:
         parts = ([f"{len(stale)} 條太久沒有新資料（{'、'.join(x['name'] for x in stale[:3])}{'…' if len(stale) > 3 else ''}）"] if stale else []) + \
                 ([f"{len(failed)} 條這次抓不到"] if failed else []) + ([f"{len(dead)} 個外部連結 404"] if dead else [])
@@ -331,6 +385,29 @@ def tokens_block(today):
     return [weeks[w] for w in sorted(weeks)], runs[::-1][:30]
 
 
+HEALTH_ISSUE = "系統健康：有紅燈"   # daily-prep 自己開關的那一個，不算「沒處理的通報」
+
+
+def issues_block(now, use_api):
+    """GitHub 上還開著的通報（各自動檢查開的 issue）。只看得到標題與天數；開著＝還沒處理。"""
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (use_api and repo and token):
+        return []
+    try:
+        rows = http_json(f"https://api.github.com/repos/{repo}/issues?state=open&per_page=50", token)
+    except Exception as e:  # noqa: BLE001
+        print("查不到 issue：", type(e).__name__)
+        return []
+    return pick_issues(rows, now)
+
+
+def pick_issues(rows, now):
+    """issue API 的回應 → [{no, title, url, since, days}]：排除 PR 與系統健康自己那一個，最舊的在前。"""
+    out = [{"no": r["number"], "title": r["title"], "url": r["html_url"], "since": r["created_at"][:10], "days": (now - parse(r["created_at"])).days}
+           for r in rows if "pull_request" not in r and not r["title"].startswith(HEALTH_ISSUE)]
+    return sorted(out, key=lambda x: x["since"])
+
+
 def build(now, use_api=True):
     today = (now + TPE).date()
     act, rou, com, ond = actions_block(now, use_api), routines_block(today), companies_block(today), ondemand_block(now, use_api)
@@ -343,7 +420,7 @@ def build(now, use_api=True):
         if r["light"] == "red":
             alerts.append(f"{r['code']}：{'；'.join(r['problems'])}")
     return {"version": 2, "generated": now.strftime("%Y-%m-%dT%H:%MZ"), "actions": act, "routines": rou, "ondemand": ond, "companies": com,
-            "signals": signals_block(today), "tokens": tok_w, "tokenRuns": tok_r, "alerts": alerts}
+            "issues": issues_block(now, use_api), "signals": signals_block(today), "tokens": tok_w, "tokenRuns": tok_r, "alerts": alerts}
 
 
 def main():

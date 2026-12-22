@@ -620,6 +620,10 @@ def run(paths=None, env=None, now_utc=None, fetch=yahoo_fetch, test=False, quote
     today_s = today.isoformat()
     on_rules = [r for r in rules if r.get("on")]
     log(f"提醒規則 {len(rules)} 條（啟用中 {len(on_rules)} 條）")
+    if not chans and not on_rules and not state["hits"]:
+        # 沒有管道可寄、也沒有提醒要判斷：不寫檔（加密檔每次內容都不同，會變成每天兩個沒有意義的提交）
+        log("還沒設定通知管道，也沒有啟用中的提醒：這次不用做事")
+        return 0
 
     # 1) 全部標的的 K 棒（報告要用）＋ Yahoo 補價
     items = universe(paths)

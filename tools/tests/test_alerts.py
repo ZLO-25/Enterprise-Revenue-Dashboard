@@ -345,6 +345,17 @@ class RunFlow(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertNotIn("lastSent", read_state(paths))
 
+    def test_nothing_to_do_writes_nothing(self):
+        """沒有管道、沒有啟用中的提醒：不寫紀錄檔（否則每天多兩個沒有意義的提交）。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = build_root(tmp)
+            put_rules(paths, [dict(rule(p=105.0), on=False)])
+            before = os.path.exists(paths.state)
+            rc, out = run(paths, {"FUTURES_PASSWORD": PW})
+            self.assertEqual(rc, 0)
+            self.assertIn("不用做事", out)
+            self.assertEqual(os.path.exists(paths.state), before)
+
     def test_all_channels_fail_is_red_and_retryable(self):
         with tempfile.TemporaryDirectory() as tmp:
             paths = build_root(tmp)

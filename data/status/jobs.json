@@ -10,8 +10,8 @@
    "branch": "main",
    "kind": "daily",
    "freq": "每日檢查開頭手動觸發（立刻跑）；排程是備援：台北週二～六 07:30 與 09:30（GitHub 常晚 4～6 小時）",
-   "method": "依序跑 tools/sec_feed.py、tools/sec_inbox.py、tools/consensus.py 後提交 data/sec-feed.json、data/consensus、data/inbox、data/bs-raw；再用 gh 叫醒 prices-daily、futures-daily、macro-weekly；最後 tools/status.py 寫 data/status/latest.json，紅燈開 issue",
-   "retry": "SEC 清單與預估快照各最多試 3 次（失敗後等 15、30 秒；因為每日檢查最多只等 240 秒）；SEC 收件匣沒有重試（6 分鐘逾時，失敗不擋後面）；叫醒三個 workflow 各最多試 3 次（等 10、20 秒），仍失敗只印訊息不中斷；提交推送最多 5 次；SEC 清單最終失敗會把這次標紅燈（GitHub 寄信）；另有 07:30、09:30 兩班排程備援"
+   "method": "依序跑 tools/sec_feed.py、tools/sec_inbox.py、tools/consensus.py 後提交 data/sec-feed.json、data/consensus、data/inbox、data/bs-raw；再用 gh 叫醒 prices-daily、futures-daily、macro-weekly（有設定通知管道時加上 alerts-daily）；最後 tools/status.py 寫 data/status/latest.json，紅燈開 issue",
+   "retry": "SEC 清單與預估快照各最多試 3 次（失敗後等 15、30 秒；因為每日檢查最多只等 240 秒）；SEC 收件匣沒有重試（6 分鐘逾時，失敗不擋後面）；叫醒其他 workflow 各最多試 3 次（等 10、20 秒），仍失敗只印訊息不中斷；提交推送最多 5 次；SEC 清單最終失敗會把這次標紅燈（GitHub 寄信）；另有 07:30、09:30 兩班排程備援"
   },
   {
    "id": "sec-feed",
@@ -21,8 +21,8 @@
    "branch": "main",
    "kind": "daily",
    "freq": "台北週二～六 07:05（GitHub 常晚 4～6 小時）；每日準備（daily-prep）也會自己跑同一支程式",
-   "method": "GitHub 排程觸發，跑 tools/sec_feed.py 讀 SEC EDGAR 申報清單，寫 data/sec-feed.json；清單內容有變才提交",
-   "retry": "整支程式最多試 3 次（失敗後等 60、120 秒），程式內讀每個網址另外最多試 2 次；提交推送最多 3 次；仍失敗標紅燈（GitHub 寄信），之後由每日準備再跑一次"
+   "method": "GitHub 排程觸發，跑 tools/sec_feed.py 讀 SEC EDGAR 申報清單（財報、季報年報，以及換執行長／財務長、換會計師、財報不可依賴、延後申報、內控無效等重大申報），寫 data/sec-feed.json；清單內容有變才提交",
+   "retry": "整支程式最多試 3 次（失敗後等 60、120 秒），程式內讀每個網址另外最多試 2 次；重大申報的原文每次最多讀 14 份，讀不到的下次再讀；提交推送最多 3 次；仍失敗標紅燈（GitHub 寄信），之後由每日準備再跑一次"
   },
   {
    "id": "sec-feed-file",
@@ -75,8 +75,8 @@
    "workflow": "alerts-daily.yml",
    "branch": "main",
    "kind": "daily",
-   "freq": "台北每天 08:00（Cloudflare Worker 的排程用 workflow_dispatch 準時叫醒；Worker 還沒部署前沒有這一班）；備援：GitHub 排程 UTC 00:30、02:00（台北 08:30、10:00，GitHub 常晚 4～6 小時）；state 的 lastSent 保證台北同一天只發一次",
-   "method": "跑 tools/alerts.py：讀加密的提醒規則與 K 棒（data/alerts、data/kbar、data/futures）→ Yahoo 補最近已收盤的日 K → 判斷到價（當天最高／最低碰到）→ 更新 data/alerts/state.enc.json 並提交；Gmail 每天寄每日行情報告，ntfy、Telegram 只在有到價中的提醒時發，有設 secret 的管道才發；手動執行勾 test 只發測試訊息",
+   "freq": "台北每天 08:00（Cloudflare Worker 的排程用 workflow_dispatch 準時叫醒；Worker 還沒部署前沒有這一班）；備援：GitHub 排程 UTC 00:30、02:00（台北 08:30、10:00，GitHub 常晚 4～6 小時）；有設定通知管道後，每日準備（台北週二～六約 08:20）也會叫醒它；state 的 lastSent 保證台北同一天只發一次",
+   "method": "跑 tools/alerts.py：讀加密的提醒規則與 K 棒（data/alerts、data/kbar、data/futures）→ Yahoo 補最近已收盤的日 K → 判斷到價（當天最高／最低碰到）→ 更新 data/alerts/state.enc.json 並提交；Gmail 每天寄每日行情報告，ntfy、Telegram 只在有到價中的提醒時發，有設 secret 的管道才發；沒有管道也沒有啟用中的提醒時直接結束、不提交；手動執行勾 test 只發測試訊息",
    "retry": "整支程式最多試 3 次（失敗後等 15、30 秒；全部管道都失敗才算失敗，部分管道失敗不重試以免重複通知）；補價失敗只印數量、改用檔案裡的 K 棒；提交推送最多 5 次；全部管道都失敗或推送失敗標紅燈"
   },
   {
@@ -99,7 +99,7 @@
    "kind": "weekly",
    "freq": "台北週六 05:37、06:07、06:37、07:07、09:07、13:07，週日 09:07、15:07 共 8 班（GitHub 常晚 4～6 小時）；每班先確認這週是否已抓過，抓過就跳過",
    "method": "跑 tools/mcap_fetch.py 抓 companiesmarketcap（主）並用 Yahoo、CoinGecko、WGC 核對，寫 data/mcap/latest.json 並提交；抓完跑 tools/mcap_check.py，有問題才開 GitHub issue",
-   "retry": "靠備援班次：這週沒抓到下一班再試（週六 6 班、週日 2 班）；程式內讀每個網址最多試 3 次；抓失敗不覆蓋舊檔並標紅燈；提交推送最多 3 次"
+   "retry": "靠備援班次：這週沒抓到下一班再試（週六 6 班、週日 2 班）；程式內讀每個網址最多試 3 次；資產榜讀不到或整理後列數不足時沿用最近一次有資料的榜並註明日期；其他榜抓失敗不覆蓋舊檔並標紅燈；提交推送最多 3 次"
   },
   {
    "id": "f13-quarterly",
@@ -132,7 +132,7 @@
    "kind": "weekly",
    "freq": "台北週六 06:23、09:53，週日 09:53，週三 06:23、11:53；每日準備平日每天叫醒（18 小時內抓過就跳過）；macro_fetch.py 或 config.json 改動 push 時也跑",
    "method": "先跑單元測試，再用 tools/macro_fetch.py 抓 FRED 與國發會資料，順便檢查停更序列、外部連結 404、觀念提醒條件，寫 data/macro/latest.json；再用 tools/macro_overlay.py 抓美元・利率・通膨對照圖（Yahoo DXY／SPY＋FRED）寫 data/macro/overlay.json（失敗沿用舊檔，不讓整班失敗），一起提交",
-   "retry": "靠備援班次與每日準備每天叫醒；程式內讀每個網址最多試 3 次，最後仍失敗由內容檢查標出（不整支重跑）；提交推送最多 3 次（各等 15 秒）"
+   "retry": "靠備援班次與每日準備每天叫醒；程式內讀每個網址最多試 3 次（每次 30 秒），同一個網站連續 3 個網址沒有回應就跳過、整支最多抓 12 分鐘，沒抓到的沿用舊資料並由內容檢查標出；對照圖最多 5 分鐘；提交推送最多 3 次（各等 15 秒）"
   },
   {
    "id": "prices-monthly",
@@ -146,6 +146,17 @@
    "retry": "6 日以前這一班失敗不標紅燈，隔天再跑；6 日那班仍失敗才標紅燈；程式內讀網址最多試 4 次；提交推送最多 3 次"
   },
   {
+   "id": "mcap-data",
+   "group": "check",
+   "label": "市值排名（內容檢查：榜單是不是空的）",
+   "workflow": null,
+   "branch": null,
+   "kind": "weekly",
+   "freq": "隨 mcap-weekly 更新（讀 data/mcap/latest.json）",
+   "method": "不是 workflow：有一張榜是空的、或超過 16 天沒更新判紅燈；全球資產榜沿用舊資料、或超過 9 天沒更新判黃燈",
+   "retry": "不重試（只是檢查）；抓取的重試看 mcap-weekly"
+  },
+  {
    "id": "macro-data",
    "group": "check",
    "label": "總經資料（內容檢查：停更、抓不到、連結失效）",
@@ -153,7 +164,7 @@
    "branch": null,
    "kind": "weekly",
    "freq": "隨 macro-weekly 更新（讀 data/macro/latest.json 的更新時間）",
-   "method": "不是 workflow：檢查資料檔內容；超過 10 天沒更新或一半以上序列抓不到判紅燈，有序列停更、這次抓不到或外部連結 404 判黃燈",
+   "method": "不是 workflow：檢查資料檔內容；超過 10 天沒更新或一半以上序列抓不到判紅燈，超過 4 天沒更新、有序列停更、這次抓不到或外部連結 404 判黃燈",
    "retry": "不重試（只是檢查）；抓取的重試看 macro-weekly"
   },
   {
