@@ -47,7 +47,7 @@ test('快速鍵：門檻價、5 年中位數、52 週高低；中位數失真（
 });
 
 test('輝達實際數字（2026-12-21 收盤 141.44、近四季 EPS 9.31）', () => {
-  const nv = { c: 141.44, eps4: 9.31, med5: 55.2, caps: [{ k: 'pe', name: '本益比', op: '<=', thr: 37 }], inp: { sh: 24000, rev: 361893, fcf: 148682 } };
+  const nv = { c: 141.44, eps4: 9.31, med5: 55.2, caps: [{ k: 'pe', name: '本益比', op: '<=', thr: 37 }], inp: { sh: 24000, rev: 361807, fcf: 148722 } };
   const r = W.calc(nv, 200, 0);
   assert.equal(r.pe.toFixed(1), '21.5'); assert.equal((r.mcap / 1e6).toFixed(2), '4.80'); assert.equal(r.ps.toFixed(1), '13.3'); assert.equal(r.fcfY.toFixed(1), '3.1'); assert.equal(r.caps[0].room.toFixed(0), '72');
 });

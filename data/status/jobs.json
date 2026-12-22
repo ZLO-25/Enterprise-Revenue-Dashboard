@@ -146,6 +146,18 @@
    "retry": "6 日以前這一班失敗不標紅燈，隔天再跑；6 日那班仍失敗才標紅燈；程式內讀網址最多試 4 次；提交推送最多 3 次"
   },
   {
+   "id": "ci-main",
+   "group": "actions",
+   "label": "主分支每日測試",
+   "workflow": "ci.yml",
+   "branch": "main",
+   "kind": "daily",
+   "freq": "台北週二～六 09:40（GitHub 常晚 4～6 小時）；可手動觸發",
+   "method": "對 main 跑一次和 PR 相同的檢查（validate.py、build.py、合併版大小、公式與單元測試、瀏覽器冒煙測試）；只檢查，不寫資料。用意：每日資料直接進 main、不經過 PR，壞掉要隔天就知道",
+   "retry": "沒有重試；失敗標紅燈（GitHub 寄信），健康頁隔天亮紅燈並開 issue，由每日檢查回報",
+   "mainOnly": true
+  },
+  {
    "id": "mcap-data",
    "group": "check",
    "label": "市值排名（內容檢查：榜單是不是空的）",

@@ -4,6 +4,8 @@
 name: ci
 on:
   pull_request:
+  schedule:
+    - cron: "40 1 * * 2-6"   # 台北 09:40（週二～六；GitHub 常晚 4～6 小時）：每日檢查改完資料後，把主分支整個測一次。資料每天直接進 main、不經過 PR，只測 PR 會漏掉
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +25,10 @@ jobs:
         run: python3 tools/validate.py
       - name: 建置網站
         run: python3 tools/build.py
+      - name: 合併版大小（上限 16 MiB，超過就發佈不了；這裡 14 MiB 就擋，留時間瘦身）
+        run: |
+          n="$(stat -c %s dist/artifacts/all.html)"; echo "合併版 $((n / 1048576)) MiB"
+          [ "$n" -lt $((14 * 1048576)) ] || { echo "::error::合併版 $((n / 1048576)) MiB，快到上限：先瘦身再加公司"; exit 1; }
       - name: 量化回測版本號已建置（改了 quant/ 卻沒跑 build.py 會在這裡失敗）
         run: |
           # 上一步 build.py 會重新改寫 quant/js 的 import 版本號，所以 test_cache_heal.py 在 CI 永遠會過；要比對的是「repo 裡的檔案」

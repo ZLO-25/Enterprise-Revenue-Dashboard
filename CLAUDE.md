@@ -12,6 +12,7 @@
 - 不估計、不內插、不從記憶補數字。
 - 內容分四種來源，頁面每一句都要標：書面（申報文件、新聞稿）、口頭（電話會議；2026-11 起允許收錄，必附逐字稿連結與發言人，只摘要，不寫進書面財測欄位、不參與核對）、分析師預估（只能用事前快照，不回補）、觀點（Claude 的判斷）。讀不到逐字稿寫「待確認：逐字稿尚未取得」，不用新聞報導代替。
 - 只有媒體報導、公司未證實的事件：`unc:1`，`note` 以「待確定：」開頭。
+- 寫重大事件（換人、調查、併購）前先查之後有沒有後續申報；說明「原因」要先重現或讀到原始資料，沒有就寫「待確認」。
 - `python3 tools/validate.py` 沒過就不發佈；不可以為了通過核對去改數字或放寬核對。
 
 ## 本益比與股價（新增）
@@ -49,6 +50,7 @@ python3 tools/tw_sbc.py <tw-raw 分支的 raw/<股票代號>/fs> <代號>   # �
 ```
 
 ## 合併 PR 的規則
+- CI 每天也會對主分支跑一次（健康頁「主分支每日測試」），因為每日資料直接進 main、不經過 PR。
 - **合併前必須看到 CI（`.github/workflows/ci.yml`）是綠燈**：資料核對、建置、單元測試、JavaScript 語法、瀏覽器冒煙測試。CI 紅燈就先修，不可略過。
 - 合併後刪除該 PR 的分支（PR 頁面可 Restore branch）。保留清單：`sec-raw`、`tw-raw`（Actions 的原始資料）、`rollback/*`、`shadow/*`、`pr-shots-*`。注意：這個雲端環境的 proxy 不允許刪分支，要請 ZL 在 GitHub 刪，或把 repo 設定「合併後自動刪除 head 分支」打開。
 - 單元測試放在 `tools/tests/`（`python3 -m unittest discover -s tools/tests`）；新增邏輯要附測試。
@@ -67,7 +69,7 @@ python3 tools/tw_sbc.py <tw-raw 分支的 raw/<股票代號>/fs> <代號>   # �
 - 重大申報監看：`tools/major.py`（由 `sec_feed.py` 呼叫，只由 Actions 跑）看換執行長／財務長、換會計師、財報不可依賴、延後申報、內控無效，寫進 `data/sec-feed.json` 的 `major[]`；首頁與個股頁直接讀，摘要 ⑫ 列出還沒寫進 milestones 的。判斷規則改了要同時改 `tools/tests/test_major.py`。
 - SEC 收件匣：`tools/sec_inbox.py`（只由 Actions 的 daily-prep 跑）寫 `data/inbox/`（新聞稿文字＋XBRL 核對表）並重算 `data/bs-raw/`；只是「準備」與「核對」，不自動改 `data/<代號>.json`。
 - 所有自動工作登記在 `data/status/jobs.json`（頻率、做法、重試；Claude 維護，文字照 workflow 與程式實際寫的）；新增 workflow 或 Claude 排程要同時登記，`tools/tests/test_jobs.py` 會擋。重試用 `tools/retry.sh <次數> <第一次等待秒數> <指令…>`。
-- 系統健康：`python3 tools/status.py` → `data/status/latest.json`（只由 Actions 寫，網站「系統健康」頁讀它）；紅燈才開 issue。「有跑但其實壞掉」也要亮：資料是空的、跑到時間上限被取消、沒設通知管道、issue 開著沒處理。新增檢查時看**資料內容**，不要只看 workflow 有沒有成功。估值門檻被穿越的訊號：`tools/signals.py` → `data/daily/_signals.json`（只由 Actions 寫）。
+- 系統健康：`python3 tools/status.py` → `data/status/latest.json`（只由 Actions 寫，網站「系統健康」頁讀它）；紅燈才開 issue。「有跑但其實壞掉」也要亮：資料是空的、跑到時間上限被取消、沒設通知管道、issue 開著沒處理。新增檢查時看**資料內容**，不要只看 workflow 有沒有成功。新的抓取程式要有四樣：總時限、抓到空的算失敗、沿用舊資料並標日期、健康頁一列。估值門檻被穿越的訊號：`tools/signals.py` → `data/daily/_signals.json`（只由 Actions 寫）。
 
 ## 總經儀表板（macro/）
 - 說明在 [`docs/MACRO.md`](docs/MACRO.md)。指標清單、四階段對照表、外部連結在 `data/macro/config.json`（Claude 維護）；`data/macro/latest.json` **只由 GitHub Actions（macro-weekly，`tools/macro_fetch.py`）寫入**，Claude 不手填、不修改；美元・利率・通膨對照圖的 `data/macro/overlay.json` 同樣只由 macro-weekly（`tools/macro_overlay.py`）寫。daily-prep 平日每天叫醒它一次，18 小時內沒抓過就重抓（2026-11-22 起，日資料才不會落後好幾天）。
@@ -76,6 +78,7 @@ python3 tools/tw_sbc.py <tw-raw 分支的 raw/<股票代號>/fs> <代號>   # �
 - 「AI 資本支出鏈」由 `tools/capex_chain.py` 在建置時用各公司財報加總，不存檔；缺一家就留空標待確認。
 
 ## 文件
+- `docs/BACKLOG.md` 還沒做的改善、等 ZL 決定的事、「新建議該放哪裡」的判斷圖、通盤檢查的做法。ZL 問「還有什麼可以改」或給一批建議時先看這份；有日期的事放 `data/watchlist.json`
 - `docs/ADDING_A_COMPANY.md` 新增公司流程
 - `docs/DATA_SCHEMA.md` 資料格式 v1
 - `docs/SCHEDULE_PROMPT.md` 每日排程指令（公司無關，新增公司不用改）。排程本身只是一句「照這份做」，所以改這份就等於改排程，改之前先問使用者
