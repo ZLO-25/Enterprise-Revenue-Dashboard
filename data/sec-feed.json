@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T07:42Z",
+ "fetched": "2026-12-22T10:13Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -41,6 +41,19 @@
      "doc": "pltr-20260331.htm",
      "form": "10-Q",
      "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-11-03",
+     "form": "10-Q",
+     "acc": "0001321655-26-000048",
+     "doc": "pltr-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -84,6 +97,80 @@
      "form": "10-Q",
      "period": "2026-04-26"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-12-09",
+     "form": "10-Q",
+     "acc": "0001045810-26-000101",
+     "doc": "nvda-20261025.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+     "high": true,
+     "ok": false,
+     "quote": "Controls and Procedures Disclosure Controls and Procedures Based on their evaluation as of October 25, 2026, our Chief Executive Officer and our Chief Financial Officer have concluded that our disclosure controls and procedures (as defined in Rule 13a-15(e) under the Exchange Act) were not effective to provide reasonable assurance that the information we are required to disclose in reports that we"
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "acc": "0001045810-26-000100",
+     "doc": "nvda-20261207.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+     "high": true,
+     "who": "執行長",
+     "quote": "Chief Executive Officer Compensation Jen-Hsun Huang, the Company’s President and Chief Executive Officer, resigned on November 11, 2026 due to his violations of the Company’s Code of Conduct and Conflict of Interest Policy"
+    },
+    {
+     "date": "2026-12-04",
+     "form": "NT 10-Q",
+     "acc": "0001045810-26-000095",
+     "doc": "q3fy27nt10-q.htm",
+     "kind": "late",
+     "label": "季報延後申報",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+     "high": true
+    },
+    {
+     "date": "2026-11-23",
+     "form": "8-K",
+     "acc": "0001045810-26-000090",
+     "doc": "nvda-20261122.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+     "high": true,
+     "who": "執行長",
+     "quote": "On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately"
+    },
+    {
+     "date": "2026-11-12",
+     "form": "8-K",
+     "acc": "0001045810-26-000082",
+     "doc": "nvda-20261111.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+     "high": true,
+     "who": "執行長",
+     "quote": "On November 11, 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang, as NVIDIA’s President, Chief Executive Officer and member of the Board, effective immediately"
+    },
+    {
+     "date": "2026-08-26",
+     "form": "10-Q",
+     "acc": "0001045810-26-000075",
+     "doc": "nvda-20260726.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "tsla": {
@@ -125,6 +212,19 @@
      "doc": "tsla-20260331.htm",
      "form": "10-Q",
      "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-10-22",
+     "form": "10-Q",
+     "acc": "0001628280-26-066775",
+     "doc": "tsla-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -168,6 +268,19 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-04",
+     "form": "10-Q",
+     "acc": "0001596532-26-000254",
+     "doc": "anet-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000254/anet-20260930.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "spcx": {
@@ -197,6 +310,31 @@
      "doc": "spcx-20260630.htm",
      "form": "10-Q",
      "period": "2026-06-30"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-11-06",
+     "form": "8-K",
+     "acc": "0001628280-26-071689",
+     "doc": "spcx-20261104.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026071689/spcx-20261104.htm",
+     "high": false,
+     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On November 4, 2026, Donald Harrison, a Class B Director of Space Exploration Technologies Corp. (the “Company”), notified the Company of his intention"
+    },
+    {
+     "date": "2026-10-22",
+     "form": "10-Q",
+     "acc": "0001628280-26-066880",
+     "doc": "spcx-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -240,6 +378,31 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-05",
+     "form": "8-K",
+     "acc": "0001193125-26-448357",
+     "doc": "d177209d8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+     "high": false,
+     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. (b) On November 4, 2026, Emma N. Walmsley, a member of the Board of Directors of Microsoft Corporation (the “Company”) since 2019, informed the Company"
+    },
+    {
+     "date": "2026-10-28",
+     "form": "10-Q",
+     "acc": "0001193125-26-436133",
+     "doc": "msft-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "mu": {
@@ -281,6 +444,54 @@
      "doc": "mu-20260528.htm",
      "form": "10-Q",
      "period": "2026-05-28"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-12-18",
+     "form": "10-Q",
+     "acc": "0000723125-26-000044",
+     "doc": "mu-20261203.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-11-05",
+     "form": "8-K",
+     "acc": "0001104659-26-123389",
+     "doc": "tm2629062d1_8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
+     "high": false,
+     "quote": ". | Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On November 2, 2026, Linnie M. Haynesworth notified the Governance and Sustainability Committee of the Board of Directors (the “Board”) of Micron Tec"
+    },
+    {
+     "date": "2026-10-09",
+     "form": "10-K",
+     "acc": "0000723125-26-000023",
+     "doc": "mu-20260903.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-08-26",
+     "form": "8-K",
+     "acc": "0001104659-26-101067",
+     "doc": "tm2624017d1_8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926101067/tm2624017d1_8k.htm",
+     "high": false,
+     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On August 26, 2026, Micron Technology, Inc. (\"Micron\" or the “Company”) announced that Manish Bhatia, 54, the Company’s current Executive Vice Presiden"
     }
    ]
   },
@@ -324,6 +535,31 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-10-30",
+     "form": "10-Q",
+     "acc": "0001018724-26-000040",
+     "doc": "amzn-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-09-09",
+     "form": "8-K",
+     "acc": "0001018724-26-000036",
+     "doc": "amzn-20260908.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000036/amzn-20260908.htm",
+     "high": false,
+     "quote": ". DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS. On September 8, 2026, the Board of Directors of Amazon.com, Inc. (the “Company”) elected Kevin R. Mandia as a director of the Company and also appointe"
+    }
    ]
   },
   "aapl": {
@@ -365,6 +601,30 @@
      "doc": "aapl-20260328.htm",
      "form": "10-Q",
      "period": "2026-03-28"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-11-03",
+     "form": "10-K",
+     "acc": "0000320193-26-000026",
+     "doc": "aapl-20260926.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-09-01",
+     "form": "8-K/A",
+     "acc": "0001140361-26-035325",
+     "doc": "ef20081427_8ka.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126035325/ef20081427_8ka.htm",
+     "high": false
     }
    ]
   },
@@ -451,6 +711,31 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "acc": "0001628280-26-077948",
+     "doc": "meta-20261203.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm",
+     "high": false,
+     "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. (b) The Board of Directors (the “Board”) of Meta Platforms, Inc. (the “Company”) regularly reviews its designation of the Company’s “officers” as defined"
+    },
+    {
+     "date": "2026-10-22",
+     "form": "10-Q",
+     "acc": "0001628280-26-066773",
+     "doc": "meta-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "avgo": {
@@ -492,6 +777,30 @@
      "doc": "avgo-20260503.htm",
      "form": "10-Q",
      "period": "2026-05-03"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-12-16",
+     "form": "10-K",
+     "acc": "0001730168-26-000094",
+     "doc": "avgo-20261101.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-09-10",
+     "form": "10-Q",
+     "acc": "0001730168-26-000080",
+     "doc": "avgo-20260802.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -535,6 +844,42 @@
      "form": "10-Q",
      "period": "2026-05-02"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-12-01",
+     "form": "10-Q",
+     "acc": "0001835632-26-000034",
+     "doc": "mrvl-20261031.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-11-12",
+     "form": "8-K",
+     "acc": "0001835632-26-000026",
+     "doc": "mrvl-20261111.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/mrvl-20261111.htm",
+     "high": false,
+     "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On November 11, 2026 the Board of Directors (the \"Board\") of Marvell Technology, Inc. (the \"Company\") approved an increase in the size of the Board from "
+    },
+    {
+     "date": "2026-08-28",
+     "form": "10-Q",
+     "acc": "0001835632-26-000025",
+     "doc": "mrvl-20260801.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000025/mrvl-20260801.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "amd": {
@@ -576,6 +921,31 @@
      "doc": "amd-20260328.htm",
      "form": "10-Q",
      "period": "2026-03-28"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-12-08",
+     "form": "8-K",
+     "acc": "0000002488-26-000223",
+     "doc": "amd-20261202.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm",
+     "high": false,
+     "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. Appointment of Mark Papermaster as President and Chief Technology Officer On December 8, 2026, Advanced Micro Devices, Inc. (“AMD”) announced that Mark P"
+    },
+    {
+     "date": "2026-11-04",
+     "form": "10-Q",
+     "acc": "0000002488-26-000191",
+     "doc": "amd-20260926.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -619,6 +989,30 @@
      "form": "10-Q",
      "period": "2026-04-30"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-23",
+     "form": "10-Q",
+     "acc": "0001535527-26-000038",
+     "doc": "crwd-20261031.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-08-27",
+     "form": "10-Q",
+     "acc": "0001535527-26-000031",
+     "doc": "crwd-20260731.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "panw": {
@@ -660,6 +1054,42 @@
      "doc": "panw-20260430.htm",
      "form": "10-Q",
      "period": "2026-04-30"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-12-10",
+     "form": "8-K",
+     "acc": "0001193125-26-492721",
+     "doc": "d141289d8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm",
+     "high": false,
+     "quote": "| Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On December 8, 2026, Palo Alto Networks, Inc. (the “Company”) held its 2026 Annual Meeting of Shareholders (the “Annual Meeting”). At the Annual Meetin"
+    },
+    {
+     "date": "2026-11-19",
+     "form": "10-Q",
+     "acc": "0001327567-26-000033",
+     "doc": "panw-20261031.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-09-10",
+     "form": "10-K",
+     "acc": "0001327567-26-000023",
+     "doc": "panw-20260731.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -703,6 +1133,19 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-09",
+     "form": "10-Q",
+     "acc": "0001819994-26-000074",
+     "doc": "rklb-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "gev": {
@@ -744,6 +1187,32 @@
      "doc": "gev-20260331.htm",
      "form": "10-Q",
      "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-10-28",
+     "form": "10-Q",
+     "acc": "0001996810-26-000163",
+     "doc": "gev-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-08-27",
+     "form": "8-K",
+     "acc": "0001996810-26-000153",
+     "doc": "gev-20260825.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000153/gev-20260825.htm",
+     "high": true,
+     "who": "財務長",
+     "quote": "On August 25, 2026, Kenneth Parks, Chief Financial Officer of GE Vernova Inc. (the \"Company\"), has decided to retire on April 2, 2027 (the \"Retirement Date\")"
     }
    ]
   },
@@ -787,6 +1256,19 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-10-29",
+     "form": "10-Q",
+     "acc": "0001652044-26-000084",
+     "doc": "goog-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "csco": {
@@ -829,11 +1311,48 @@
      "form": "10-Q",
      "period": "2026-04-25"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-17",
+     "form": "10-Q",
+     "acc": "0000858877-26-000185",
+     "doc": "csco-20261024.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/csco-20261024.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-10-09",
+     "form": "8-K",
+     "acc": "0000858877-26-000156",
+     "doc": "csco-20261007.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000156/csco-20261007.htm",
+     "high": false,
+     "quote": ". | Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. Appointment of Director On October 7, 2026, the Board of Directors (“Board”) of Cisco Systems, Inc. (“Cisco”) appointed Girish D. Rishi, CEO of Cogni"
+    },
+    {
+     "date": "2026-09-02",
+     "form": "10-K",
+     "acc": "0000858877-26-000132",
+     "doc": "csco-20260725.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "asml": {
    "earnings8k": [],
-   "periodic": []
+   "periodic": [],
+   "major": []
   },
   "gd": {
    "earnings8k": [
@@ -874,6 +1393,43 @@
      "doc": "gd-20260405.htm",
      "form": "10-Q",
      "period": "2026-04-05"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-12-04",
+     "form": "8-K/A",
+     "acc": "0001193125-26-488476",
+     "doc": "d167878d8ka.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/40533/000119312526488476/d167878d8ka.htm",
+     "high": false
+    },
+    {
+     "date": "2026-10-30",
+     "form": "10-Q",
+     "acc": "0000040533-26-000038",
+     "doc": "gd-20261004.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/40533/000004053326000038/gd-20261004.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-10-08",
+     "form": "8-K",
+     "acc": "0001193125-26-417188",
+     "doc": "d122892d8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/40533/000119312526417188/d122892d8k.htm",
+     "high": true,
+     "who": "執行長",
+     "quote": "On October 7, 2026, General Dynamics Corporation (the “Company”) announced that the board of directors has elected Danny Deep as Chief Executive Officer, effective January 1, 2027"
     }
    ]
   },
@@ -917,6 +1473,19 @@
      "form": "10-Q",
      "period": "2026-03-29"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-10-22",
+     "form": "10-Q",
+     "acc": "0001628280-26-066928",
+     "doc": "lmt-20260927.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/936468/000162828026066928/lmt-20260927.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "ceg": {
@@ -958,6 +1527,42 @@
      "doc": "ceg-20260331.htm",
      "form": "10-Q",
      "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-12-11",
+     "form": "8-K/A",
+     "acc": "0001868275-26-000130",
+     "doc": "ceg-20261207.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000130/ceg-20261207.htm",
+     "high": false
+    },
+    {
+     "date": "2026-12-09",
+     "form": "8-K",
+     "acc": "0001868275-26-000125",
+     "doc": "ceg-20261209.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000125/ceg-20261209.htm",
+     "high": false,
+     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On December 9, 2026, Constellation Energy Corporation (“Constellation”) announced that, effective January 1, 2027, Daniel Eggers, Constellation’s Senio"
+    },
+    {
+     "date": "2026-11-09",
+     "form": "10-Q",
+     "acc": "0001868275-26-000119",
+     "doc": "ceg-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000119/ceg-20260930.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -1001,6 +1606,31 @@
      "form": "10-Q",
      "period": "2026-04-03"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-10-29",
+     "form": "10-Q",
+     "acc": "0000202058-26-000087",
+     "doc": "hrs-20261002.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000087/hrs-20261002.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-10-22",
+     "form": "8-K",
+     "acc": "0000202058-26-000074",
+     "doc": "hrs-20261021.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/202058/000020205826000074/hrs-20261021.htm",
+     "high": false,
+     "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On October 21, 2026, on the recommendation of the Nominating and Governance Committee of the Board of Directors (the “Board”) of L3Harris Technologies, I"
+    }
    ]
   },
   "rtx": {
@@ -1042,6 +1672,31 @@
      "doc": "rtx-20260331.htm",
      "form": "10-Q",
      "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-10-20",
+     "form": "10-Q",
+     "acc": "0000101829-26-000031",
+     "doc": "rtx-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000031/rtx-20260930.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-09-15",
+     "form": "8-K",
+     "acc": "0001140361-26-036662",
+     "doc": "ef20082011_8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/101829/000114036126036662/ef20082011_8k.htm",
+     "high": false,
+     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. (b) Retirement of Named Executive Officer On September 15, 2026, RTX Corporation (the “Company”) announced that Shane Eddy will be stepping down as pre"
     }
    ]
   },
@@ -1085,6 +1740,31 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-03",
+     "form": "10-Q",
+     "acc": "0001551182-26-000040",
+     "doc": "etn-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551182/000155118226000040/etn-20260930.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-10-05",
+     "form": "8-K",
+     "acc": "0001140361-26-038523",
+     "doc": "ef20083229_8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551182/000114036126038523/ef20083229_8k.htm",
+     "high": false,
+     "quote": "| Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. Departure of Principal Accounting Officer On September 30, 2026, Adam Wadecki, Senior Vice President and Controller of Eaton Corporation, who has been "
+    }
    ]
   },
   "bwxt": {
@@ -1127,6 +1807,31 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-12-10",
+     "form": "8-K",
+     "acc": "0001104659-26-136103",
+     "doc": "tm2631570d1_8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1486957/000110465926136103/tm2631570d1_8k.htm",
+     "high": false,
+     "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers On December 9, 2026, Jan A. Bertsch, Chair of the Board of Directors (“Board”) of BWX Technologies, Inc. (the “Company”), notified the Board of her intent"
+    },
+    {
+     "date": "2026-11-02",
+     "form": "10-Q",
+     "acc": "0001486957-26-000051",
+     "doc": "bwxt-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1486957/000148695726000051/bwxt-20260930.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "xom": {
@@ -1156,6 +1861,19 @@
      "doc": "xom-20260630.htm",
      "form": "10-Q",
      "period": "2026-06-30"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-11-02",
+     "form": "10-Q",
+     "acc": "0002115436-26-000020",
+     "doc": "xom-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+     "high": false,
+     "ok": true
     }
    ]
   },
@@ -1199,6 +1917,31 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-10-20",
+     "form": "10-Q",
+     "acc": "0000040545-26-000064",
+     "doc": "ge-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/ge-20260930.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-09-22",
+     "form": "8-K",
+     "acc": "0000040545-26-000059",
+     "doc": "ge-20260921.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000059/ge-20260921.htm",
+     "high": false,
+     "quote": "pursuant to which it announced that the Board of Directors (the “Board”) of the Company had elected Judson Althoff to the Board, effective June 24, 2026. At that time, the Board had not yet appointed Mr. Althoff to any Board committee. In accordance with Securities and Exchange Commission rules, thi"
+    }
    ]
   },
   "lite": {
@@ -1240,6 +1983,31 @@
      "doc": "lite-20260328.htm",
      "form": "10-Q",
      "period": "2026-03-28"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-11-03",
+     "form": "10-Q",
+     "acc": "0001628280-26-069615",
+     "doc": "lite-20260926.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026069615/lite-20260926.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-11-02",
+     "form": "8-K",
+     "acc": "0001193125-26-442758",
+     "doc": "d163169d8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1633978/000119312526442758/d163169d8k.htm",
+     "high": false,
+     "quote": ". | Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On November 1, 2026, the Company entered into a reimbursement and indemnification agreement (a “Tax reimbursement agreement”) with the Company’s Chie"
     }
    ]
   },
@@ -1283,6 +2051,43 @@
      "form": "10-Q",
      "period": "2026-03-31"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-12-07",
+     "form": "8-K",
+     "acc": "0001193125-26-489658",
+     "doc": "d196243d8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526489658/d196243d8k.htm",
+     "high": false,
+     "quote": "| Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On December 1, 2026, Ilaria Mocciaro notified Coherent Corp. (“Coherent” or the “Company”) that she intends to resign from the Company and as of Decemb"
+    },
+    {
+     "date": "2026-11-04",
+     "form": "10-Q",
+     "acc": "0000820318-26-000023",
+     "doc": "iivi-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/820318/000082031826000023/iivi-20260930.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-08-31",
+     "form": "8-K",
+     "acc": "0001193125-26-375462",
+     "doc": "d110649d8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/820318/000119312526375462/d110649d8k.htm",
+     "high": false,
+     "quote": ". | Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. The information set forth in"
+    }
    ]
   },
   "fn": {
@@ -1325,6 +2130,19 @@
      "form": "10-Q",
      "period": "2026-03-27"
     }
+   ],
+   "major": [
+    {
+     "date": "2026-11-03",
+     "form": "10-Q",
+     "acc": "0001408710-26-000041",
+     "doc": "fn-20260925.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000041/fn-20260925.htm",
+     "high": false,
+     "ok": true
+    }
    ]
   },
   "axti": {
@@ -1366,6 +2184,19 @@
      "doc": "axti20260331_10q.htm",
      "form": "10-Q",
      "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-11-12",
+     "form": "10-Q",
+     "acc": "0001437749-26-036542",
+     "doc": "axti20261101_10q.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/1051627/000143774926036542/axti20261101_10q.htm",
+     "high": false,
+     "ok": true
     }
    ]
   }
