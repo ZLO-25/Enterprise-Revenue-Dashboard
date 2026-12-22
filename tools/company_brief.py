@@ -9,6 +9,7 @@
 （年增率、TTM 由資料檔的數字直接相除）。需要更細的欄位時，再用 python3 -c 讀那個欄位。
 """
 import json, os, sys
+import major as MAJOR
 import pe as PE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -161,6 +162,11 @@ def main():
     print(f"\n## 待確認（{len(un)} 項，列最近 5 項）")
     for u in un[-5:]:
         print("- " + (u if isinstance(u, str) else json.dumps(u, ensure_ascii=False))[:160])
+    mj = MAJOR.for_page(jload("data", "sec-feed.json", default={}) or {}, code)
+    if mj:
+        print("\n## 重大申報（SEC，近 120 天；分析結論要考慮，同一件事先看最新的那一筆）")
+        for e in mj[:6]:
+            print(f"- {e['date']} {e['form']}：{MAJOR.title(e)}　{e['url']}")
     ms = D.get("milestones") or []
     if ms:
         print("\n## 最近 5 個里程碑")

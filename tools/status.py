@@ -117,10 +117,10 @@ def actions_block(now, use_api):
     rows = []
     for j in jobs_of("actions"):
         wf, kind = j["workflow"], j["kind"]
-        row = {"id": wf[:-4], "label": j["label"], "kind": kind, "light": "yellow", "note": "未查詢（沒有 GitHub 權限）", **info(j)}
+        row = {"id": j["id"], "label": j["label"], "kind": kind, "light": "yellow", "note": "未查詢（沒有 GitHub 權限）", **info(j)}
         if use_api and repo and token:
             try:
-                runs = fetch_runs(repo, wf, token)
+                runs = fetch_runs(repo, wf, token, branch="main") if j.get("mainOnly") else fetch_runs(repo, wf, token)   # ci.yml 也會在 PR 上跑：每日測試只看主分支
                 ok = next((parse(r["updated_at"]) for r in runs if r["conclusion"] == "success"), None)
                 done = {"conclusion": runs[0]["conclusion"], "at": parse(runs[0]["updated_at"])} if runs else None
                 row["light"], row["note"] = eval_run_age(kind, ok, done, now, stalled_runs(runs, ok))

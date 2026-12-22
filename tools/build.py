@@ -232,6 +232,8 @@ SHELL_CSS = """
 
 SHELL_JS = r"""
 const VIEWS = __VIEWS__;
+const SHARED = __SHARED__;   // 每家公司都一樣的程式與樣式只存一份，打開分頁時才放回去（build.py 的 share_out）
+const full = (s) => s.replace(/\/\*@@S(\d+)@@\*\//g, (_, i) => SHARED[+i]);
 const stage = document.getElementById('stage'), bar = document.getElementById('tabs');
 const scoped = (root) => new Proxy(document, { get(t, k) {
   if (k === 'querySelector') return (s) => root.querySelector(s);
@@ -243,7 +245,7 @@ window.__scoped = {};
 const roots = {}, mounted = {};
 function mount(v) {
   const root = document.createElement('div'); root.className = 'view'; root.id = 'view-' + v.id; root.hidden = true;
-  root.innerHTML = v.html; stage.appendChild(root); roots[v.id] = root;
+  root.innerHTML = full(v.html); stage.appendChild(root); roots[v.id] = root;
   root.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) {
       const t = root.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -258,7 +260,7 @@ function mount(v) {
 }
 function runScript(v) {
   const el = document.createElement('script');
-  el.textContent = '(function(document){\n' + v.code + '\n})(window.__scoped[' + JSON.stringify(v.id) + ']);';
+  el.textContent = '(function(document){\n' + full(v.code) + '\n})(window.__scoped[' + JSON.stringify(v.id) + ']);';
   stage.appendChild(el);
 }
 function show(id) {
@@ -285,6 +287,19 @@ def split_frag(text):
     return text[:m.start()] + text[m.end():], m.group(1)
 
 
+ARTIFACT_MAX = 16 * 1024 * 1024   # 發佈合併版的上限（位元組）；超過 ARTIFACT_WARN 就在建置時警告
+ARTIFACT_WARN = 13 * 1024 * 1024
+
+
+def share_out(views, shared):
+    """每一頁都相同的大段文字（共用程式、樣式）換成記號，外殼打開分頁時再放回去。只換完全相同的文字，內容不變。"""
+    for v in views:
+        for i, text in enumerate(shared):
+            for k in ("html", "code"):
+                v[k] = v[k].replace(text, f"/*@@S{i}@@*/")
+    return views
+
+
 def build_combined(cfg, companies, datasets, theme, common):
     title = cfg["site"]["title"]
     views = []
@@ -302,6 +317,8 @@ def build_combined(cfg, companies, datasets, theme, common):
                            ("{{DATA}}", js_json(datasets[c["code"]])), ("{{HOME}}", "#")])
         html, code = split_frag(frag)
         views.append({"id": c["code"], "label": c["name"], "html": html, "code": code, "path": c["path"]})
+    shared = [t for t in (LONGTERM, theme, common) if len(t) > 2000]
+    share_out(views, shared)
     shell = (f"<title>{title}</title>\n"
              '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
              '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -310,13 +327,14 @@ def build_combined(cfg, companies, datasets, theme, common):
              '<div class="tabbar" role="navigation" aria-label="公司"><div class="in" id="tabs" role="tablist"></div></div>\n'
              '<div id="stage"></div>\n'
              '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>\n' + CDN_LWC + '\n'
-             "<script>" + SHELL_JS.replace("__VIEWS__", js_json(views)) + "</script>\n")
+             "<script>" + SHELL_JS.replace("__SHARED__", js_json(shared)).replace("__VIEWS__", js_json(views)) + "</script>\n")
     write(shell, "dist", "artifacts", "all.html")
     # 相容：舊排程指令仍會發佈 dist/artifacts/<代號>.html 到各公司的 artifact 網址；
     # 這些網址現在都指向合併版，所以內容也一律用合併版，避免單一公司頁蓋掉合併版。
     for c in companies:
         write(shell, "dist", "artifacts", c["code"] + ".html")
-    print("dist/artifacts/all.html（合併版 Artifact）")
+    size = os.path.getsize(os.path.join(ROOT, "dist", "artifacts", "all.html"))
+    print(f"dist/artifacts/all.html（合併版 Artifact，{size / 1048576:.1f} MiB，上限 16）" + ("　⚠ 快到上限：先瘦身再加公司（CI 到 14 MiB 會擋）" if size > ARTIFACT_WARN else ""))
 
 
 LONGTERM = ""

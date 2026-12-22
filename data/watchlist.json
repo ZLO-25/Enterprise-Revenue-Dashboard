@@ -55,6 +55,34 @@
    "how": "執行 python3 tools/thesis.py review，commit＋push reports/thesis-review/<年-月>.md；回報⑤只寫旗標清單（可能破功／門檻太緊／門檻太鬆）並請 ZL 判斷。絕不改任何門檻或論點文字。做完 python3 tools/daily.py watch-done thesis-review --note \"旗標 N 個\"（週期待辦會自動順延 3 個月）。",
    "lastDone": "2026-12-13",
    "result": "旗標 33 個（可能破功 10、門檻太緊 6、門檻太鬆 20；含重疊）"
+  },
+  {
+   "id": "review-1222-verify",
+   "from": "2026-12-29",
+   "until": "2027-01-05",
+   "what": "確認 12/22 通盤檢查改的東西真的有在運作",
+   "how": "只讀檔，不搜尋。逐項看，正常寫「✓」、不正常寫「✗＋現況」：(1) 週日 12/27 的每週新聞有做補跑檢查與補記 token：data/token-usage.json 有 12/27 前後的紀錄、待補沒有超過一週的；(2) data/sec-feed.json 的 fetched 是今天，而且 nvda 有 major；(3) data/mcap/latest.json 的 lists.assets 有 50 列；(4) data/status/latest.json 的 macro-weekly 不是紅燈、ci-main 有成功紀錄；(5) data/daily/nvda.json 的 calc.latest.inp 有數字（股價試算用）。有 ✗ → 寫進回報 ⑤，能修就修。全部看完 watch-done。"
+  },
+  {
+   "id": "season-2027q1-ready",
+   "from": "2027-01-12",
+   "until": "2027-01-22",
+   "what": "1/25 財報季開始前，請 ZL 決定兩件事（排程模型、Gmail 金鑰）",
+   "how": "在回報「需要 ZL 決定」寫兩行，各附數字：(1) 排程預設模型要不要換成 Sonnet（分析仍用 Opus）：附 data/calendar.json 裡 1/25～2/5 要公布的公司數，和 reports/token-usage.md 最近一週的合計；(2) 每日行情信還缺 GMAIL_USER、GMAIL_APP_PASSWORD 兩個金鑰（data/status/latest.json 的 alerts-daily 已是綠燈就不用提），步驟在 docs/ALERTS.md。ZL 回答或過了 1/22 就 watch-done，note 寫結果。"
+  },
+  {
+   "id": "backlog-monthly",
+   "from": "2027-01-05",
+   "repeatMonths": 1,
+   "what": "改善待辦每月看一次（docs/BACKLOG.md）",
+   "how": "讀 docs/BACKLOG.md，在回報 ⑤ 寫最多 3 行：「等 ZL 決定」最重要的 2 件（附建議）＋「開發待辦」排第 1 的那件。只提醒，不在排程裡做開發。已經做完的把那一列刪掉。做完 watch-done（會自動順延一個月）。"
+  },
+  {
+   "id": "full-review",
+   "from": "2027-03-23",
+   "repeatMonths": 3,
+   "what": "通盤檢查（每 3 個月一次）",
+   "how": "在回報「需要 ZL 決定」寫一行：「距離上次通盤檢查已 3 個月，要做請回『通盤檢查』」。排程自己不做（很花額度）。ZL 說要做時，照 docs/BACKLOG.md 的「通盤檢查怎麼做」。提醒過就 watch-done（會自動順延 3 個月）。"
   }
  ]
 }
