@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-20",
+ "asOf": "2026-12-22",
  "company": {
   "code": "mu",
   "name": "美光",
@@ -2183,9 +2183,9 @@
  ],
  "summary": {
   "q": "1Q27",
-  "status": "flash",
+  "status": "final",
   "flashDate": "2026-12-20",
-  "finalDate": null,
+  "finalDate": "2026-12-22",
   "headline": {
    "t": "1Q27 營收 636.1 億美元、季增 17%、年增 366%，超過公司財測上限（630 億美元）；GAAP 毛利率 86.7%、營業利益率 82.9%，GAAP 稀釋 EPS 41.19 美元，並給出 2Q27 營收 680 億美元 ± 15 億美元的財測。",
    "tag": "w",
@@ -2242,11 +2242,116 @@
       "n": "1Q27 財報新聞稿",
       "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
      }
+    },
+    {
+     "t": "口頭展望：DRAM 與 NAND 供給到 2027–2028 年都偏緊；FY2027 其餘季度毛利率預期和 2Q27 的約 87% 相近（公司強調不是正式財測）；上半年淨資本支出約 240 億美元，下半年會更高，主要是蓋廠。",
+     "tag": "o",
+     "src": {
+      "n": "1Q27 電話會議管理層講稿（美光官方 PDF，2026-12-17 會議）；毛利率說法出自問答段",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+      "speaker": "Sanjay Mehrotra（董事長兼執行長）、Mark Murphy（財務長）"
+     }
     }
    ]
   },
-  "mgmt": [],
-  "qa": [],
-  "pending": "電話會議重點待補完"
+  "mgmt": [
+   {
+    "t": "DRAM 營收 465 億美元、季增 17%（出貨位元增加中個位數 %、價格漲約 10%）；NAND 營收 166 億美元、季增 18%（出貨位元減少低個位數 %、價格漲約 20% 出頭）。成長主要來自漲價。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議管理層講稿（美光官方 PDF，2026-12-17 會議）",
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+     "speaker": "Mark Murphy（財務長）"
+    }
+   },
+   {
+    "t": "HBM（AI 晶片用的高頻寬記憶體）2027 日曆年已賣完，價格與數量都談定；HBM4 出貨位元預期 2027 年初超過 HBM3E。公司估整個產業的 HBM 市場 2027 年成長到約 3 倍、接近 2,000 億美元。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議管理層講稿（美光官方 PDF，2026-12-17 會議）",
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+     "speaker": "Sanjay Mehrotra（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "多年期、照付不議的策略客戶合約（SCA）增加到 29 份（上季底 19 份）；依最低價格計算的未履行合約金額約 1,720 億美元，客戶承諾的資金累計 410 億美元，多數是現金訂金。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議管理層講稿（美光官方 PDF，2026-12-17 會議）",
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+     "speaker": "Mark Murphy（財務長）"
+    }
+   },
+   {
+    "t": "終端需求兩極：伺服器出貨 2026、2027 年都預期成長高十位數 %；PC 兩年都預期下滑低雙位數 %，手機 2026 年預期下滑高十位數 %、2027 年下滑中個位數 %，2027 下半年才恢復成長。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議管理層講稿（美光官方 PDF，2026-12-17 會議）",
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+     "speaker": "Sanjay Mehrotra（董事長兼執行長）"
+    }
+   },
+   {
+    "t": "12/9 起開始回購，本季至今已買回約 190 億美元；加上這次新增的 360 億，剩餘額度約 520 億美元。1Q27 自由現金流 365 億美元是公司的調整後口徑，不含客戶訂金 137 億美元。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議管理層講稿（美光官方 PDF，2026-12-17 會議）",
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+     "speaker": "Mark Murphy（財務長）"
+    }
+   }
+  ],
+  "qa": [
+   {
+    "q": "Ben Reitzes（Melius Research）：87% 的毛利率能維持多久？",
+    "a": "Mark Murphy：1Q27 超標主要靠價格，尤其是 NAND；2Q27 價格仍上漲，但大致被獎酬、材料與新廠啟動成本抵銷，所以財測約 87%，FY2027 其餘季度預期相近，但不給正式財測。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議逐字稿（ROIC.ai，2026-12-17 會議）",
+     "url": "https://www.roic.ai/quote/MU/transcripts/2027-year/1-quarter",
+     "speaker": "Mark Murphy"
+    }
+   },
+   {
+    "q": "Vivek Arya（BofA）：財測有沒有算進出口管制的影響？HBM 價格何時重設？",
+    "a": "Sanjay Mehrotra：HBM 價格 2027-01-01 重設，明顯高於 2026 年。出口管制、資料中心融資與法規、消費疲弱合計，對 2027、2028 年整體需求的影響估計是個位數 %。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議逐字稿（ROIC.ai，2026-12-17 會議）",
+     "url": "https://www.roic.ai/quote/MU/transcripts/2027-year/1-quarter",
+     "speaker": "Sanjay Mehrotra"
+    }
+   },
+   {
+    "q": "Krish Sankar（TD Cowen）：需求如果降溫，產能能多快踩煞車？",
+    "a": "Sanjay Mehrotra：可以調整資本支出、製程轉換速度、產品組合與設備交貨時間；FY2027 資本支出近一半是蓋廠，短期不會增加供給。愛達荷一廠 2027 年中才有第一批晶圓。",
+    "tag": "o",
+    "src": {
+     "n": "1Q27 電話會議逐字稿（ROIC.ai，2026-12-17 會議）",
+     "url": "https://www.roic.ai/quote/MU/transcripts/2027-year/1-quarter",
+     "speaker": "Sanjay Mehrotra"
+    }
+   }
+  ],
+  "pending": [],
+  "risks": [
+   {
+    "t": "GAAP 毛利率 86.8% → 86.7%，連升六季後第一次沒有再往上，2Q27 財測也只有約 87%。這季成長主要靠漲價，價格一停漲，獲利成長就會停。",
+    "tag": "v"
+   },
+   {
+    "t": "NAND 比 DRAM 脆弱：價格漲了約兩成，但出貨位元已經減少，中國消費通路庫存偏高（公司口頭說法）。",
+    "tag": "v"
+   },
+   {
+    "t": "資本支出一年從 53.9 億增加到 132.1 億美元；若同業也同時擴產，2028 年前後可能變成供給過剩，這是記憶體循環反轉的典型路徑。",
+    "tag": "v"
+   },
+   {
+    "t": "客戶訂金與長約讓營收更可預測，但保障的是最低價格與數量，不是現在的高價。",
+    "tag": "v"
+   }
+  ],
+  "next": "2Q27（約 3 月下旬公布）看三件事：營收是否落在 665–695 億美元、GAAP 毛利率是否守在 87% 左右、NAND 的價格與出貨量是否同時轉弱。"
  }
 }
