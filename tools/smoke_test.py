@@ -308,6 +308,27 @@ def main():
                         if not pg.evaluate("!!document.querySelector('.gl-tip') && !document.querySelector('.gl-tip').hidden && document.querySelector('.gl-tip').textContent.length > 3"):
                             errs.append("總經頁趨勢表「—」點一下沒有顯示原因")
                     over = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                # 參考用章節：手機預設收合、桌機照常展開（assets/fold.js）
+                folds = pg.evaluate("[...document.querySelectorAll('section[data-fold]:not([hidden])')].map(s => [s.id, s.offsetHeight, !!s.querySelector('.fold-btn')])")
+                if path in COMPANY_PAGES + ("/macro/",) and len(folds) < 3:
+                    errs.append(f"應該有可收合的參考章節（data-fold），只找到 {len(folds)} 個")
+                for sid, hh, btn in folds:
+                    if not btn or (hh > 120 if w == 390 else hh < 120):
+                        errs.append(f"#{sid} {'手機應預設收合' if w == 390 else '桌機應展開'}（高 {hh}px，按鈕 {btn}）")
+                if folds and w == 390:
+                    pg.evaluate("id => { location.hash = '#' + id; }", folds[0][0])
+                    pg.wait_for_timeout(200)
+                    if pg.evaluate("id => document.getElementById(id).classList.contains('is-folded')", folds[0][0]):
+                        errs.append(f"用錨點 #{folds[0][0]} 跳過來時沒有自動展開")
+                if path == "/":
+                    # 體質記分板：一列一家公司；選「全部」後每一組欄位都不可以比畫面寬
+                    pg.click('#scoreSec button[data-sec="全部"]', timeout=5000)
+                    rows, want = pg.evaluate("[document.querySelectorAll('#scoreTbl tbody tr').length, ALL.length]")
+                    if rows != want or rows < 20:
+                        errs.append(f"記分板應有 {want} 列，實際 {rows}")
+                    for g in ("steady", "earn", "price", "grow"):
+                        pg.evaluate("g => document.querySelector(`#scoreSeg button[data-g=${g}]`).click()", g)
+                        over = max(over, pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"))
                 if w == 390 and over > 2:
                     errs.append(f"手機版有橫向捲動（多 {over}px）")
                 if shots:

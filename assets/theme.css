@@ -134,6 +134,13 @@ section { display: grid; gap: 18px; scroll-margin-top: 64px; }
 .sec-head { display: grid; gap: 6px; }
 .sec-head h2 { font-size: var(--step-3); font-weight: 700; }
 .sec-head .sub { color: var(--ink-2); max-width: 72ch; font-size: 0.95rem; }
+/* 手機收合（assets/fold.js）：只有手機看得到按鈕，桌機照常全部展開 */
+.fold-btn { display: none; }
+@media (max-width: 720px) {
+  section[data-fold] > .sec-head h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .fold-btn { display: inline-block; flex: none; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  section.is-folded > :not(.sec-head), section.is-folded > .sec-head > :not(h2) { display: none !important; }
+}
 .sec-tag { font-family: var(--font-data); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
 
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

@@ -213,6 +213,7 @@ details.mx-intro .note{margin-top:8px}
 .mx-capex-tbl tr.row[aria-expanded="true"] .cx-tog::before{transform:rotate(90deg)}
 .cx-cap-main{font-weight:600}
 .cx-cap-sub{display:block;font-size:.74rem;color:var(--muted);font-family:var(--font-data);margin-top:2px}
+.cx-nb{white-space:nowrap}
 .cx-g-pill{display:inline-block;font-size:.7rem;font-weight:600;padding:0 6px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--page);margin-right:4px;vertical-align:1px}
 .cx-g-line{display:block;font-size:.74rem;color:var(--ink-2);margin-top:3px;font-family:var(--font-ui);white-space:normal}
 .cx-g-note{color:var(--muted)}
@@ -238,7 +239,13 @@ details.mx-intro .note{margin-top:8px}
   .mx-capex-tbl tr.cx-grp th{display:block;width:100%;box-sizing:border-box;padding:8px 10px}
   .mx-capex-tbl tr.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:12px 10px;border-bottom:1px solid var(--line);box-sizing:border-box;width:100%}
   .mx-capex-tbl tr.row td{border:0;padding:0;background:none!important;text-align:left!important;min-width:0}
-  .mx-capex-tbl tr.row td:first-child{grid-column:1 / -1;width:auto;min-width:0}
+  .mx-capex-tbl tr.row td:first-child{width:auto;min-width:0}
+  .mx-capex-tbl tr.row td.cx-q{text-align:right!important}
+  .mx-capex-tbl tr.row td.cx-q::before{display:none!important}
+  .mx-capex-tbl tr.row td.cx-q small{margin-left:6px}
+  .mx-capex-tbl tr.row td.cx-q br{display:none}
+  .mx-capex-tbl tr.row td.cx-dup{display:none}   /* 年增率、占營收在資本支出那一格已經寫了，手機不重複 */
+  .mx-capex-tbl .cx-cap-sub,.mx-capex-tbl tr.cx-grp th{white-space:normal}
   .mx-capex-tbl tr.row td.cx-cap{grid-column:1 / -1;background:var(--page)!important;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
   .mx-capex-tbl tr.row td[data-lbl]::before{content:attr(data-lbl);display:block;font-size:.7rem;font-family:var(--font-ui);color:var(--muted);font-weight:500;margin-bottom:2px}
   .mx-capex-tbl tr.cx-static{display:block;padding:12px 10px;border-bottom:1px solid var(--line);width:100%;box-sizing:border-box}
@@ -317,7 +324,7 @@ details.mx-intro .note{margin-top:8px}
     <div class="mx-moves" id="mxMoves"></div>
   </section>
 
-  <section id="think">
+  <section id="think" data-fold>
     <div class="sec-head"><h2>他怎麼想：愛榭克的思考邏輯</h2><p class="sub"><span class="mx-tag">整理，不是原話</span> 從出版社刊出的書摘、他本人的公開文章，以及歷年分享會的聽眾筆記整理出來的推理方式。每一則下面標了出處是哪一類、哪一年；年代較早的說法是當時的看法，重點是方法，不是當時的結論。標「教學」的是本站補充的說明，不是他的話。</p></div>
     <div class="mx-think" id="mxThink"></div>
   </section>
@@ -338,7 +345,7 @@ details.mx-intro .note{margin-top:8px}
     </div>
   </section>
 
-  <section id="phase">
+  <section id="phase" data-fold>
     <div class="sec-head"><h2>四個階段對照表</h2><p class="sub"><span class="mx-tag">整理，不是原話</span> 書裡把景氣循環分成復甦期 → 成長期 → 榮景期 → 衰退期，四個階段依序出現、不會跳過，但每一段多長沒有固定答案，要看當下的數據。下面把書裡每個階段看的指標，接上這一頁的最新讀數。</p></div>
     <div class="mx-phase" id="mxPhase"></div>
   </section>
@@ -379,19 +386,19 @@ details.mx-intro .note{margin-top:8px}
     <div class="card wide"><div class="tbl-wrap"><table class="mx-tbl" id="mxTwTbl"></table></div></div>
   </section>
 
-  <section id="learn">
+  <section id="learn" data-fold>
     <div class="sec-head"><h2>教學：怎麼用這一頁、看不懂的名詞</h2><p class="sub"><span class="mx-tag">教學</span> 這一區是本站寫的使用說明與統計常識，不是愛榭克的觀點。</p></div>
     <div class="card wide"><h3>每週五分鐘的看法</h3><ol class="mx-steps" id="mxHow"></ol></div>
     <div class="card wide"><h3>名詞解釋（點開看）</h3><div class="mx-gloss" id="mxGloss"></div></div>
     <div class="card wide"><h3>大跌的時候：先看以前跌過幾次</h3><p><span class="mx-tag">教學</span> 市場恐慌時最容易做錯決定。回測頁的「波動與風險」有一張<a href="{{HOME}}#vol"><b>歷次股災回顧</b></a>：1929 年以來每次大跌跌了多深、跌多久、多久回到原高點，台灣加權、S&P 500、那斯達克並列，最後一列是這一次。數字全部用指數歷史資料算，每個都附日期。它不能預測這次會跌到哪裡，用途是提醒自己以前也跌過、也回來過。</p></div>
   </section>
 
-  <section id="links">
+  <section id="links" data-fold>
     <div class="sec-head"><h2>外部網站</h2><p class="sub">想自己追下去時用。這一頁抓不到（沒有免費官方資料檔）的指標，例如美國 ISM 指數、經濟諮商局消費者信心、整體股市估值，也在這裡給連結。</p></div>
     <div class="mx-links" id="mxLinks"></div>
   </section>
 
-  <section id="sources">
+  <section id="sources" data-fold>
     <div class="sec-head"><h2>怎麼算的與來源</h2></div>
     <div class="card wide">
       <h3>方向燈的算法</h3>
@@ -429,6 +436,9 @@ details.mx-intro .note{margin-top:8px}
 <script src="{{MXO_JS}}"></script>
 <script>
 (function () { var el = document.querySelector("[data-mxo]"); if (el && window.MXO) window.MXO.init(el, { base: "{{MACRO_BASE}}", lwc: "{{MXO_LWC}}" }); })();
+</script>
+<script>
+{{FOLD_JS}}
 </script>
 <script>
 (function () {
@@ -750,7 +760,7 @@ details.mx-intro .note{margin-top:8px}
       gHtml = '<span class="cx-g-line"><span class="cx-g-pill">' + esc(g.tag || "財測") + "</span>" + esc(g.text) + note + src + "</span>";
     }
     return "<td " + tdAttrs + '><span class="cx-cap-main">' + esc(main) + "</span>" +
-      (subs.length ? '<span class="cx-cap-sub">' + esc(subs.join(" · ")) + "</span>" : "") + gHtml + "</td>";
+      (subs.length ? '<span class="cx-cap-sub">' + subs.map(function (t) { return '<span class="cx-nb">' + esc(t) + "</span>"; }).join(" · ") + "</span>" : "") + gHtml + "</td>";
   }
   function cxNameCellHtml(x, hasDet) {
     var nameEl = x.path ? '<a href="{{HOME}}' + esc(x.path) + '">' + esc(x.name) + "</a>" : "<span>" + esc(x.name) + "</span>";
@@ -933,9 +943,9 @@ details.mx-intro .note{margin-top:8px}
       var ttmStr = c.ttm != null ? fmtCapex(c.ttm, x.currency) : (c.ttmWhy === "short" ? "未滿4季" : c.ttmWhy === "gap" ? "缺季" : "—");
       return '<tr class="row" id="cxr-' + esc(x.code) + '" data-cx="' + esc(x.code) + '" aria-expanded="false">' +
         cxNameCellHtml(x, true) +
-        '<td class="n" data-lbl="最新一季">' + esc(c.latestQ || "—") + "<br><small>季末 " + esc((c.latestEnd || "").replace("-", "/")) + "</small></td>" +
+        '<td class="n cx-q" data-lbl="最新一季">' + esc(c.latestQ || "—") + "<br><small>季末 " + esc((c.latestEnd || "").replace("-", "/")) + "</small></td>" +
         cxCapCellHtml(x, 'class="n cx-cap" data-lbl="單季資本支出／財測"') +
-        '<td class="n" data-lbl="年增率 / 占營收">' + esc(yoyStr) + "<br><small>占營收 " + esc(pctStr) + "</small></td>" +
+        '<td class="n cx-dup" data-lbl="年增率 / 占營收">' + esc(yoyStr) + "<br><small>占營收 " + esc(pctStr) + "</small></td>" +
         '<td class="n hide-s" data-lbl="近 4Q 合計">' + esc(ttmStr) + (c.ttmYoy != null ? "<br><small>年增 " + esc(pct(c.ttmYoy)) + "</small>" : "") + "</td>" +
         "</tr>" +
         '<tr class="mx-det cx-det" id="cxd-' + esc(x.code) + '" hidden><td colspan="5"></td></tr>';
@@ -956,7 +966,7 @@ details.mx-intro .note{margin-top:8px}
       var hasHist = !!(x.history && x.history.length);
       return '<tr class="row" id="cxr-' + esc(x.code) + '" data-cx="' + esc(x.code) + '" aria-expanded="false">' +
         cxNameCellHtml(x, hasHist) +
-        '<td class="n" data-lbl="最新一季">' + esc(p[0].q) + "<br><small>季末 " + esc(p[0].end.replace("-", "/")) + "</small></td>" +
+        '<td class="n cx-q" data-lbl="最新一季">' + esc(p[0].q) + "<br><small>季末 " + esc(p[0].end.replace("-", "/")) + "</small></td>" +
         cxCapCellHtml(x, 'class="n cx-cap" data-lbl="資本支出"') +
         '<td class="n" data-lbl="營收年增率"><b>' + pct(p[0].yoy) + "</b></td>" +
         '<td class="n" data-lbl="最新毛利率">' + fmtGm(x) + "</td>" +

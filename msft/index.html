@@ -139,6 +139,13 @@ section { display: grid; gap: 18px; scroll-margin-top: 64px; }
 .sec-head { display: grid; gap: 6px; }
 .sec-head h2 { font-size: var(--step-3); font-weight: 700; }
 .sec-head .sub { color: var(--ink-2); max-width: 72ch; font-size: 0.95rem; }
+/* 手機收合（assets/fold.js）：只有手機看得到按鈕，桌機照常全部展開 */
+.fold-btn { display: none; }
+@media (max-width: 720px) {
+  section[data-fold] > .sec-head h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .fold-btn { display: inline-block; flex: none; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  section.is-folded > :not(.sec-head), section.is-folded > .sec-head > :not(h2) { display: none !important; }
+}
 .sec-tag { font-family: var(--font-data); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
 
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -736,7 +743,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
     </div>
   </section>
 
-  <section id="tables">
+  <section id="tables" data-fold>
     <div class="sec-head">
       <span class="sec-tag">原始數字</span>
       <h2>數據表</h2>
@@ -756,7 +763,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
     </div>
   </section>
 
-  <section id="glossary">
+  <section id="glossary" data-fold>
     <div class="sec-head">
       <span class="sec-tag">教別人時可以直接用</span>
       <h2>指標小辭典</h2>
@@ -764,7 +771,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
     <dl class="gloss" id="gloss"></dl>
   </section>
 
-  <section id="sources">
+  <section id="sources" data-fold>
     <div class="sec-head"><h2>資料來源與注意事項</h2></div>
     <div class="sources">
       <ul id="srcList"></ul>
@@ -2602,6 +2609,50 @@ const EVCAL = (() => {
   return { addDays, tpeDate, dow, monday, md, mdw, days, sortEv, pick, weeks, ics };
 })();
 if (typeof module !== 'undefined') module.exports = EVCAL;
+
+/* 手機上把「參考用」的章節預設收合（2026-12-22）。
+   ┌ 標記 ─────────────────────────────┐      ┌ 手機（≤720px）──────────────┐
+   │ <section id="glossary" data-fold> │ ──▶ │ 指標小辭典          展開 ▾ │
+   └───────────────────────────────────┘      └──────────────────────────────┘
+   桌機完全不變。點標題那一列就展開；從章節目錄、文中連結或網址 #錨點 跳過來時自動展開，不會跳到空白處。
+   沒有 JavaScript 時內容照常全部顯示。樣式在 theme.css 的「手機收合」。 */
+const FOLD = (() => {
+  const set = (sec, open) => {
+    sec.classList.toggle('is-folded', !open);
+    const b = sec.querySelector('.fold-btn'); if (!b) return;
+    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '收合 ▴' : '展開 ▾';
+  };
+  /* 錨點可以是章節本身，也可以是章節裡面的某一張卡 */
+  const openFor = (id) => {
+    let el = null; try { el = id && document.getElementById(id); } catch (e) { return; }
+    const sec = el && el.closest('section[data-fold].is-folded'); if (sec) set(sec, true);
+  };
+  const init = () => {
+    const secs = [...document.querySelectorAll('section[data-fold]')];
+    if (!secs.length) return;
+    secs.forEach(sec => {
+      const head = sec.querySelector('.sec-head'), h2 = head && head.querySelector('h2');
+      if (!h2 || head.querySelector('.fold-btn')) return;
+      const b = h2.ownerDocument.createElement('button');
+      b.type = 'button'; b.className = 'fold-btn'; b.setAttribute('aria-label', '展開或收合：' + h2.textContent.trim());
+      h2.appendChild(b); set(sec, false);
+      h2.addEventListener('click', e => {
+        if (e.target.closest('a') || getComputedStyle(b).display === 'none') return;
+        set(sec, sec.classList.contains('is-folded'));
+      });
+    });
+    const fromHash = () => openFor(decodeURIComponent(location.hash.slice(1)));
+    /* capture：要搶在捲動之前展開，位置才算得對 */
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"],[data-anchor]'); if (!a) return;
+      openFor(a.getAttribute('data-anchor') || decodeURIComponent(a.getAttribute('href').slice(1)));
+    }, true);
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  };
+  return { init, openFor };
+})();
+FOLD.init();
 
 
 const D = JSON.parse(document.getElementById('company-data').textContent);
