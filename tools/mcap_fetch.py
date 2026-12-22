@@ -13,7 +13,7 @@
   兩個來源差超過 config.tolerancePct（預設 10%）→ 該列標「待確認」，數字照主來源顯示，不自己改。
   只有一個來源（例如白銀，沒有官方地上存量）→ 標「單一來源」。
 """
-import csv, datetime as dt, io, json, os, re, sys, time, urllib.request
+import csv, datetime as dt, glob, io, json, os, re, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "data", "mcap")
@@ -83,7 +83,7 @@ def cmc_assets(html):
     rows = []
     for tr in re.split(r"<tr[\s>]", html)[1:]:
         nm = re.search(r'class="company-name"[^>]*>(.*?)</div>', tr, re.S)
-        cd = re.search(r'class="company-code"[^>]*>(?:<[^>]+>)*\s*([^<]*?)\s*<', tr, re.S)
+        cd = re.search(r'class="company-code"[^>]*>(.*?)</div>', tr, re.S)
         sorts = [num(x) for x in re.findall(r'data-sort="([-0-9.eE]+)"', tr)]
         sorts = [x for x in sorts if x is not None]
         if not nm or len(sorts) < 2:
@@ -92,12 +92,29 @@ def cmc_assets(html):
         if not caps:
             continue
         name = re.sub(r"<[^>]+>", "", nm.group(1)).strip()
-        code = (cd.group(1).strip() if cd else "").upper()
+        # 2026-12 起網站把名次也塞進代號欄：<span class="rank">1</span>GOLD → 先拿掉名次再取文字
+        code = re.sub(r'<span class="rank">.*?</span>', "", cd.group(1), flags=re.S) if cd else ""
+        code = re.sub(r"<[^>]+>", "", code).strip().upper()
         rows.append({"name": name, "symbol": code, "cap": caps[0]})
     rows.sort(key=lambda x: -x["cap"])
     if len(rows) < 30:
         raise RuntimeError(f"資產頁只讀到 {len(rows)} 列（網站格式可能改了）")
+    known = sum(1 for r in rows[:50] if r["symbol"] and not r["symbol"].isdigit())
+    if known < 30:   # 代號全讀成名次時，後面會把每一列都當成 ETF 濾掉、榜單變空白：在這裡就擋下來，改沿用舊資料
+        raise RuntimeError(f"資產頁前 50 列只有 {known} 列讀得到代號（網站格式可能改了）")
     return rows
+
+
+def last_assets():
+    """最近一次「不是空的」全球資產榜：先看 latest.json，再往回找 history。回傳 (列, 日期)；都沒有回傳 ([], None)"""
+    files = [LATEST] + sorted(glob.glob(os.path.join(DIR, "history", "*.json")), reverse=True)
+    for p in files:
+        if os.path.exists(p):
+            d = json.load(open(p, encoding="utf8"))
+            rows = (d.get("lists") or {}).get("assets")
+            if rows:
+                return rows, d.get("assetsAsOf") or d.get("runDate")
+    return [], None
 
 
 def probe():
@@ -302,13 +319,11 @@ def main():
         for i, r in enumerate(lst):
             r["rank"] = i + 1
         lists["assets"] = lst[:top]
-    else:
-        old = json.load(open(LATEST, encoding="utf8")) if os.path.exists(LATEST) else {}
-        if old.get("lists", {}).get("assets"):
-            lists["assets"] = old["lists"]["assets"]
-            assets_asof = old.get("runDate")
-        else:
-            lists["assets"] = []
+        if len(lists["assets"]) < top:
+            warn.append(f"待確認：全球資產榜整理後只剩 {len(lists['assets'])} 列（應為 {top}），本週資產榜沿用上次")
+            assets = None
+    if not assets:
+        lists["assets"], assets_asof = last_assets()
 
     # 合理性檢查：沒過就不寫檔（舊檔保留），讓 Actions 紅燈
     for k in ("global", "us"):
