@@ -8,6 +8,7 @@
 
 規則（資料誠實，和網站其他地方一樣）：
   · 每條序列都記來源網址與資料截至日；不估計、不內插、不從記憶補數字
+  · 來源沒回應時不會卡住：同一個網站連續 3 個網址失敗就跳過，整支程式最多抓 12 分鐘（Guard）；沒抓到的照下一條處理
   · 某條序列這次抓失敗：沿用上一次 latest.json 裡的那條，並在 unavailable 寫「待確認：」說明；從沒抓到過就留空
   · 年增率、方向燈、警訊計數、觀念提醒有沒有成立，都是這支程式用公式算的（唯一計算處），頁面只畫不算
   · 長期運作：每條序列「多久沒有新資料」也在這裡算（health.stale），外部連結每次順便連一次（links.dead）；
@@ -24,6 +25,8 @@ import json
 import os
 import sys
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
@@ -36,18 +39,66 @@ UA = "Mozilla/5.0 (macro-weekly; +https://github.com/ZLO-25/Enterprise-Revenue-D
 STALE_HOURS = 18        # 這麼多小時內抓過就不重抓：daily-prep 平日每天叫醒一次 → 等於平日每天抓一次（VIX、利差、殖利率等日資料才不會落後好幾天）
 
 
-def http_get(url, timeout=60, tries=3, data=None, headers=None):
-    """抓一個網址（文字）。網路錯誤重試；最後一次還失敗就把錯誤丟出去，由呼叫的人決定怎麼標示。"""
-    last = None
+HTTP_TIMEOUT = 30       # 一個網址等幾秒
+RUN_BUDGET_S = 12 * 60  # 整支程式花在網路上的上限：超過就不再抓，其餘序列沿用舊資料（workflow 本身 20 分鐘會被強制取消，取消就什麼都存不到）
+HOST_FAILS = 3          # 同一個網站連續這麼多個網址抓不到 → 這次不再試它（2026-12-19～20 來源沒回應，逐條等到逾時，連續 6 次被取消）
+
+
+class SkipHost(RuntimeError):
+    """這個網址這次沒有真的去抓（網站連續失敗，或時間用完）。"""
+
+
+class Guard:
+    """網路保險絲：記住每個網站連續失敗幾次、整支程式還剩多少時間。"""
+
+    def __init__(self, budget=RUN_BUDGET_S, limit=HOST_FAILS, clock=time.monotonic):
+        self.clock, self.limit, self.fails = clock, limit, {}
+        self.end = clock() + budget
+
+    def check(self, host):
+        if self.clock() > self.end:
+            raise SkipHost("這次執行的抓取時間已用完，沒有再抓")
+        if self.fails.get(host, 0) >= self.limit:
+            raise SkipHost(f"{host} 連續 {self.limit} 個網址沒有回應，這次不再試")
+
+    def done(self, host, ok):
+        self.fails[host] = 0 if ok else self.fails.get(host, 0) + 1
+
+
+GUARD = Guard()
+
+
+def fetch_bytes(url, timeout=HTTP_TIMEOUT, tries=3, data=None, headers=None, guard=None, opener=None, sleep=time.sleep):
+    """抓一個網址（bytes）。網路錯誤重試；最後一次還失敗就把錯誤丟出去，由呼叫的人決定怎麼標示。"""
+    g, host, last = guard or GUARD, urllib.parse.urlsplit(url).netloc, None
+    g.check(host)
     for i in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=dict({"User-Agent": UA}, **(headers or {})))
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8-sig", errors="replace")
+            with (opener or urllib.request.urlopen)(req, timeout=timeout) as r:
+                parts, stop = [], g.clock() + 3 * timeout      # 一點一點慢慢吐資料的來源，也有總時限
+                while True:
+                    b = r.read(1 << 16)
+                    if not b:
+                        break
+                    parts.append(b)
+                    if g.clock() > stop:
+                        raise TimeoutError(f"下載超過 {3 * timeout} 秒還沒完")
+            g.done(host, True)
+            return b"".join(parts)
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(3 * (i + 1))
+            # 網站有回應（例如 404）代表它活著，不算「沒有回應」；重試前先看時間夠不夠
+            if i + 1 >= tries or g.clock() > g.end:
+                break
+            sleep(3 * (i + 1))
+    g.done(host, isinstance(last, urllib.error.HTTPError) and last.code < 500)
     raise last
+
+
+def http_get(url, timeout=HTTP_TIMEOUT, tries=3, data=None, headers=None):
+    """抓一個網址（文字）。"""
+    return fetch_bytes(url, timeout, tries, data, headers).decode("utf-8-sig", errors="replace")
 
 
 # ---------------------------------------------------------------- FRED 解析與換算（純函式，tools/tests/test_macro.py 有測）
@@ -482,8 +533,8 @@ def config_urls(cfg):
 
 
 def dead_links(cfg, status=link_status):
-    """只有 404／410（頁面真的不見了）才算失效；403、逾時多半是網站擋機器人，不算。"""
-    return [u for u in config_urls(cfg) if status(u) in (404, 410)]
+    """只有 404／410（頁面真的不見了）才算失效；403、逾時多半是網站擋機器人，不算。抓取時間用完後不再檢查（只是附帶工作）。"""
+    return [u for u in config_urls(cfg) if GUARD.clock() <= GUARD.end and status(u) in (404, 410)]
 
 
 # ---------------------------------------------------------------- 台灣：國發會景氣指標查詢系統
@@ -491,17 +542,8 @@ def dead_links(cfg, status=link_status):
 DATAGOV_API = "https://data.gov.tw/api/v2/rest/dataset/{id}"
 
 
-def http_bytes(url, timeout=60, tries=3):
-    last = None
-    for i in range(tries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
-        except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(3 * (i + 1))
-    raise last
+def http_bytes(url, timeout=HTTP_TIMEOUT, tries=3):
+    return fetch_bytes(url, timeout, tries)
 
 
 def decode(b):

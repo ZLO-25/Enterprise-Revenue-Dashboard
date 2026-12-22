@@ -60,12 +60,12 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; else python3 tools/macro_fetch.py --check; fi
       - name: 下載總經資料
         if: ${{ !inputs.probe && steps.need.outputs.stale == 'true' }}
-        run: python3 tools/macro_fetch.py
+        run: python3 -u tools/macro_fetch.py   # -u：即時印出進度，卡住時看得到卡在哪
       - name: 下載對照圖資料（美元、利率、通膨）
         if: ${{ !inputs.probe && steps.need.outputs.stale == 'true' }}
         run: |
           pip install --quiet yfinance
-          tools/retry.sh 2 30 python3 tools/macro_overlay.py || echo "::warning::對照圖資料這次沒更新（沿用舊檔），不影響總經儀表板"
+          timeout 300 tools/retry.sh 2 30 python3 -u tools/macro_overlay.py || echo "::warning::對照圖資料這次沒更新（沿用舊檔），不影響總經儀表板"
       - name: 有變動才提交
         if: ${{ !inputs.probe && steps.need.outputs.stale == 'true' }}
         run: |

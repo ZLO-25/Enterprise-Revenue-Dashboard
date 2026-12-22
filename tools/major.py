@@ -31,6 +31,7 @@ ITEMS = {"4.02": ("nonreliance", "先前的財報不可再依賴"), "4.01": ("au
 
 ROLE = r"(chief executive officer|chief financial officer|\bCEO\b|\bCFO\b|principal financial officer|principal executive officer)"
 LEAVE = r"(resign\w*|retire\w*|step(?:s|ped|ping)? down|depart\w*|terminat\w*|separat\w*|cease[sd]? to (?:be|serve)|removed)"
+STAY = r"\b(?:remain\w*|continu\w*)\b.{0,60}?" + ROLE
 JOIN = r"(?:appoint\w*|named?|names|elect\w*|promot\w*|succeed\w*|assum\w*)"
 
 
@@ -61,7 +62,9 @@ def item_text(text, item):
 
 def exec_change(text):
     """5.02 內文有沒有執行長／財務長的離任或任命。回傳 (who, 那一句) 或 None。"""
-    for s in sentences(item_text(text, "5.02")):
+    for full in sentences(item_text(text, "5.02")):
+        # 「卸任總裁，但繼續擔任執行長」不是換執行長：先拿掉「繼續擔任…」那一段再判斷
+        s = re.sub(STAY, " ", full, flags=re.I)
         roles = [m.group(1).lower() for m in re.finditer(ROLE, s, re.I)]
         if not roles:
             continue
@@ -70,7 +73,7 @@ def exec_change(text):
         if leave or join:
             who = [w for w, k in (("執行長", ("chief executive", "ceo", "principal executive")), ("財務長", ("chief financial", "cfo", "principal financial")))
                    if any(any(x in r for x in k) for r in roles)]
-            return "、".join(who), s[:400]
+            return "、".join(who), full[:400]
     return None
 
 
@@ -113,6 +116,8 @@ def candidates(recent, today):
 def judge(c, text):
     """讀過原文後的結果：high＝要放首頁；note＝給人看的一句補充；quote＝原文那一句（英文，方便查證）。"""
     if c["kind"] == "exec":
+        if c["form"].endswith("/A"):      # 更正版（多半補充薪酬）：原始那一份已經看過，不再當成新事件
+            return {"high": False}
         r = exec_change(text)
         return {"high": bool(r), "who": r[0] if r else None, "quote": r[1] if r else None}
     if c["kind"] == "controls":

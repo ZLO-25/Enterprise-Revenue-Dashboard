@@ -43,7 +43,7 @@ def main():
     cap = int(os.environ.get("MAJOR_MAX_DOCS") or major.MAX_DOCS)   # 一次最多讀幾份原文
     budget = {"n": cap}
     cfg = json.load(open(os.path.join(ROOT, "companies.json"), encoding="utf8"))
-    out = {"fetched": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "source": "SEC EDGAR submissions API", "companies": {}}
+    out = {"fetched": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "source": "SEC EDGAR submissions API", "companies": {}}
     bad = 0
     for c in cfg["companies"]:
         watch = not c.get("enabled") and c.get("ipoWatch")
@@ -74,8 +74,9 @@ def main():
         if c.get("enabled"):
             e["major"] = major.scan(c["cik"], r, (prev.get(c["code"]) or {}).get("major"), fetch_text, today, budget)
             for x in e["major"]:
-                if x.get("high"):
-                    print("  重大申報", x["date"], x["form"], major.title(x), x.get("quote") or "")
+                if x.get("high") or "--check" in sys.argv:
+                    print("  重大申報" if x.get("high") else "  不顯示", x["date"], x["form"], x["kind"], major.title(x) if x.get("high") else ("沒讀到" if x.get("unread") else x.get("ok", "")),
+                          x["url"], x.get("quote") or "")
         out["companies"][c["code"]] = e
         print(c["code"], "8-K 2.02:", [x["date"] for x in e["earnings8k"]], "10-Q/K:", [x["date"] for x in e["periodic"]])
         time.sleep(0.3)

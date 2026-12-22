@@ -31,6 +31,15 @@ class Judge(unittest.TestCase):
         t = "Item 5.02 The Committee approved a bonus plan for the Chief Executive Officer. Upon termination of employment, the Chief Executive Officer forfeits the award."
         self.assertIsNone(M.exec_change(t))
 
+    def test_president_leaves_but_stays_ceo(self):
+        t = ("Item 5.02 In connection with this appointment, Joseph Dominguez will resign as Constellation’s President, effective January 1, 2027, "
+             "and will remain as Chief Executive Officer and Chair of the Board of Directors.")
+        self.assertIsNone(M.exec_change(t))
+
+    def test_amendment_is_followup(self):
+        self.assertFalse(M.judge({"kind": "exec", "form": "8-K/A"}, CEO)["high"])
+        self.assertTrue(M.judge({"kind": "exec", "form": "8-K"}, CEO)["high"])
+
     def test_controls_not_effective(self):
         t = ("Our Chief Executive Officer and Chief Financial Officer concluded that our disclosure controls and procedures were not effective as of October 25, 2026 "
              "because of the material weaknesses described below. Other text.")
