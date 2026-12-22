@@ -1,0 +1,190 @@
+{
+ "code": "mu",
+ "fetched": "2026-12-22T00:19Z",
+ "quarters": [
+  {
+   "q": "3Q26",
+   "end": "2026-05-28",
+   "rows": {
+    "rev": {
+     "ours": 41456.0,
+     "sec": 41456.0,
+     "c": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    },
+    "gp": {
+     "ours": 35056.0,
+     "sec": 35056.0,
+     "c": "GrossProfit",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    },
+    "opInc": {
+     "ours": 33318.0,
+     "sec": 33318.0,
+     "c": "OperatingIncomeLoss",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    },
+    "ni": {
+     "ours": 28243.0,
+     "sec": 28243.0,
+     "c": "NetIncomeLoss",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    },
+    "eps": {
+     "ours": 24.67,
+     "sec": 24.67,
+     "c": "EarningsPerShareDiluted",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    },
+    "ocf": {
+     "ours": 25388.0,
+     "sec": 25388.0,
+     "c": "NetCashProvidedByUsedInOperatingActivities",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    },
+    "capex": {
+     "ours": 7826.0,
+     "sec": 7826.0,
+     "c": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "acc": "0000723125-26-000015",
+     "filed": "2026-06-25",
+     "ok": true
+    }
+   }
+  },
+  {
+   "q": "4Q26",
+   "end": "2026-09-03",
+   "rows": {
+    "rev": {
+     "ours": 54229,
+     "sec": 54229.0,
+     "c": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "acc": "0000723125-26-000023",
+     "filed": "2026-10-09",
+     "ok": true
+    },
+    "gp": {
+     "ours": 47047,
+     "sec": 47047.0,
+     "c": "GrossProfit",
+     "acc": "0000723125-26-000023",
+     "filed": "2026-10-09",
+     "ok": true
+    },
+    "opInc": {
+     "ours": 43751,
+     "sec": 43751.0,
+     "c": "OperatingIncomeLoss",
+     "acc": "0000723125-26-000023",
+     "filed": "2026-10-09",
+     "ok": true
+    },
+    "ni": {
+     "ours": 37701,
+     "sec": 37701.0,
+     "c": "NetIncomeLoss",
+     "acc": "0000723125-26-000034",
+     "filed": "2026-11-24",
+     "ok": true
+    },
+    "eps": {
+     "ours": 32.87,
+     "sec": null,
+     "ok": null,
+     "why": "讀不到單季值"
+    },
+    "ocf": {
+     "ours": 43973,
+     "sec": 43973.0,
+     "c": "NetCashProvidedByUsedInOperatingActivities",
+     "acc": "0000723125-26-000023",
+     "filed": "2026-10-09",
+     "ok": true
+    },
+    "capex": {
+     "ours": 11110,
+     "sec": 11110.0,
+     "c": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "acc": "0000723125-26-000023",
+     "filed": "2026-10-09",
+     "ok": true
+    }
+   }
+  },
+  {
+   "q": "1Q27",
+   "end": "2026-12-03",
+   "rows": {
+    "rev": {
+     "ours": 63613,
+     "sec": 63613.0,
+     "c": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    },
+    "gp": {
+     "ours": 55165,
+     "sec": 55165.0,
+     "c": "GrossProfit",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    },
+    "opInc": {
+     "ours": 52763,
+     "sec": 52763.0,
+     "c": "OperatingIncomeLoss",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    },
+    "ni": {
+     "ours": 47211,
+     "sec": 47211.0,
+     "c": "NetIncomeLoss",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    },
+    "eps": {
+     "ours": 41.19,
+     "sec": 41.19,
+     "c": "EarningsPerShareDiluted",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    },
+    "ocf": {
+     "ours": 48248,
+     "sec": 48248.0,
+     "c": "NetCashProvidedByUsedInOperatingActivities",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    },
+    "capex": {
+     "ours": 13210,
+     "sec": 13210.0,
+     "c": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "acc": "0000723125-26-000044",
+     "filed": "2026-12-18",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
 "code": "mu",
-"fetched": "2026-11-18T07:59Z",
+"fetched": "2026-12-22T00:19Z",
 "splits": [
 [
 "1994-04-19",
@@ -5167,15 +5167,15 @@
 "equity": [
 {
 "c": "StockholdersEquity",
-"acc": "0000723125-26-000023",
-"filed": "2026-10-09"
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
 }
 ],
 "shOut": [
 {
 "c": "CommonStockSharesOutstanding",
-"acc": "0000723125-26-000023",
-"filed": "2026-10-09"
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
 }
 ],
 "pretax": [
@@ -5202,18 +5202,18 @@
 "cash": [
 {
 "c": "CashAndCashEquivalentsAtCarryingValue",
-"acc": "0000723125-26-000023",
-"filed": "2026-10-09"
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
 },
 {
 "c": "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
-"acc": "0000723125-26-000023",
-"filed": "2026-10-09"
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
 },
 {
 "c": "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
-"acc": "0000723125-26-000023",
-"filed": "2026-10-09"
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
 }
 ],
 "debt": [
@@ -5234,6 +5234,92 @@
 "why": {
 "dilSh": "讀不到單季值"
 }
+},
+{
+"q": "1Q27",
+"end": "2026-12-03",
+"vals": {
+"equity": 184197.0,
+"shOut": 1135.0,
+"dilSh": 1146.0,
+"pretax": 55249.0,
+"tax": 8038.0,
+"buyback": 0.0,
+"cash": 119133.0,
+"sbc": 461.0
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+},
+{
+"c": "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+},
+{
+"c": "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000723125-26-000044",
+"filed": "2026-12-18"
 }
 ]
+},
+"why": {
+"debt": "缺 LongTermDebt"
+}
+}
+],
+"recentOnly": 3
 }
