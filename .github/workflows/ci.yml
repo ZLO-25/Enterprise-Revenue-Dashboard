@@ -49,6 +49,7 @@ jobs:
           node --test quant/tests/risk.test.mjs
           node --test tools/tests/today.test.js
           node --test tools/tests/major.test.js
+          node --test tools/tests/whatif.test.js
           node --test tools/tests/worker_core.test.mjs
           node --test tools/tests/alerts_js.test.js
       - name: JavaScript 語法檢查

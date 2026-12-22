@@ -445,6 +445,26 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .an-pre { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem; line-height: 1.45; background: var(--chip-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
 .an-more { margin-top: 14px; font: inherit; font-size: 0.86rem; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
 .an-more:hover { background: var(--chip-bg); }
+/* 股價試算（assets/whatif.js） */
+.wi > summary { cursor: pointer; line-height: 1.6; }
+.wi-open { margin-left: 8px; font-size: 0.8rem; color: var(--s1); font-weight: 600; white-space: nowrap; }
+.wi[open] .wi-open { display: none; }
+.wi-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 12px 0 6px; }
+.wi-in label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--ink-2); }
+.wi-in input { font: inherit; font-family: var(--font-data); font-size: 1.05rem; font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 7.2em; min-width: 0; }
+.wi-reset, .wi-q button { font: inherit; font-size: 0.84rem; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 38px; }
+.wi-reset:hover, .wi-q button:hover { background: var(--chip-bg); }
+.wi-rng { display: grid; gap: 4px; margin: 10px 0; font-size: 0.88rem; color: var(--ink-2); }
+.wi-rng input { width: 100%; margin: 0; height: 28px; accent-color: var(--s1); cursor: pointer; }
+.wi-q { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.wi-q button b { font-family: var(--font-data); margin-left: 6px; }
+.wi-say { font-size: 1.05rem; margin: 12px 0 8px; line-height: 1.7; }
+.wi-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.wi-tbl th, .wi-tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; position: static; background: transparent; }
+.wi-tbl th, .wi-tbl .wi-new small { white-space: normal; }
+.wi-tbl th:first-child { text-align: left; font-weight: 500; color: var(--ink-2); }
+.wi-tbl { table-layout: fixed; } .wi-tbl tbody tr:last-child > * { border-bottom: 0; } .wi-tbl th:first-child { width: 40%; }
+.wi-tbl .wi-new { font-weight: 600; } .wi-tbl .wi-new small { display: block; font-weight: 400; font-family: var(--font-cjk); color: var(--muted); font-size: 0.78rem; }
 /* 重大申報提醒框（assets/major.js）：標題與分析卡之間 */
 .mj-card { margin-top: 14px; border-left: 4px solid var(--bad-text); min-width: 0; }
 .mj-card h3 { font-size: 1rem; margin: 0 0 6px; }
