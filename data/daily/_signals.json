@@ -12,7 +12,7 @@
   "amzn.pe": "cheap",
   "aapl.pe": "rich",
   "meta.pe": "normal",
-  "avgo.pe": "rich",
+  "avgo.pe": "normal",
   "mrvl.evS": "normal",
   "amd.evS": "rich",
   "panw.evS": "rich",
@@ -460,6 +460,16 @@
    "name": "本益比",
    "kind": "rich",
    "now": 42.9,
+   "thr": 37,
+   "op": "<="
+  },
+  {
+   "d": "2026-12-22",
+   "code": "avgo",
+   "k": "pe",
+   "name": "本益比",
+   "kind": "back",
+   "now": 41.8,
    "thr": 37,
    "op": "<="
   }
