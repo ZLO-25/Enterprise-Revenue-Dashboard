@@ -279,7 +279,7 @@ data/<代號>.json ──► assets/adapters.js（轉接層：各種格式 → �
 ```
 { "code": "tsmc", "q": "3Q26",                  // 分析的是哪一季（必須是資料裡有的季度）
   "date": "2026-11-17", "mode": "快評",          // 快評／深度／快評（電話會議待補）
-  "skill": "long-term-company-analysis v8",
+  "skill": "long-term-company-analysis v10.1",
   "verdict": "不動",                             // 不動（預設）／加碼／減碼／觀察／太難，跳過（五選一；舊字樣「續抱」只允許出現在 history）
   "reason": null,                                // 選填：減碼必須是 "A"（護城河壞了）／"B"（管理層變了）／"C"（貴到離譜而且有更好的去處）；太難，跳過必須是 "filters"；其他結論 null
   "conclusion": "一句話結論",

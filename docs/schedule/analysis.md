@@ -12,7 +12,7 @@
    ▼
  照 .claude/skills/long-term-company-analysis/SKILL.md 寫「快評」
    │
-   ├─ 完整版（含作者視角）→ /mnt/project-files/analysis/<代號>/<日期>_快評.md   讀不到專案資料夾就跳過
+   ├─ 完整版（可加參考層對帳）→ /mnt/project-files/analysis/<代號>/<日期>_快評.md   讀不到專案資料夾就跳過
    └─ 公開版 JSON（不含任何作者觀點）→ python3 tools/analysis_save.py <代號> <檔案>
                                          → 網站個股頁「分析結論」區塊
 ```
@@ -26,12 +26,12 @@
 
 ## 怎麼做
 0. 結論五選一，**沒有明確理由就是「不動」**；減碼要填 reason（A／B／C）、太難，跳過填 filters（規則在 skill 的「巴菲特＋蒙格結論規則」；analysis_save 會核對）。分析要引用 `company_brief.py` 的「檢查表摘要」（盈餘殖利率對公債、十年成績單、回購買在哪、反過來想一段）。
-1. 讀 `.claude/skills/long-term-company-analysis/SKILL.md` 與它指定的那一份 `types/<類型>.md`，照「快評」格式寫（SKILL.md 第 6 節）。外部新聞只搜尋 3 次（不是 5 次），同一回合一起送出。
+1. 讀 `.claude/skills/long-term-company-analysis/SKILL.md` 與它指定的那一份 `types/<類型>.md`（台幣計價的公司加讀 `types/taiwan.md`），照「快評」格式寫（SKILL.md 第 6 節）。外部新聞只搜尋 3 次（不是 5 次），同一回合一起送出。
 2. 數字只用 `company_brief.py` 印出來的（都是財報或公司公告）；沒有的寫「待確認（季度／欄位／原因）」。新聞標「媒體」，屬待確定。
 3. 寫公開版 JSON（格式見 docs/DATA_SCHEMA.md「公司分析」），存到暫存檔，然後：
    `python3 tools/analysis_save.py <代號> <暫存檔>`（會自動把舊結論收進 history，並核對；沒過不寫入）。
-   - **公開版不能出現「作者」兩個字、作者的預測或作者觀點檔的內容**（repo 公開、作者觀點是付費文章轉述；validate 會擋）。兩層輸出只留「校正後結論」，改寫成我們自己的判斷。
-4. 完整版（含作者視角）寫到專案資料夾；排程環境讀不到 `/mnt/project-files/` 就只寫公開版，回報註明「未讀作者觀點檔」。
+   - **公開版不能出現「作者」兩個字、作者的預測或作者觀點檔的內容**（repo 公開、作者觀點是付費文章轉述；validate 會擋）。2026-12-23 起（v10.1）分析本身就是我們自己的判斷，不再先模擬別人的看法。
+4. 完整版（可加「過去論點對帳」，寫完自己的看法才讀參考層）寫到專案資料夾；排程環境讀不到 `/mnt/project-files/` 就只寫公開版，回報註明「未讀作者觀點檔」。
 5. 分析失敗（skill 讀不到、analysis_save 沒過兩次）**不影響財報資料**：不 `try`、不改 calendar 狀態；回報 ⑤ 寫「<公司> 分析待補：原因」，明天 ⑪ 會再列。
 6. 和其他變動一起 build、validate、commit（例「TSMC 4Q26 公司分析」）。
 
