@@ -19,13 +19,14 @@ def main():
     new = json.load(open(src, encoding="utf8"))
     new["code"] = code
     path = os.path.join(ROOT, "data", "analysis", code + ".json")
+    key = lambda x: (x.get("q"), x.get("date"))   # 同一季可以有兩份（例：重大申報後更新），用「季度＋日期」認，不可只看季度
     hist = []
     if os.path.exists(path):
         old = json.load(open(path, encoding="utf8"))
         hist = old.get("history") or []
-        if (old.get("q"), old.get("date")) != (new.get("q"), new.get("date")):
-            hist = [h for h in hist if h.get("q") != old.get("q")] + [{k: old.get(k) for k in ("q", "date", "verdict", "conclusion")}]
-    new["history"] = [h for h in hist if h.get("q") != new.get("q")][-12:]
+        if key(old) != key(new):
+            hist = [h for h in hist if key(h) != key(old)] + [{k: old.get(k) for k in ("q", "date", "verdict", "conclusion")}]
+    new["history"] = [h for h in hist if key(h) != key(new)][-12:]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     backup = open(path, encoding="utf8").read() if os.path.exists(path) else None
     with open(path, "w", encoding="utf8") as f:
