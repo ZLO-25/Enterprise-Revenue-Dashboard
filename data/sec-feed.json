@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23T07:31Z",
+ "fetched": "2026-12-24T00:19Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -991,6 +991,18 @@
     }
    ],
    "major": [
+    {
+     "date": "2026-12-23",
+     "form": "8-K",
+     "acc": "0001104659-26-140602",
+     "doc": "tm2632608d1_8k.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm",
+     "high": false,
+     "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On December 21, 2026, the Compensation Committee of the Board of Directors (the “Committee”) of CrowdStrike Holdings, Inc. (the “Company”) approved an am"
+    },
     {
      "date": "2026-11-23",
      "form": "10-Q",
