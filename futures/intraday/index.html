@@ -1,0 +1,1662 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>期貨盤中 K</title><meta name="description" content="微型小道瓊、微型小那指的 30 分、60 分、日 K 與自動關鍵價位；延遲行情，資料加密，解鎖後顯示。"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../../assets/sidebar.css?v=bb07c09a"><script>try{if(localStorage.getItem("erd.sidebar.open")==="1"&&matchMedia("(min-width:1280px)").matches)document.documentElement.classList.add("sb-push","sb-open")}catch(e){}</script></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: report column (max 1180px) — sticky section nav, KPI strip, then one section per metric family; charts sit two-up on wide screens, one-up on phones. */
+:root {
+  --page: #f3f3ef;
+  --surface: #fcfcfb;
+  --ink: #121211;
+  --ink-2: #4f4e4a;
+  --muted: #6c6a64;
+  --tick: #898781;
+  --grid: #e4e3dc;
+  --axis: #c3c2b7;
+  --line: rgba(11, 11, 11, 0.10);
+  --wash: rgba(42, 120, 214, 0.08);
+  --accent: #1c5cab;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7; --s8: #e34948;
+  --neg: #e34948;
+  --pos-soft: #86b6ef;
+  --n7: #86b6ef; --n5: #3987e5; --n3: #1c5cab; --n2: #0d366b;
+  --good-text: #006300;
+  --bad-text: #b42f2f;
+  --chip-bg: #e8f0fb; --chip-ink: #184f95;
+  --font-ui: "IBM Plex Sans", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-cjk: "Noto Sans TC", "IBM Plex Sans", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --step-0: 0.875rem; --step-1: 1rem; --step-2: 1.25rem; --step-3: 1.6rem; --step-4: 2.2rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0f0f0e; --surface: #1a1a19; --ink: #f6f6f3; --ink-2: #c3c2b7; --muted: #a3a197; --tick: #8f8d85;
+    --grid: #2c2c2a; --axis: #3d3d3a; --line: rgba(255, 255, 255, 0.10); --wash: rgba(57, 135, 229, 0.12);
+    --accent: #6da7ec;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+    --neg: #e66767; --pos-soft: #5598e7;
+    --n7: #184f95; --n5: #2a78d6; --n3: #6da7ec; --n2: #b7d3f6;
+    --good-text: #3fbf3f; --bad-text: #f08080;
+    --chip-bg: #16304f; --chip-ink: #b7d3f6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0f0f0e; --surface: #1a1a19; --ink: #f6f6f3; --ink-2: #c3c2b7; --muted: #a3a197; --tick: #8f8d85;
+  --grid: #2c2c2a; --axis: #3d3d3a; --line: rgba(255, 255, 255, 0.10); --wash: rgba(57, 135, 229, 0.12);
+  --accent: #6da7ec;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767;
+  --neg: #e66767; --pos-soft: #5598e7;
+  --n7: #184f95; --n5: #2a78d6; --n3: #6da7ec; --n2: #b7d3f6;
+  --good-text: #3fbf3f; --bad-text: #f08080;
+  --chip-bg: #16304f; --chip-ink: #b7d3f6;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--step-1);
+  line-height: 1.6;
+  padding-inline: 16px;
+  padding-block: 0 48px;
+}
+.wrap { max-width: 1180px; margin-inline: auto; display: grid; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.25; font-family: var(--font-ui); }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* header */
+.masthead { display: grid; gap: 14px; padding-top: 28px; }
+.eyebrow { font-family: var(--font-data); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.masthead h1 { font-size: var(--step-4); font-weight: 700; letter-spacing: -0.01em; }
+.masthead h1 .code { font-family: var(--font-data); font-weight: 500; font-size: 0.55em; color: var(--muted); letter-spacing: 0; margin-left: 0.4em; vertical-align: 0.2em; }
+.lede { color: var(--ink-2); max-width: 68ch; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--step-0); color: var(--muted); font-family: var(--font-data); }
+.meta-row b { color: var(--ink); font-weight: 500; }
+
+/* nav */
+.secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); margin-inline: -16px; padding-inline: 16px; }
+.secnav .scroller { max-width: 1180px; margin-inline: auto; display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+.secnav .scroller::-webkit-scrollbar { display: none; }
+.secnav a { flex: none; text-decoration: none; color: var(--ink-2); font-size: var(--step-0); padding: 6px 12px; border-radius: 999px; }
+.secnav a:hover { background: var(--wash); color: var(--ink); }
+.secnav a.on { background: var(--chip-bg); color: var(--chip-ink); }
+/* 公司頁：寬螢幕（≥1200px）把章節目錄從頂端橫條改成右側固定欄。
+   左邊留給全站側邊欄（App Shell），右邊放「本頁章節」，兩者不打架：
+   ┌────────┬──────────────────────────┬──────────┐
+   │ 全站選單 │ 內容（圖表、表格）           │ 本頁章節   │
+   │ (可收合) │                          │ 跟著畫面   │
+   └────────┴──────────────────────────┴──────────┘
+   窄螢幕維持原本的頂端橫條。 */
+@media (min-width: 1200px) {
+  .pg { display: grid; grid-template-columns: minmax(0, 1fr) 168px; column-gap: 40px; max-width: 1320px; margin-inline: auto; }
+  .pg > .wrap { grid-column: 1; grid-row: 1; max-width: none; margin: 0; min-width: 0; }
+  .pg > .secnav { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px);
+    margin: 32px 0 0; padding: 0; border: 0; background: none; max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
+  .pg > .secnav .scroller { display: grid; gap: 1px; padding: 0; overflow: visible; border-left: 1px solid var(--line); }
+  .pg > .secnav .scroller::before { content: "本頁章節"; padding: 0 0 8px 14px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+  .pg > .secnav a { margin-left: -1px; padding: 5px 10px 5px 13px; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; font-size: 0.86rem; line-height: 1.35; }
+  .pg > .secnav a.homelink { margin-bottom: 6px; }
+  .pg > .secnav a.on { border-left-color: var(--accent); background: var(--wash); color: var(--ink); font-weight: 600; }
+  .pg section { scroll-margin-top: 20px; }
+}
+/* ≥1280px 且全站側邊欄收合時，左上角有一顆浮動的 ☰ 按鈕：內容左邊至少留 56px，不被它蓋住 */
+@media (min-width: 1280px) { html.sb-push:not(.sb-open) .pg { padding-left: max(0px, calc(40px - (100vw - 1352px) / 2)); } }
+
+/* cadence strip */
+.cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.cadence > div { padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.cadence > div + div { border-left: 1px solid var(--line); }
+.cadence .when { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.cadence .what { font-weight: 600; }
+.cadence .which { font-size: var(--step-0); color: var(--ink-2); }
+@media (max-width: 720px) {
+  .cadence { grid-template-columns: minmax(0, 1fr); }
+  .cadence > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi:last-child { grid-column: 1 / -1; } }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.kpi .label { font-size: 0.8rem; color: var(--muted); }
+.kpi .value { font-size: var(--step-3); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.kpi .value small { font-size: 0.55em; font-weight: 500; color: var(--ink-2); margin-left: 2px; }
+.kpi .delta { font-size: 0.8rem; color: var(--ink-2); font-family: var(--font-data); }
+.up { color: var(--good-text); }
+.down { color: var(--bad-text); }
+.chip { justify-self: start; font-size: 0.7rem; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-ink); }
+
+/* sections */
+section { display: grid; gap: 18px; scroll-margin-top: 64px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head h2 { font-size: var(--step-3); font-weight: 700; }
+.sec-head .sub { color: var(--ink-2); max-width: 72ch; font-size: 0.95rem; }
+/* 手機收合（assets/fold.js）：只有手機看得到按鈕，桌機照常全部展開 */
+.fold-btn { display: none; }
+@media (max-width: 720px) {
+  section[data-fold] > .sec-head h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .fold-btn { display: inline-block; flex: none; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  section.is-folded > :not(.sec-head), section.is-folded > .sec-head > :not(h2) { display: none !important; }
+}
+.sec-tag { font-family: var(--font-data); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+.card.wide { grid-column: 1 / -1; }
+.card h3 { font-size: 1.02rem; font-weight: 600; }
+.card .how { font-size: 0.88rem; color: var(--ink-2); }
+.card .how b { color: var(--ink); font-weight: 600; }
+.chartbox { position: relative; height: 300px; width: 100%; }
+.chartbox.short { height: 190px; }
+.chartbox.tall { height: 340px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend i.ln { height: 3px; border-radius: 2px; width: 16px; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .lab { font-size: 0.8rem; color: var(--muted); margin-right: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 0.82rem; border: 0; background: transparent; color: var(--ink-2); padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--chip-bg); color: var(--chip-ink); font-weight: 600; }
+.seg button:hover { color: var(--ink); }
+
+/* waterfall */
+.wf { display: grid; gap: 6px; }
+.wf-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 7.5rem; gap: 12px; align-items: center; font-size: 0.86rem; }
+.wf-row .nm { color: var(--ink-2); min-width: 0; }
+.wf-row.total .nm { color: var(--ink); font-weight: 600; }
+.wf-track { position: relative; height: 18px; }
+.wf-track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--axis); }
+.wf-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+.wf-row .v { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; color: var(--ink); font-size: 0.8rem; }
+.wf-row .v em { font-style: normal; color: var(--muted); display: block; font-size: 0.72rem; }
+@media (max-width: 560px) {
+  .wf-row { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+  .wf-row .wf-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* notes */
+.note { font-size: 0.86rem; color: var(--ink-2); border-left: 2px solid var(--axis); padding-left: 12px; }
+.callout { background: var(--wash); border-radius: 10px; padding: 14px 16px; font-size: 0.9rem; color: var(--ink-2); display: grid; gap: 6px; }
+.callout b { color: var(--ink); }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+th { font-weight: 600; color: var(--ink-2); background: var(--surface); position: sticky; top: 0; font-family: var(--font-cjk); }
+td { font-family: var(--font-data); color: var(--ink); }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+tr:last-child td { border-bottom: 0; }
+td .y { display: block; font-size: 0.68rem; }
+td.tot { font-weight: 500; background: var(--wash); }
+.tbl-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+/* 篩選按鈕太多時（例如 NVDA 的事件類別）在手機上換行，不撐出橫向捲動 */
+.tbl-bar .seg { flex-wrap: wrap; max-width: 100%; }
+.btn { font: inherit; font-size: 0.82rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.btn:hover { background: var(--wash); }
+.copied { font-size: 0.8rem; color: var(--good-text); }
+
+/* glossary */
+.gloss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+@media (max-width: 760px) { .gloss { grid-template-columns: minmax(0, 1fr); } }
+.gloss { margin: 0; }
+.gloss .item { padding-block: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.gloss dt { font-weight: 600; }
+.gloss dt code { font-family: var(--font-data); font-size: 0.78rem; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.gloss dd { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+.gloss dd .f { font-family: var(--font-data); font-size: 0.8rem; color: var(--ink); background: var(--wash); padding: 1px 6px; border-radius: 4px; }
+
+.sources { font-size: 0.86rem; color: var(--ink-2); display: grid; gap: 8px; }
+.sources ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+footer { font-size: 0.78rem; color: var(--muted); }
+
+/* timelines */
+.gantt-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 8px 12px 4px; }
+.gantt { min-width: 780px; display: grid; }
+.g-row { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 12px; align-items: center; min-height: 38px; border-bottom: 1px solid var(--grid); }
+.g-row:last-child { border-bottom: 0; }
+.g-row .nm { font-size: 0.84rem; line-height: 1.3; min-width: 0; }
+.g-row .nm small { display: block; color: var(--muted); font-size: 0.7rem; }
+.g-track { position: relative; height: 28px; }
+.g-axis .g-track { height: 22px; }
+.g-tick { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--font-data); font-size: 0.7rem; color: var(--tick); }
+.g-grid { position: absolute; top: -6px; bottom: -6px; border-left: 1px solid var(--grid); }
+.g-today { position: absolute; top: -6px; bottom: -6px; border-left: 1.5px dashed var(--s8); }
+.g-line { position: absolute; top: 13px; height: 2px; background: var(--axis); }
+.g-line.plan { background: repeating-linear-gradient(90deg, var(--axis) 0 4px, transparent 4px 8px); }
+.g-mk { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; background: var(--c); border: 2px solid var(--c); cursor: pointer; padding: 0; }
+.g-mk.plan { background: var(--surface); }
+.g-mk.k-a { transform: rotate(45deg) scale(0.82); }
+.g-mk.k-g { border-radius: 2px; }
+.g-mk.k-c { clip-path: polygon(50% 0, 100% 100%, 0 100%); border: 0; }
+.g-mk.k-c.plan { opacity: 0.45; }
+.g-mk.k-m { border-radius: 50%; }
+.g-mk.unc { border-style: dashed; background: var(--surface); opacity: 0.8; }
+.g-mk.k-c.unc { opacity: 0.35; }
+.core-chip { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 0 6px; margin-right: 6px; border-radius: 999px; background: var(--chip-bg); color: var(--chip-ink); vertical-align: 1px; white-space: nowrap; }
+.story-line { margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-2); }
+.unc-chip { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 0 6px; margin-left: 6px; border-radius: 999px; border: 1px dashed var(--s4); color: var(--ink-2); vertical-align: 1px; white-space: nowrap; }
+.g-mk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.g-info { font-size: 0.86rem; color: var(--ink-2); min-height: 1.6em; }
+.g-info b { color: var(--ink); }
+.g-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--ink-2); align-items: center; }
+.g-key span { display: inline-flex; align-items: center; gap: 6px; }
+.g-key .g-mk { position: static; margin: 0; cursor: default; }
+.st-plan { color: var(--muted); }
+td.txt, th.txt { text-align: left; white-space: normal; min-width: 16rem; font-family: var(--font-cjk); }
+td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
+
+/* shared site chrome */
+.homelink { font-weight: 600; color: var(--accent) !important; }
+.disclaimer { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+/* long-term view + freshness (assets/longterm.js) */
+.lt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .lt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .lt-grid { grid-template-columns: minmax(0, 1fr); } }
+.kpi.lt { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label label" "value spark" "delta delta" "chip chip"; align-items: end; }
+.kpi.lt .label { grid-area: label; } .kpi.lt .value { grid-area: value; } .kpi.lt .delta { grid-area: delta; } .kpi.lt .chip { grid-area: chip; }
+.kpi.lt .spark { grid-area: spark; justify-self: end; overflow: visible; }
+.lt-how { font-size: 0.88rem; color: var(--ink-2); max-width: 80ch; }
+.lt-how b { color: var(--ink); }
+.fresh { display: inline-block; font-family: var(--font-data); font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
+.fresh-fresh { color: var(--good-text); border-color: color-mix(in srgb, var(--good-text) 40%, transparent); }
+.fresh-aging { color: #9a6700; border-color: rgba(154, 103, 0, 0.4); }
+.fresh-overdue { color: var(--bad-text); border-color: color-mix(in srgb, var(--bad-text) 40%, transparent); }
+.disclaimer-box { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; max-width: 90ch; line-height: 1.6; }
+
+/* 指數期貨（assets/futures.js）：K 棒用台灣習慣，紅漲綠跌 */
+:root { --kup: #d23a3a; --kdn: #138a52; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kup: #f06a6a; --kdn: #2fbf7f; } }
+:root[data-theme="dark"] { --kup: #f06a6a; --kdn: #2fbf7f; }
+.kup { color: var(--kup); } .kdn { color: var(--kdn); }
+.fut-head .fut-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fut-toggle { font: inherit; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+.fut-toggle:hover { color: var(--ink); }
+#futHome { display: grid; gap: 12px; }
+#futHome[hidden] { display: none; }
+.fut-mini { position: relative; width: 100%; height: 360px; }
+.fut-co .co-top h2 { font-size: var(--step-2); }
+.fut-co .fut-px small { font-size: 0.75rem; color: var(--muted); font-family: var(--font-ui); }
+.fut-cards .fut-wide { grid-column: 1 / -1; }   /* 大台指：放在兩張美國期貨底下，整列寬 */
+.fut-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+.fut-co .fut-px { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-data); }
+.fut-co .fut-px b { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.fut-co .fut-px span { font-size: 0.95rem; font-weight: 500; }
+.fut-spark { width: 100%; height: 44px; display: block; }
+.fut-co.locked { opacity: 0.85; }
+.fut-note { font-size: 0.86rem; color: var(--muted); }
+.fut-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: var(--surface); border: 1px dashed var(--axis); border-radius: 12px; padding: 14px 16px; }
+.fut-lock svg { width: 18px; height: 18px; color: var(--muted); flex: none; }
+.fut-lock .t { font-size: 0.88rem; color: var(--ink-2); flex: 1 1 220px; }
+.fut-lock input[type=password] { font: inherit; font-size: 0.92rem; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; flex: 1 1 180px; max-width: 260px; }
+.fut-lock button { border: 0; cursor: pointer; }
+.fut-lock .err { font-size: 0.82rem; color: var(--bad-text); width: 100%; }
+.fut-lock .err:empty { display: none; }
+#futLock { margin-top: -16px; }
+.fut-ctrl { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.fut-ctrl .seg button i, .fut-leg i, .fut-ma-tbl i.dot { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.fut-ctrl .seg button[aria-pressed="false"] i { opacity: 0.35; }
+.fut-leg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-data); font-size: 0.92rem; color: var(--ink-2); min-height: 2.6em; }
+.fut-leg .d { color: var(--ink); font-weight: 500; }
+.fut-leg b { font-weight: 500; color: var(--ink); }
+.fut-chart { position: relative; width: 100%; height: min(80vh, 820px); min-height: 460px; }
+.fut-ma-tbl td, .fut-ma-tbl th { text-align: right; }
+.fut-ma-tbl td:first-child, .fut-ma-tbl th:first-child, .fut-ma-tbl .txt { text-align: left; font-family: var(--font-cjk); }
+.fut-src { display: grid; gap: 6px; padding-left: 1.2em; font-size: 0.88rem; color: var(--ink-2); max-width: 90ch; }
+.fut-src .pend { color: var(--bad-text); }
+@media (max-width: 640px) { .fut-chart { height: 70vh; min-height: 380px; } }
+#futBody:not([hidden]) { display: grid; gap: 40px; }
+.fut-src details summary { cursor: pointer; }
+.fut-src details ul { margin-top: 6px; padding-left: 1.2em; display: grid; gap: 2px; font-size: 0.82rem; }
+
+#futHome .fut-mini { cursor: zoom-in; }
+.fut-hint { font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 640px) { .fut-leg { font-size: 0.82rem; gap: 2px 12px; } .fut-ctrl .seg button i, .fut-leg i { width: 14px; height: 3px; } }
+/* 水平線工具（assets/futures.js attachLines） */
+.fut-tool svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+.fut-tool[aria-pressed="true"] { outline: 2px solid var(--s1); outline-offset: -2px; }
+.fut-drawing, .fut-drawing * { cursor: crosshair !important; }
+.fut-onl, .fut-onl * { cursor: ns-resize !important; }
+.fut-ltb { position: absolute; left: 8px; z-index: 5; display: flex; gap: 4px; align-items: center; padding: 4px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.fut-ltb[hidden] { display: none; }
+.fut-ltb .sw { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; padding: 0; cursor: pointer; }
+.fut-ltb .sw[aria-pressed="true"] { border-color: var(--ink); }
+.fut-ltb .tx, .fut-lines .tx { font: inherit; font-size: 0.8rem; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.fut-ltb .tx:hover, .fut-lines .tx:hover { color: var(--ink); }
+.fut-ltb .del, .fut-lines [data-del], .fut-lines [data-clear] { color: var(--bad-text); }
+.fut-lines { margin-top: 10px; font-size: 0.9rem; width: fit-content; max-width: 100%; overflow-x: auto; }
+.fut-lines-head { gap: 16px; }
+.fut-lines-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.fut-lines-tbl { width: 100%; border-collapse: collapse; font-family: var(--font-data); }
+.fut-lines-tbl th, .fut-lines-tbl td { text-align: right; padding: 4px 10px; border-bottom: 1px solid var(--line); }
+.fut-lines-tbl th.txt, .fut-lines-tbl td.txt { text-align: left; font-family: var(--font-cjk); }
+.fut-lines-tbl i.dot { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+/* 看盤 K 棒頁（assets/kbar.js、templates/futures.frag.html）與個股頁的 K 棒檢視（kb- 開頭）。
+   寬螢幕（≥900px）：左清單固定、可獨立捲動；窄螢幕：清單收成面板，用「商品清單」按鈕展開；整頁不可出現水平捲動 */
+.kb-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; min-width: 0; }
+.kb-main { min-width: 0; display: grid; gap: 28px; }
+.kb-main > div { min-width: 0; }
+.kb-side { min-width: 0; }
+.kb-tog { width: 100%; display: flex; align-items: center; gap: 8px; font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; cursor: pointer; text-align: left; }
+.kb-tog span { color: var(--muted); } .kb-tog b { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .kb-tog i { font-style: normal; color: var(--muted); }
+.kb-panel { display: none; margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; max-height: 60vh; overflow: auto; }
+.kb-open .kb-panel { display: block; }
+.kb-sum { font-size: 0.86rem; color: var(--ink-2); margin-bottom: 8px; }
+.kb-sum b { font-family: var(--font-data); font-weight: 600; } .kb-sum small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.kb-sortbar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.8rem; color: var(--muted); }
+.kb-grp { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); padding: 10px 6px 4px; border-top: 1px solid var(--line); margin-top: 4px; }
+.kb-grp:first-child { border-top: 0; margin-top: 0; padding-top: 2px; }
+.kb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; font: inherit; text-align: left; color: var(--ink); background: transparent; border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+/* 滑過的底色（--wash）和選取的底色（--chip-bg）幾乎一樣：選取列另加左側色條；觸控裝置點完不留滑過的底色 */
+@media (hover: hover) { .kb-row:hover { background: var(--wash); } }
+.kb-row[aria-selected="true"] { background: var(--chip-bg); color: var(--chip-ink); box-shadow: inset 3px 0 0 var(--accent); }
+.kb-row .n { font-size: 0.92rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-row .ch { font-family: var(--font-data); font-size: 0.88rem; font-weight: 500; text-align: right; color: var(--muted); }
+.kb-row .ch.kup { color: var(--kup); } .kb-row .ch.kdn { color: var(--kdn); }
+.kb-row .c { font-family: var(--font-data); font-size: 0.74rem; color: var(--muted); }
+.kb-row .px { font-family: var(--font-data); font-size: 0.74rem; color: var(--muted); text-align: right; }
+.kb-row[aria-selected="true"] .c, .kb-row[aria-selected="true"] .px { color: inherit; opacity: 0.8; }
+.kb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; }
+.kb-ttl { min-width: 0; flex: 1 1 260px; } .kb-ttl h2 { font-size: var(--step-2); }
+.kb-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.kb-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kb-step { font: inherit; font-size: 0.82rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.kb-step:hover { color: var(--ink); }
+.kb-nav .go[hidden] { display: none; }
+.kb-embed .fut-chart, .kb-dy .fut-chart { height: 480px; min-height: 0; }
+.kb-foot { margin-top: 8px; }
+/* 個股頁：K 棒收合區塊 */
+.kb-sec { margin: 14px 0 16px; }
+.kb-sec .kb-dy { margin-top: 10px; }
+.kb-sec .kb-dy[hidden] { display: none; }
+/* 看盤頁：總覽牆 */
+.kb-app[hidden], .kb-grid[hidden], .kb-lockbox[hidden] { display: none; }
+.kb-views { display: grid; gap: 14px; min-width: 0; }   /* 「總覽｜單檔」切換緊貼下方的內容（main.wrap 的 40px 間距只留在頁首與這一塊之間） */
+.kb-modebar { margin: 0; }
+.kb-grid { display: grid; gap: 12px; min-width: 0; }
+.kb-gsum { font-size: 0.9rem; color: var(--ink-2); }
+.kb-gsum b { font-family: var(--font-data); font-weight: 600; } .kb-gsum small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+.kb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kb-chip { font: inherit; font-size: 0.84rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.kb-chip span { margin-left: 6px; font-family: var(--font-data); font-size: 0.74rem; color: var(--muted); }
+.kb-chip[aria-pressed="true"] { background: var(--chip-bg); color: var(--chip-ink); border-color: var(--accent); }
+.kb-chip[aria-pressed="true"] span { color: inherit; opacity: 0.8; }
+.kb-gctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.kb-gsort { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+.kb-cards { --kb-min: 600px; --kb-h: 390px; --kb-hkd: 510px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--kb-min)), 1fr)); gap: 12px; min-width: 0; }
+.kb-cards[data-size="s"] { --kb-min: 340px; --kb-h: 220px; --kb-hkd: 320px; }
+.kb-cards[data-size="m"] { --kb-min: 450px; --kb-h: 320px; --kb-hkd: 430px; }
+.kb-cards[data-size="l"] { --kb-min: 680px; --kb-h: 460px; --kb-hkd: 600px; }
+@media (max-width: 639px) { .kb-cards { grid-template-columns: minmax(0, 1fr); } }
+.kb-gh { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; }
+.kb-gh:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.kb-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.kb-ch { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.kb-ct { font: inherit; font-size: 1rem; font-weight: 700; color: var(--ink); background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kb-ct:hover { text-decoration: underline; }
+.kb-ch .c { font-family: var(--font-data); font-size: 0.74rem; color: var(--muted); flex: none; }
+.kb-cpx { margin-left: auto; display: flex; align-items: baseline; gap: 8px; font-family: var(--font-data); flex: none; }
+.kb-cpx b { font-size: 1.05rem; font-weight: 600; color: var(--ink); } .kb-cpx .ch { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+.kb-cpx .ch.kup { color: var(--kup); } .kb-cpx .ch.kdn { color: var(--kdn); }
+.kb-cm { font-size: 0.74rem; color: var(--muted); min-height: 1.2em; overflow-wrap: anywhere; }
+.kb-cm .pend { color: var(--bad-text); }
+.kb-cbox { position: relative; width: 100%; height: var(--kb-h, 320px); min-width: 0; overflow: hidden; }
+.kb-kd .kb-cbox { height: var(--kb-hkd, 430px); }
+@media (max-width: 639px) { .kb-cbox { height: min(var(--kb-h, 320px), 60vh); } .kb-kd .kb-cbox { height: min(var(--kb-hkd, 430px), 60vh); } }
+.kb-empty { font-size: 0.84rem; color: var(--muted); padding: 24px 4px; text-align: center; }
+.kb-cf { display: flex; justify-content: flex-end; }
+.kb-more { font: inherit; font-size: 0.8rem; color: var(--accent); background: transparent; border: 0; padding: 2px 0; cursor: pointer; }
+.kb-more:hover { text-decoration: underline; }
+.seg a { display: inline-flex; align-items: center; font-size: 0.82rem; color: var(--ink-2); padding: 6px 12px; text-decoration: none; border-left: 1px solid var(--line); }
+.seg a:hover { color: var(--ink); }
+@media (max-width: 640px) { .kb-embed .fut-chart, .kb-dy .fut-chart { height: 420px; } }
+@media (min-width: 900px) {
+  .kb-app { grid-template-columns: 272px minmax(0, 1fr); gap: 20px; }
+  .kb-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+  .kb-tog { display: none; }
+  .kb-panel { display: flex; flex-direction: column; margin-top: 0; max-height: none; min-height: 0; overflow: hidden; }
+  .kb-list { overflow-y: auto; min-height: 0; scrollbar-width: thin; }
+}
+
+/* 每季一頁摘要（assets/summary.js）：四種來源標籤＋成績單 */
+.src-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid transparent; vertical-align: 0.05em; white-space: nowrap; }
+.src-w { background: rgba(42, 120, 214, 0.12); color: var(--s1); border-color: rgba(42, 120, 214, 0.35); }
+.src-o { background: rgba(235, 104, 52, 0.12); color: var(--s2); border-color: rgba(235, 104, 52, 0.4); }
+.src-e { background: rgba(74, 58, 167, 0.12); color: var(--s7); border-color: rgba(74, 58, 167, 0.4); }
+.src-v { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.src-m { background: rgba(237, 161, 0, 0.12); color: var(--s4); border-color: rgba(237, 161, 0, 0.4); }
+/* 公司分析（assets/analysis.js）：標題下方的結論卡，more 展開全文 */
+#analysis { margin-top: 8px; }
+.an-card, .an-full { min-width: 0; max-width: 100%; }
+.an-card > * { min-width: 0; }
+.an-full .tbl-wrap, .an-pre { max-width: 100%; }
+.an-card h3 { font-size: 1rem; margin: 16px 0 6px; }
+.an-full { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
+.an-full h3, .an-full h4 { margin: 18px 0 6px; } .an-full h4 { font-size: 0.95rem; }
+.an-full p { margin: 6px 0; overflow-wrap: anywhere; }
+.an-pre { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem; line-height: 1.45; background: var(--chip-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+.an-more { margin-top: 14px; font: inherit; font-size: 0.86rem; font-weight: 600; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.an-more:hover { background: var(--chip-bg); }
+/* 股價試算（assets/whatif.js） */
+.wi > summary { cursor: pointer; line-height: 1.6; }
+.wi-open { margin-left: 8px; font-size: 0.8rem; color: var(--s1); font-weight: 600; white-space: nowrap; }
+.wi[open] .wi-open { display: none; }
+.wi-in { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 12px 0 6px; }
+.wi-in label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--ink-2); }
+.wi-in input { font: inherit; font-family: var(--font-data); font-size: 1.05rem; font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 7.2em; min-width: 0; }
+.wi-reset, .wi-q button { font: inherit; font-size: 0.84rem; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 38px; }
+.wi-reset:hover, .wi-q button:hover { background: var(--chip-bg); }
+.wi-rng { display: grid; gap: 4px; margin: 10px 0; font-size: 0.88rem; color: var(--ink-2); }
+.wi-rng input { width: 100%; margin: 0; height: 28px; accent-color: var(--s1); cursor: pointer; }
+.wi-q { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.wi-q button b { font-family: var(--font-data); margin-left: 6px; }
+.wi-say { font-size: 1.05rem; margin: 12px 0 8px; line-height: 1.7; }
+.wi-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.wi-tbl th, .wi-tbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; position: static; background: transparent; }
+.wi-tbl th, .wi-tbl .wi-new small { white-space: normal; }
+.wi-tbl th:first-child { text-align: left; font-weight: 500; color: var(--ink-2); }
+.wi-tbl { table-layout: fixed; } .wi-tbl tbody tr:last-child > * { border-bottom: 0; } .wi-tbl th:first-child { width: 40%; }
+.wi-tbl .wi-new { font-weight: 600; } .wi-tbl .wi-new small { display: block; font-weight: 400; font-family: var(--font-cjk); color: var(--muted); font-size: 0.78rem; }
+/* 重大申報提醒框（assets/major.js）：標題與分析卡之間 */
+.mj-card { margin-top: 14px; border-left: 4px solid var(--bad-text); min-width: 0; }
+.mj-card h3 { font-size: 1rem; margin: 0 0 6px; }
+.mj-card li { overflow-wrap: anywhere; }
+.mj-old { margin: 10px 0 4px; color: var(--muted); font-size: 0.88rem; }
+.mj-warn { margin: 0 0 6px; font-weight: 600; color: var(--bad-text); }
+.sum-card h3 { font-size: 1rem; margin: 18px 0 6px; }
+.sum-head { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+.sum-list { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.sum-list li { overflow-wrap: anywhere; }
+.sum-tbl { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.sum-tbl th, .sum-tbl td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sum-tbl td small { display: block; color: var(--muted); font-size: 0.75rem; }
+.sum-tbl thead th { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.src-link { font-size: 0.8rem; }
+.chip-warn { background: rgba(237, 161, 0, 0.18); color: var(--s4); }
+.chip-up { background: rgba(27, 175, 122, 0.16); color: var(--s3); }
+.chip-down { background: rgba(227, 73, 72, 0.16); color: var(--s8); }
+.sum-card details { margin-top: 14px; }
+.tbl-wrap { overflow-x: auto; }
+
+/* 體質總覽（assets/health.js） */
+.h-tbl .h-row { cursor: pointer; }
+.h-tbl .h-row:hover { background: var(--wash); }
+.h-tbl .h-row:focus-visible { outline: 2px solid var(--s1); outline-offset: -2px; }
+.h-tbl .h-grp { font-weight: 600; color: var(--ink-2); vertical-align: top; white-space: nowrap; border-right: 1px solid var(--line); }
+.h-tbl .h-name { min-width: 11em; }
+.h-tbl .h-spark { width: 130px; }
+.h-tbl td.muted { color: var(--muted); }
+.h-tbl .h-chart td { background: var(--page); }
+.h-tbl .h-row::after { content: none; }
+
+/* 論點卡燈號（assets/thesis.js） */
+.light { display: inline-block; min-width: 2.2em; text-align: center; font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+.light-g { background: rgba(27, 175, 122, 0.18); color: var(--s3); }
+.light-y { background: rgba(237, 161, 0, 0.2); color: var(--s4); }
+.light-r { background: rgba(227, 73, 72, 0.18); color: var(--s8); }
+.light-n { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.sum-tbl th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+.sum-tbl th small { white-space: normal; overflow-wrap: anywhere; min-width: 12em; }
+.note li, ul.note { overflow-wrap: anywhere; }
+
+/* 巴菲特＋蒙格檢查表（assets/buffett.js） */
+.bm-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .bm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bm-grid > #bmInv { grid-column: 1 / -1; } }
+.bm-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--surface); }
+.bm-card > * { min-width: 0; max-width: 100%; }
+.bm-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.bm-card h4 { margin: 12px 0 4px; font-size: 0.9rem; }
+.bm-ask { margin: 0 0 10px; font-weight: 600; }
+.bm-view { margin: 10px 0; font-size: 0.9rem; color: var(--ink-2); border-left: 2px solid var(--axis); padding-left: 12px; }
+.bm-vt { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+.bm-nums { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 8px 0; }
+.bm-n { display: grid; gap: 2px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
+.bm-nl { font-size: 0.78rem; color: var(--muted); }
+.bm-nv { font-size: 1.05rem; font-weight: 600; }
+.bm-f { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 400; line-height: 1.45; }
+.bm-why { color: var(--muted); font-size: 0.82rem; font-weight: 400; }
+.bm-self { margin-top: 10px; font-size: 0.9rem; }
+.bm-self ul { margin: 4px 0 0; padding-left: 1.2em; display: grid; gap: 3px; }
+.bm-det { margin-top: 10px; }
+.bm-det summary { cursor: pointer; font-size: 0.88rem; color: var(--ink-2); }
+.bm-tbl th, .bm-tbl td { white-space: nowrap; font-size: 0.82rem; padding: 6px 8px; }
+.bm-q { color: var(--muted); font-size: 0.82rem; }
+.bm-opt { margin: 0 0 12px; }
+.bm-card .up { color: var(--good-text); } .bm-card .down { color: var(--bad-text); }
+.bm-card .how, #buffett > .how { font-size: 0.82rem; color: var(--ink-2); line-height: 1.55; }
+.bm-card .how b { color: var(--ink); font-weight: 600; }
+.flow { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.8rem; line-height: 1.5; background: var(--chip-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; max-width: 100%; margin: 12px 0; }
+.co-warn { color: var(--ink-2); }
+
+/* 看盤頁加寬（只有看盤頁；其他頁不變）：主內容與章節導覽同寬 */
+.wrap.wrap-watch { max-width: min(1880px, 100vw - 32px); }
+.secnav-watch .scroller { max-width: min(1880px, 100vw - 32px); }
+/* ≥1280px 且全站側邊欄收合時，左上角浮動的 ☰ 按鈕（left 10px、寬 40px）會蓋住加寬後貼邊的「← 所有公司」：導覽列左側讓出按鈕的位置（畫面夠寬、本來就有留白時不加） */
+@media (min-width: 1280px) { html.sb-push:not(.sb-open) .secnav-watch .scroller { padding-left: max(0px, calc(42px - max(0px, (100vw - 1912px) / 2))); } }
+
+/* 個股頁 K 棒開合橫條：整條都是按鈕，一眼看得到 */
+.kb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; box-sizing: border-box; font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--ink); background: var(--chip-bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin-bottom: 4px; cursor: pointer; text-align: left; text-decoration: none; }
+.kb-bar:hover { border-color: var(--accent); }
+.kb-bar-l { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.kb-bar-ic { color: var(--accent); width: 1em; flex: none; }
+.kb-bar-r { flex: none; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+@media (max-width: 480px) { .kb-bar { font-size: 0.88rem; padding: 8px 10px; } .kb-bar-r { font-size: 0.78rem; } }
+
+#idBody:not([hidden]) { display: grid; gap: 40px; }
+#idBody > section { min-width: 0; }
+.id-ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.id-ctrl .seg { flex-wrap: wrap; }
+.id-ctrl button { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; }
+.id-ctrl button i, .id-lv i, .id-leg i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; flex: none; vertical-align: middle; }
+.id-ctrl button[aria-pressed="false"] i { opacity: 0.35; }
+.id-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.id-chart { height: clamp(420px, 66vh, 720px); min-width: 0; }
+.id-leg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.82rem; color: var(--ink-2); min-height: 1.5em; }
+.id-leg b { font-family: var(--font-data); font-weight: 500; color: var(--ink); }
+.id-side table, .id-touch table { width: 100%; }
+.id-side td, .id-side th, .id-touch td, .id-touch th { white-space: normal; vertical-align: top; }
+.id-side td:first-child, .id-touch td:nth-child(2) { font-family: var(--font-cjk); text-align: left; }
+.id-touch th:nth-child(2) { text-align: left; }
+.id-touch { max-width: 760px; }
+.id-side small, .id-touch small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+.id-lv tr.now td { background: var(--chip-bg); color: var(--chip-ink); font-weight: 600; }
+.id-state { font-size: 0.9rem; color: var(--ink-2); }
+.id-state .warn { color: var(--ink); font-weight: 600; }
+@media (max-width: 980px) { .id-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<!-- 期貨盤中 K 頁：MYM、MNQ 的 30 分、60 分、日 K 與自動關鍵價位。資料加密，解鎖後才顯示；說明見 docs/INTRADAY.md。 -->
+<div class="secnav secnav-watch" role="navigation" aria-label="章節">
+  <div class="scroller">
+    <a class="homelink" href="../../">← 所有公司</a>
+    <a href="../">日 K、週 K、月 K</a>
+    <a href="#chart">盤中 K</a>
+    <a href="#touch">碰價紀錄</a>
+    <a href="#rules">價位怎麼算</a>
+  </div>
+</div>
+
+<main class="wrap wrap-watch">
+  <header class="masthead" id="top">
+    <h1>期貨盤中 K</h1>
+    <p class="lede">微型小道瓊與微型小那指的 30 分、60 分、日 K，自動畫出當天的關鍵價位。開盤時約每 30 分鐘更新一次，是延遲行情。</p>
+  </header>
+
+  <div id="idLock" hidden></div>
+  <div id="idBody" hidden>
+    <section id="chart">
+      <div class="card wide">
+        <div class="id-ctrl" id="idCtrl">
+          <div class="seg" id="idSym" role="group" aria-label="商品"></div>
+          <div class="seg" id="idPer" role="group" aria-label="週期"></div>
+          <div class="seg" id="idMa" role="group" aria-label="均線"></div>
+          <div class="seg" id="idGrp" role="group" aria-label="關鍵價位"></div>
+        </div>
+        <p class="id-state" id="idState" role="status"></p>
+        <div class="id-grid" id="idGrid">
+          <div><div class="id-leg" id="idLeg"></div><div class="id-chart" id="idChart"></div></div>
+          <div class="id-side"><table class="id-lv"><thead><tr><th>關鍵價位</th><th>價格</th><th>距現價</th></tr></thead><tbody id="idLv"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="touch">
+      <div class="sec-head"><h2 id="idTouchT">碰價紀錄</h2><p class="sub">目前勾選的價位，在這個交易日第一次被碰到的時間。價位只用當天開盤前的資料計算。標「通知」的會傳到手機。</p></div>
+      <div class="tbl-wrap id-touch"><table><thead><tr><th>台北時間</th><th>碰到</th><th>價格</th></tr></thead><tbody id="idEv"></tbody></table></div>
+    </section>
+  </div>
+
+  <section id="rules" data-fold>
+    <div class="sec-head"><h2>價位怎麼算</h2></div>
+    <ul class="fut-src">
+      <li><b>昨高、昨低、昨中值</b>：前一個交易日的最高、最低，與兩者的平均。交易日從芝加哥 17:00 起算。</li>
+      <li><b>上關、下關</b>：昨低＋昨天振幅 × 1.382；昨高－昨天振幅 × 1.382。</li>
+      <li><b>轉折價位</b>：最近 5 個交易日的 60 分 K，被收盤突破的前高當支撐，被收盤跌破的前低當壓力，各留三條。左右各 3 根都沒有更高（低）才算轉折點，這個「3 根」是本站先選的值。</li>
+      <li><b>日 K 均線</b>：最近 5、10、20、50、100 個已收盤交易日的收盤平均。<b>5 日區間</b>：最近 5 個已收盤交易日的最高與最低。</li>
+      <li><b>重疊</b>：不同種類的價位差距在近 20 日平均振幅的 10% 以內，線會加粗。這個 10% 也是本站先選的值。</li>
+      <li><b>手機通知</b>：昨高、昨低一定通知；轉折價位要和其他種類的價位重疊才通知。同一天同一個價位只通知一次。</li>
+    </ul>
+  </section>
+
+  <section id="sources" data-fold>
+    <div class="sec-head"><h2>資料來源與限制</h2></div>
+    <ul class="fut-src">
+      <li><b>來源</b>：Yahoo Finance 的連續近月合約（<a href="https://finance.yahoo.com/quote/MYM=F/" target="_blank" rel="noopener">MYM=F</a>、<a href="https://finance.yahoo.com/quote/MNQ=F/" target="_blank" rel="noopener">MNQ=F</a>），延遲行情，沒有和第二個來源核對。</li>
+      <li><b>60 分 K 與日 K</b>：由 30 分 K 合成；更早的日 K 由 Yahoo 的 60 分 K 合成。日 K 的收盤是最後一筆成交，不是交易所結算價。</li>
+      <li><b>換月</b>：連續近月合約沒有調整價差，換月日附近的跳空不是真的漲跌。</li>
+      <li id="idSpan" hidden></li>
+    </ul>
+  </section>
+
+  <p class="disclaimer-box">本頁為個人研究用的延遲資料整理，不構成投資建議，也不能用於下單。圖表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 繪製（Apache-2.0）。</p>
+</main>
+
+<script src="../../assets/vendor/lightweight-charts.standalone.production.js"></script>
+<script>
+/* 共用前端函式（新公司的模板用；以 COMMON_JS 占位符內嵌進頁面）。
+   依賴頁面已載入 Chart.js，且 assets/theme.css 的 CSS 變數存在。 */
+const $ = (s) => document.querySelector(s);
+const T = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const f0 = (n) => n == null ? '—' : nf0.format(n);
+const f1 = (n) => n == null ? '—' : nf1.format(n);
+const f2 = (n) => n == null ? '—' : nf2.format(n);
+const sp = (n, d = 1) => n == null ? '—' : (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d) + '%';
+const pc = (n, d = 1) => n == null ? '—' : n.toFixed(d) + '%';
+const cls = (n) => n == null ? '' : (n >= 0 ? 'up' : 'down');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r1 = (n) => n == null ? null : Math.round(n * 10) / 10;
+const tint = (hex, a) => { const n = parseInt(hex.replace('#', ''), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+
+function legend(el, items) {
+  $(el).innerHTML = items.map(i => `<span><i class="${i.line ? 'ln' : ''}" style="background:${i.c}"></i>${i.t}</span>`).join('');
+}
+function baseOpts(extra = {}) {
+  return Object.assign({
+    responsive: true, maintainAspectRatio: false,
+    animation: (reduce || window.__PERF) ? false : { duration: 350 },
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: T('--surface'), titleColor: T('--ink'), bodyColor: T('--ink-2'),
+        borderColor: T('--axis'), borderWidth: 1, padding: 10, boxPadding: 4, cornerRadius: 8,
+        titleFont: { family: 'IBM Plex Sans, Noto Sans TC, sans-serif', weight: '600' },
+        bodyFont: { family: 'IBM Plex Mono, Noto Sans TC, monospace', size: 12 },
+        usePointStyle: true,
+      },
+    },
+    scales: {},
+  }, extra);
+}
+const tip = (o) => ({ ...baseOpts().plugins, tooltip: { ...baseOpts().plugins.tooltip, ...o } });
+function yAxis(o = {}, t = {}) {
+  return Object.assign({ border: { display: false }, grid: { color: T('--grid'), drawTicks: false },
+    ticks: Object.assign({ color: T('--tick'), padding: 8, font: { family: 'IBM Plex Mono, monospace', size: 11 } }, t) }, o);
+}
+function xAxis(o = {}, t = {}) {
+  return Object.assign({ border: { color: T('--axis') }, grid: { display: false },
+    ticks: Object.assign({ color: T('--tick'), maxRotation: 0, autoSkip: true, font: { family: 'IBM Plex Mono, monospace', size: 11 } }, t) }, o);
+}
+const bar = (o) => Object.assign({ type: 'bar', borderRadius: 3, borderSkipped: 'start', categoryPercentage: 0.8, barPercentage: 0.9 }, o);
+const line = (o) => Object.assign({ type: 'line', borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: false }, o);
+/* ---------- 比較圖共用：線尾標籤、對數刻度、季度刻度、缺口虛線 ---------- */
+/* 線尾標籤：在每條線最後一個有值的點右邊寫「公司名 數值」，互相重疊時往上下推開 */
+const endLabels = {
+  id: 'endLabels',
+  afterDatasetsDraw(chart, _a, opts) {
+    const { ctx, chartArea: { right, top, bottom } } = chart;
+    const fmt = opts.fmt || (v => v);
+    const narrow = chart.width < 520;
+    const items = [];
+    chart.data.datasets.forEach((ds, di) => {
+      const meta = chart.getDatasetMeta(di); if (meta.hidden) return;
+      let k = ds.data.length - 1; while (k >= 0 && ds.data[k] == null) k--;
+      if (k < 0 || !meta.data[k]) return;
+      const pt = meta.data[k];
+      items.push({ x: pt.x, y: pt.y, c: ds.borderColor, t: (narrow ? ds.label : `${ds.label} ${fmt(ds.data[k])}`) + ((narrow ? ds.endSufN : ds.endSuf) || '') });
+    });
+    items.sort((a, b) => a.y - b.y);
+    const h = 14;
+    for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < h) items[i].y = items[i - 1].y + h;
+    for (let i = items.length - 1; i >= 0; i--) { items[i].y = Math.min(items[i].y, bottom - 2); if (i < items.length - 1 && items[i + 1].y - items[i].y < h) items[i].y = items[i + 1].y - h; }
+    ctx.save();
+    ctx.font = `600 11px IBM Plex Sans, Noto Sans TC, system-ui, sans-serif`;
+    ctx.textBaseline = 'middle';
+    items.forEach(it => {
+      const w = ctx.measureText(it.t).width;
+      const x = Math.min(Math.max(it.x, right) + 6, chart.width - w - 2);
+      ctx.fillStyle = T('--surface'); ctx.fillRect(x - 2, it.y - 7, w + 4, 14);
+      ctx.fillStyle = it.c; ctx.fillText(it.t, x, Math.max(top + 7, it.y));
+    });
+    ctx.restore();
+  },
+};
+if (window.Chart) Chart.register(endLabels);
+/* 線尾標籤需要右邊留白 */
+const endPad = (w) => ({ layout: { padding: { right: w || 84, top: 8 } } });
+/* 對數刻度：以 100 為中心，每一格翻一倍（…50、100、200、400…），剛好蓋住資料範圍 */
+function logTicks(values, base = 100) {
+  const vs = values.filter(v => v != null && v > 0);
+  const lo0 = Math.min(base, ...vs), hi0 = Math.max(base, ...vs);
+  let lo = base, hi = base;
+  while (lo > lo0) lo /= 2;
+  while (hi < hi0) hi *= 2;
+  const ticks = []; for (let v = lo; v <= hi; v *= 2) ticks.push(v);
+  return { min: lo, max: hi, ticks };
+}
+/* 季度標籤 'nQyy'：短期間每季都標，長期間只在第一季標年份 */
+function qTicks(labels) {
+  const yearOnly = labels.length > 20;
+  return { autoSkip: !yearOnly, maxTicksLimit: 8, callback: (v) => { const l = labels[v]; if (!l) return ''; return yearOnly ? (l[0] === '1' ? '20' + l.slice(2) : '') : l; } };
+}
+/* 基準線（100 或 0）畫深一點，其他格線淡 */
+const gridWithBase = (baseVal) => ({ color: (c) => c.tick.value === baseVal ? T('--axis') : T('--grid'), lineWidth: (c) => c.tick.value === baseVal ? 1.5 : 1, drawTicks: false });
+/* 缺資料（null）的地方用虛線跨過，而不是假裝連起來；最後一個點畫圓點 */
+function cmpLine(o) {
+  return line(Object.assign({ borderWidth: 2.25, spanGaps: true,
+    segment: { borderDash: (c) => c.p0.skip || c.p1.skip ? [4, 4] : undefined },
+    pointRadius: (c) => { const d = c.dataset.data; let k = d.length - 1; while (k >= 0 && d[k] == null) k--; const f = d.findIndex(v => v != null); return c.dataIndex === k || (f > 0 && c.dataIndex === f) ? 3 : 0; },
+    pointHoverRadius: 4 }, o));
+}
+function syncSeg(id, attr, val) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
+}
+function copyBtn(btn, ok, fn) {
+  $(btn).addEventListener('click', async () => {
+    const text = fn();
+    try { await navigator.clipboard.writeText(text); $(ok).textContent = '已複製'; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let done = false; try { done = document.execCommand('copy'); } catch (er) {}
+      ta.remove(); $(ok).textContent = done ? '已複製' : '瀏覽器擋下複製，請改用表格選取';
+    }
+    $(ok).hidden = false; setTimeout(() => { $(ok).hidden = true; }, 2500);
+  });
+}
+
+/* 日期：支援 YYYY-MM-DD、YYYY-MM、YYYY-Qn、YYYY-Hn、YYYY */
+const dy = (s) => {
+  let m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return +m[1] + (m[2] - 1) / 12 + (m[3] - 1) / 365;
+  if ((m = s.match(/^(\d{4})-(\d{2})$/))) return +m[1] + (m[2] - 0.5) / 12;
+  if ((m = s.match(/^(\d{4})-Q(\d)$/))) return +m[1] + (m[2] - 0.5) / 4;
+  if ((m = s.match(/^(\d{4})-H(\d)$/))) return +m[1] + (m[2] - 0.5) / 2;
+  return +s.slice(0, 4) + 0.5;
+};
+const dfmt = (s) => {
+  let m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return `${m[1]}/${m[2]}/${m[3]}`;
+  if ((m = s.match(/^(\d{4})-(\d{2})$/))) return `${m[1]}/${m[2]}`;
+  if ((m = s.match(/^(\d{4})-Q(\d)$/))) return `${m[1]} Q${m[2]}`;
+  if ((m = s.match(/^(\d{4})-H(\d)$/))) return `${m[1]} ${m[2] === '1' ? '上' : '下'}半年`;
+  return `${s} 年`;
+};
+const UNC = '<span class="unc-chip">待確定</span>';
+/* 核心故事線：data 頂層 story { t, why?, cats[] }；屬於 cats 的事件標「核心」 */
+const CORE = '<span class="core-chip">核心</span>';
+const isCore = (D, m) => !!(D.story && (D.story.cats || []).includes(m.cat));
+const storyHtml = (D) => D.story ? `<b>核心故事線：${D.story.t}</b>${D.story.why ? '。' + D.story.why : ''}（標「核心」的事件，按「核心故事」只看這條線）` : '';
+const srcLink = (o) => o.src ? `<a href="${o.src}" target="_blank" rel="noopener">${(o.unc || /^媒體報導/.test(o.note || '')) ? '媒體' : '來源'}</a>` : '';
+
+/* 從營收到淨利的拆解圖（HTML 長條） */
+function drawWaterfall(W, el) {
+  const R = W.rows[0].v; let run = 0; const rows = [];
+  const scale = 100 / (R * 1.03);
+  W.rows.forEach(r => {
+    let a, b;
+    if (r.t) { a = 0; b = r.v; run = r.v; } else { a = run; b = run + r.v; run = b; }
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    const color = r.t ? T('--s1') : (r.v < 0 ? T('--neg') : T('--pos-soft'));
+    const share = r.v / R * 100;
+    rows.push(`<div class="wf-row${r.t ? ' total' : ''}">
+      <span class="nm">${r.n}</span>
+      <span class="wf-track"><span class="wf-bar" style="left:${lo * scale}%;width:${Math.max((hi - lo) * scale, 0.4)}%;background:${color}"></span></span>
+      <span class="v">${r.t ? '' : (r.v > 0 ? '+' : '−')}${f1(Math.abs(r.v))}<em>${r.t ? '占營收 ' + share.toFixed(1) + '%' : (share > 0 ? '+' : '−') + Math.abs(share).toFixed(1) + '%'}</em></span>
+    </div>`);
+  });
+  $(el).innerHTML = rows.join('');
+}
+
+
+/* 小道瓊、小那指、大台指期貨 K 棒：解密、合成週 K／月 K、指標計算、首頁小卡、K 棒圖。
+   資料：data/futures/<代號>.enc.json（AES-256-GCM 加密；金鑰 = PBKDF2-SHA256(密碼, data/futures/key.json 的 salt)）
+   解鎖後把推導出的金鑰存在這台裝置的 localStorage，之後不用再輸入密碼；換密碼後解不開會自動要求重新輸入。
+   指標口徑（與台灣看盤軟體一致）：
+     MA N  = 最近 N 根收盤價的簡單平均（週 K 的 MA5 = 5 週）
+     扣抵值 = 下一根 K 棒產生時，MA N 會丟掉的那一根的收盤價 = 倒數第 N 根的收盤價
+     KD(9,3,3)：RSV = (收 − 9 根最低) ÷ (9 根最高 − 9 根最低) × 100；K = 前K×2/3 + RSV×1/3；D = 前D×2/3 + K×1/3；起始 K = D = 50 */
+const FUT = (() => {
+  const KEY_LS = 'erd-futures-key-v1';
+  const MAS = [5, 10, 20, 50, 100];
+  /* 商品清單（顯示順序）：新增商品只要加在這裡＋tools/futures_update.py 的 SYMBOLS；檔案還沒產生的商品會自動略過 */
+  const CODES = ['ym', 'nq', 'tx'];
+  const DP = { ym: 0, nq: 2, tx: 0 };
+  const MA_COLOR = (n) => ({ 5: '--s4', 10: '--s5', 20: '--s1', 50: '--s7', 100: '--s2' })[n];
+  const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const ub64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+               set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 私密視窗：只在這次有效 */ } },
+               del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  let memKey = null;
+  const cache = {};
+
+  async function getJSON(url) { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+  async function keyFromStore() {
+    if (memKey) return memKey;
+    const raw = ls.get(KEY_LS); if (!raw) return null;
+    memKey = await crypto.subtle.importKey('raw', b64(raw), 'AES-GCM', false, ['decrypt']);
+    return memKey;
+  }
+  async function unlock(base, password) {
+    const kp = await getJSON(base + 'key.json');
+    const pk = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(kp.salt), iterations: kp.iter }, pk, 256);
+    const key = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+    const meta = await getJSON(base + 'ym.enc.json');
+    await decrypt(meta, key);                         // 密碼錯會在這裡丟出錯誤
+    memKey = key; ls.set(KEY_LS, ub64(bits));
+    return true;
+  }
+  function lock() { memKey = null; ls.del(KEY_LS); Object.keys(cache).forEach(k => delete cache[k]); }
+  async function decrypt(file, key) {
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(file.iv) }, key, b64(file.ct));
+    const ds = new Blob([plain]).stream().pipeThrough(new DecompressionStream('deflate'));
+    return JSON.parse(await new Response(ds).text());
+  }
+  async function meta(base, code) { return getJSON(base + code + '.enc.json'); }
+  /* 讀取並解密；沒有金鑰回傳 null；金鑰錯（例如換了密碼）會清掉記住的金鑰並回傳 null */
+  async function load(base, code) {
+    if (cache[code]) return cache[code];
+    const key = await keyFromStore(); if (!key) return null;
+    const file = await meta(base, code);
+    try { cache[code] = await decrypt(file, key); } catch (e) { lock(); return null; }
+    return cache[code];
+  }
+
+  /* ---------- 資料整理 ---------- */
+  const toBars = (d) => d.bars.map(([t, o, h, l, c, v]) => ({ t, o, h, l, c, v }));  // v = null：來源沒有成交量
+  const monday = (t) => { const d = new Date(t + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  function aggregate(bars, p) {
+    if (p === 'D') return bars;
+    const key = p === 'W' ? (b) => monday(b.t) : (b) => b.t.slice(0, 7);
+    const out = []; let cur = null, k0 = null;
+    for (const b of bars) {
+      const k = key(b);
+      if (k !== k0) { cur = { t: b.t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, last: b.t }; out.push(cur); k0 = k; }
+      else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v = cur.v == null || b.v == null ? null : cur.v + b.v; cur.last = b.t; }
+    }
+    return out;
+  }
+  /* 最後一根週 K／月 K 是否已經收完（最後一天是星期五／當月最後一個平日）；假日造成的例外會標「可能」 */
+  function periodDone(last, p) {
+    if (p === 'D') return true;
+    const d = new Date(last + 'T00:00:00Z');
+    if (p === 'W') return d.getUTCDay() === 5;
+    const n = new Date(d); do { n.setUTCDate(n.getUTCDate() + 1); } while (n.getUTCDay() === 0 || n.getUTCDay() === 6);
+    return n.getUTCMonth() !== d.getUTCMonth();
+  }
+  function sma(cl, n) { const out = Array(cl.length).fill(null); let s = 0; for (let i = 0; i < cl.length; i++) { s += cl[i]; if (i >= n) s -= cl[i - n]; if (i >= n - 1) out[i] = s / n; } return out; }
+  function kd(bars, n = 9) {
+    const K = [], D = []; let k = 50, d = 50;
+    for (let i = 0; i < bars.length; i++) {
+      if (i < n - 1) { K.push(null); D.push(null); continue; }
+      let hi = -Infinity, lo = Infinity; for (let j = i - n + 1; j <= i; j++) { hi = Math.max(hi, bars[j].h); lo = Math.min(lo, bars[j].l); }
+      const rsv = hi === lo ? 50 : (bars[i].c - lo) / (hi - lo) * 100;
+      k = k * 2 / 3 + rsv / 3; d = d * 2 / 3 + k / 3; K.push(k); D.push(d);
+    }
+    return { K, D };
+  }
+  /* 扣抵：MA N 下一根會丟掉的那一根 = bars[len − N] */
+  function deduct(bars, n) { const i = bars.length - n; return i >= 0 ? { i, t: bars[i].t, c: bars[i].c } : null; }
+  function study(bars) {
+    const cl = bars.map(b => b.c), ma = {}, ded = {};
+    MAS.forEach(n => { ma[n] = sma(cl, n); ded[n] = deduct(bars, n); });
+    return { ma, ded, ...kd(bars) };
+  }
+  function summary(d) {
+    const bars = toBars(d), st = study(bars), i = bars.length - 1, b = bars[i], p = bars[i - 1];
+    return { d, bars, b, chg: p ? (b.c / p.c - 1) * 100 : null, ma20: st.ma[20][i], K: st.K[i], D: st.D[i], spark: bars.slice(-60).map(x => x.c) };
+  }
+
+  /* ---------- 顯示小工具 ---------- */
+  const fmt = (n, dp = 2) => n == null ? '—' : n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  const dp = (c) => c && typeof c === 'object' ? (c.dp ?? DP[c.code] ?? 2) : (DP[c] ?? 2);   // 傳資料物件時優先用它自己的 dp（個股 K 棒檔有 dp）
+  /* 價格軸小數位：最大價格 ≥ 1000 → 0 位；≥ 100 → 最多 1 位；其餘維持商品原本位數 */
+  const axisDp = (mx, q) => mx >= 1000 ? 0 : mx >= 100 ? Math.min(q, 1) : q;
+  /* 價格軸刻度：看「目前畫面上這一組刻度」的最大值（每次重畫都重算，縮放、切週期不會用到過期的位數）：≥ 100 → 整數刻度不帶小數，其餘維持商品原本位數；
+     但絕不把刻度四捨五入成別的數（1,502.5 不會顯示成 1,503；跨度大的月 K 對數刻度 0.25 不會變成 0），需要時逐個刻度補到商品原本位數（不到 1 元最多 4 位） */
+  const axisTicks = (vs, q) => { const mx = Math.max(0, ...vs.map(Math.abs)); return vs.map(v => {
+    let k = mx >= 100 ? 0 : q;
+    const cap = Math.abs(v) < 1 ? Math.max(q, 4) : q;   // 不到 1 元的刻度（跨度大的月 K 對數刻度）最多補到 4 位，不會變成 0.00
+    while (k < cap && Math.abs(v * 10 ** k - Math.round(v * 10 ** k)) > 1e-7 * Math.max(1, Math.abs(v * 10 ** k))) k++;
+    return fmt(v, k);
+  }); };
+  const minMove = (d) => d.kind === 'stock' ? (dp(d) ? 0.01 : 1) : (dp(d) ? 0.25 : 1);       // 個股用最小跳動 0.01；期貨維持原本的 0.25／1
+  const dstr = (t) => t.replace(/-/g, '/');
+  function fresh(lastDate) {
+    // 台北早上看到的應該是美國「前一個交易日」；超過 4 天沒新 K 棒（連假除外）就提醒
+    const days = Math.round((Date.now() - new Date(lastDate + 'T21:00:00Z')) / 864e5);
+    return days <= 4 ? { status: 'fresh', label: '最新', text: '資料到前一個交易日' } : { status: 'aging', label: `${days} 天未更新`, text: '每日更新可能失敗，請看 GitHub Actions' };
+  }
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const badge = (F) => `<span class="fresh fresh-${F.status}" title="${F.text}">${F.label}</span>`;
+  function spark(vals, color) {
+    const w = 240, h = 44, lo = Math.min(...vals), hi = Math.max(...vals), sx = w / (vals.length - 1), sy = (v) => h - 3 - (v - lo) / ((hi - lo) || 1) * (h - 6);
+    return `<svg class="fut-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${vals.map((v, i) => (i * sx).toFixed(1) + ',' + sy(v).toFixed(1)).join(' ')}"/></svg>`;
+  }
+
+  /* ---------- 解鎖表單（首頁與 K 棒頁共用） ---------- */
+  function lockForm(el, base, onOk) {
+    el.innerHTML = `<form class="fut-lock" autocomplete="on">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+      <span class="t">這一區只給本人看，請輸入密碼。這台裝置之後會自動解鎖。</span>
+      <input type="text" name="username" value="futures" autocomplete="username" hidden>
+      <input type="password" name="password" autocomplete="current-password" placeholder="密碼" aria-label="期貨區密碼" required>
+      <button type="submit" class="go">解鎖</button>
+      <span class="err" role="alert"></span></form>`;
+    const f = el.querySelector('form');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); const btn = f.querySelector('button'), err = f.querySelector('.err');
+      btn.disabled = true; err.textContent = '解鎖中…';
+      try { await unlock(base, f.password.value); err.textContent = ''; onOk(); }
+      catch (x) { err.textContent = x && x.name === 'OperationError' ? '密碼不對，請再試一次。' : '讀不到資料（' + (x.message || x) + '）'; }
+      finally { btn.disabled = false; }
+    });
+  }
+
+  /* ---------- 水平線（仿 TradingView）：按「水平線」再點圖放線；拖曳移動；點一下選取可換顏色、虛實、備註、刪除 ----------
+     記錄方式：存在這台裝置瀏覽器的 localStorage（erd-futures-lines-v1），依商品分開（YM、NQ 各一組），
+     日 K／週 K／月 K、首頁與 K 棒頁共用同一組線；重新整理或關掉瀏覽器後還在。換裝置不會跟著走。 */
+  const LINES_LS = 'erd-futures-lines-v1';
+  const LINE_COLORS = ['--s1', '--s2', '--s3', '--s4', '--s5', '--s7', '--ink-2'];
+  const Lines = (() => {
+    let all = null; const subs = new Set();
+    const read = () => { if (!all) { try { all = JSON.parse(ls.get(LINES_LS) || '{}') || {}; } catch (e) { all = {}; } } return all; };
+    const get = (code) => (read()[code] || []).slice();
+    const emit = (code) => subs.forEach(f => f(code));
+    function save(code, arr) { read()[code] = arr; ls.set(LINES_LS, JSON.stringify(all)); emit(code); }
+    const add = (code, L) => { L.id = L.id || Date.now().toString(36) + Math.random().toString(36).slice(2, 6); save(code, get(code).concat(L)); return L.id; };
+    const patch = (code, id, ch) => save(code, get(code).map(L => L.id === id ? { ...L, ...ch } : L));
+    const del = (code, id) => save(code, get(code).filter(L => L.id !== id));
+    window.addEventListener('storage', (e) => { if (e.key === LINES_LS) { all = null; emit(null); } });   // 另一個分頁改了線
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { all = null; emit(null); } });       // 按「上一頁」回來時重讀一次
+    return { get, save, add, patch, del, on: (f) => { subs.add(f); return () => subs.delete(f); } };
+  })();
+  /* 「水平線」工具按鈕：全頁共用一個狀態，按下後下一次點圖就放線 */
+  const tool = { armed: false, subs: new Set() };
+  function arm(v) { tool.armed = v; tool.subs.forEach(f => f(v)); }
+  const TOOL_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h13"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></svg>';
+  const toolBtn = () => `<div class="seg" role="group" aria-label="畫線"><button type="button" class="fut-tool" aria-pressed="false" title="水平線（快速鍵 Alt+H：在游標位置放線）">${TOOL_SVG}水平線</button>${typeof ALERTS !== 'undefined' ? ALERTS.btn() : ''}</div>`;   // 到價提醒（assets/alerts.js）的「🔔 提醒」按鈕跟水平線並排
+  function wireTool(root) {
+    const sync = (v) => root.querySelectorAll('.fut-tool').forEach(b => { b.setAttribute('aria-pressed', String(v)); b.lastChild.textContent = v ? '點圖放線…' : '水平線'; });
+    tool.subs.add(sync); sync(tool.armed);
+    root.addEventListener('click', (e) => { if (e.target.closest('.fut-tool')) arm(!tool.armed); });
+    if (typeof ALERTS !== 'undefined') {   // 到價提醒：頁面上寫死的水平線按鈕旁補上「🔔 提醒」，並接上它的點擊與互斥
+      root.querySelectorAll('.seg > .fut-tool').forEach(b => { if (!b.parentElement.querySelector('.al-tool')) b.insertAdjacentHTML('afterend', ALERTS.btn()); });
+      ALERTS.wire(root);
+    }
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tool.armed) arm(false); });
+
+  function attachLines(chart, candle, box, d, q, rdOnly) {   // rdOnly：唯讀（總覽牆的小圖）：只畫線，不放工具列、不聽滑鼠與鍵盤
+    if (box._linesOff) box._linesOff();
+    const code = d.code, step = minMove(d), snap = (p) => Math.round(p / step) * step;
+    const pls = new Map();               // 線的 id → 圖上的 price line
+    candle._isLine = (v) => { for (const pl of pls.values()) if (Math.abs(pl.options().price - v) < 1e-9) return true; return false; };   // 價格軸上水平線的標籤用原本位數（chartInto 的 slim 格式看這個）
+    let sel = null, hover = null, drag = null, lastY = null, raf = 0;
+    const col = (L) => T(L.c || '--s1');
+    const opt = (L) => { const on = L.id === sel || L.id === hover; return { price: L.p, color: col(L), lineWidth: on ? 2 : 1, lineStyle: L.s || 0, axisLabelVisible: true, axisLabelColor: col(L), axisLabelTextColor: '#ffffff', title: L.n || '' }; };
+    function sync() {
+      const now = Lines.get(code), ids = new Set(now.map(L => L.id));
+      pls.forEach((pl, id) => { if (!ids.has(id)) { candle.removePriceLine(pl); pls.delete(id); } });
+      now.forEach(L => { if (drag && drag.id === L.id) return; pls.has(L.id) ? pls.get(L.id).applyOptions(opt(L)) : pls.set(L.id, candle.createPriceLine(opt(L))); });
+      if (sel && !ids.has(sel)) sel = null;
+      bar();
+    }
+    if (rdOnly) {
+      const off = Lines.on((c) => { if (c == null || c === code) sync(); });
+      box._linesOff = () => { off(); box._linesOff = null; };
+      sync(); return;
+    }
+    /* 選取時浮出的小工具列 */
+    const tb = document.createElement('div'); tb.className = 'fut-ltb'; tb.hidden = true; box.appendChild(tb);
+    function bar() {
+      if (rdOnly) return;
+      const L = sel && Lines.get(code).find(x => x.id === sel);
+      if (!L) { tb.hidden = true; return; }
+      tb.innerHTML = LINE_COLORS.map(c => `<button type="button" class="sw" data-c="${c}" style="background:${T(c)}" aria-label="顏色" aria-pressed="${(L.c || '--s1') === c}"></button>`).join('') +
+        `<button type="button" class="tx" data-s="1" title="實線／虛線">${L.s ? '虛線' : '實線'}</button>` +
+        `<button type="button" class="tx" data-n="1" title="在線上寫備註">${L.n ? '改備註' : '備註'}</button>` +
+        `<button type="button" class="tx del" data-del="1" title="刪除（Delete 鍵）">刪除</button>`;
+      tb.hidden = false; place();
+    }
+    function place() {
+      const L = sel && Lines.get(code).find(x => x.id === sel); if (!L) return;
+      const y = candle.priceToCoordinate(drag && drag.id === sel ? drag.p : L.p), h = chart.panes()[0].getHeight();
+      if (y == null || y < 0 || y > h) tb.style.visibility = 'hidden';
+      else { tb.style.visibility = ''; tb.style.top = Math.max(2, Math.min(h - tb.offsetHeight - 2, y - tb.offsetHeight - 8)) + 'px'; }
+    }
+    /* 工具列跟著線走：只在圖表真的動了（平移、縮放、拖線、視窗大小改變）才重算位置，一個畫面最多算一次；沒選線時完全不做事 */
+    const follow = () => { if (!sel || raf) return; raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+    chart.timeScale().subscribeVisibleLogicalRangeChange(follow);
+    box.addEventListener('wheel', follow, { passive: true });
+    const ro = new ResizeObserver(follow); ro.observe(box);
+    tb.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || !sel) return; const L = Lines.get(code).find(x => x.id === sel);
+      if (b.dataset.c) Lines.patch(code, sel, { c: b.dataset.c });
+      else if (b.dataset.s) Lines.patch(code, sel, { s: L.s ? 0 : 2 });
+      else if (b.dataset.n) { const n = prompt(`備註（顯示在 ${fmt(L.p, q)} 這條線上，留空 = 不顯示）`, L.n || ''); if (n != null) Lines.patch(code, sel, { n: n.trim().slice(0, 40) }); }
+      else if (b.dataset.del) { const id = sel; sel = null; Lines.del(code, id); }
+    });
+    /* 滑鼠／手指位置 → 是哪一條線 */
+    const rel = (e) => { const r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const inMain = (pt) => pt.y >= 0 && pt.y <= chart.panes()[0].getHeight();
+    function hit(pt, touch) {
+      if (!inMain(pt)) return null; let best = null, bd = touch ? 14 : 6;
+      Lines.get(code).forEach(L => { const y = candle.priceToCoordinate(L.p); if (y != null && Math.abs(y - pt.y) <= bd) { bd = Math.abs(y - pt.y); best = L; } });
+      return best;
+    }
+    const setHover = (id) => { if (id === hover) return; hover = id; box.classList.toggle('fut-onl', !!id); sync(); };
+    const onDown = (e) => {
+      if (e.button > 0 || tb.contains(e.target)) return;
+      const pt = rel(e), touch = e.pointerType === 'touch';
+      if (tool.armed && inMain(pt)) {                               // 放一條新線
+        const p = candle.coordinateToPrice(pt.y); if (p == null) return;
+        e.stopPropagation(); e.preventDefault(); arm(false);
+        sel = Lines.add(code, { p: snap(p), c: '--s1', s: 0, n: '' });
+        return;
+      }
+      const L = hit(pt, touch);
+      if (!L) { if (sel) { sel = null; sync(); } return; }
+      e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault();   // 不讓圖表跟著平移；也不讓同一個容器上的鈴鐺線（alerts.js）再處理這一下
+      drag = { id: L.id, p: L.p, y0: pt.y, moved: false, pid: e.pointerId }; box.setPointerCapture(e.pointerId);
+      sel = L.id; sync();
+    };
+    const onMove = (e) => {
+      const pt = rel(e); lastY = inMain(pt) ? pt.y : null;
+      if (e.buttons) follow();
+      if (!drag) { if (e.pointerType !== 'touch') setHover(tool.armed ? null : (hit(pt) || {}).id || null); return; }
+      if (!drag.moved && Math.abs(pt.y - drag.y0) < 3) return;
+      const p = candle.coordinateToPrice(Math.max(0, Math.min(chart.panes()[0].getHeight(), pt.y))); if (p == null) return;
+      drag.moved = true; drag.p = snap(p);
+      const L = Lines.get(code).find(x => x.id === drag.id); pls.get(drag.id).applyOptions(opt({ ...L, p: drag.p }));
+      e.stopPropagation();
+    };
+    const onUp = (e) => {
+      if (!drag) return; const g = drag; drag = null;
+      try { box.releasePointerCapture(g.pid); } catch (x) { }
+      if (g.moved) Lines.patch(code, g.id, { p: g.p }); else sync();
+    };
+    const onLeave = () => { lastY = null; if (!drag) setHover(null); };
+    /* 圖表套件自己也聽 mousedown／touchstart，拖線時要一起擋住 */
+    const swallow = (e) => { if (drag || (tool.armed && e.type !== 'touchmove')) { e.stopPropagation(); if (e.cancelable && e.type === 'touchmove') e.preventDefault(); } };
+    const onKey = (e) => {
+      if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return;
+      if (sel && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); const id = sel; sel = null; Lines.del(code, id); }
+      else if (sel && e.key === 'Escape') { sel = null; sync(); }
+      else if (e.altKey && (e.key === 'h' || e.key === 'H' || e.code === 'KeyH') && lastY != null) {   // TradingView 的 Alt+H
+        const p = candle.coordinateToPrice(lastY); if (p != null) { e.preventDefault(); sel = Lines.add(code, { p: snap(p), c: '--s1', s: 0, n: '' }); }
+      }
+    };
+    const onArm = (v) => box.classList.toggle('fut-drawing', v);
+    box.addEventListener('pointerdown', onDown, true); box.addEventListener('pointermove', onMove, true);
+    box.addEventListener('pointerup', onUp, true); box.addEventListener('pointercancel', onUp, true); box.addEventListener('pointerleave', onLeave);
+    ['mousedown', 'touchstart', 'touchmove'].forEach(t => box.addEventListener(t, swallow, { capture: true, passive: false }));
+    document.addEventListener('keydown', onKey); tool.subs.add(onArm); onArm(tool.armed);
+    const offLines = Lines.on((c) => { if (c == null || c === code) sync(); });
+    box._linesOff = () => {
+      box.removeEventListener('pointerdown', onDown, true); box.removeEventListener('pointermove', onMove, true);
+      box.removeEventListener('pointerup', onUp, true); box.removeEventListener('pointercancel', onUp, true); box.removeEventListener('pointerleave', onLeave);
+      ['mousedown', 'touchstart', 'touchmove'].forEach(t => box.removeEventListener(t, swallow, { capture: true }));
+      document.removeEventListener('keydown', onKey); tool.subs.delete(onArm); offLines(); cancelAnimationFrame(raf); ro.disconnect(); box.removeEventListener('wheel', follow); tb.remove();
+      box.classList.remove('fut-drawing', 'fut-onl'); box._linesOff = null;
+    };
+    sync();
+  }
+
+  /* K 棒頁：圖下方的「我的水平線」清單（價格、離最新收盤多遠、備註、刪除） */
+  function linesList(el, d) {
+    const q = dp(d), last = d.bars[d.bars.length - 1][4];
+    const L = Lines.get(d.code).sort((a, b) => b.p - a.p);
+    if (!L.length) { el.innerHTML = `<p class="fut-note">還沒有水平線。按上面的「水平線」，再點圖上想要的價位；畫好的線會記在這台裝置，下次打開還在。</p>`; return; }
+    el.innerHTML = `<div class="fut-lines-head"><b>${d.name}的水平線（${L.length} 條）</b><button type="button" class="tx" data-clear="1">全部刪除</button></div><table class="fut-lines-tbl"><thead><tr><th>價位</th><th>離最新收盤 ${fmt(last, q)}</th><th class="txt">備註</th><th></th></tr></thead><tbody>` +
+      L.map(x => { const g = (x.p / last - 1) * 100; return `<tr><td><i class="dot" style="background:${T(x.c || '--s1')}"></i>${fmt(x.p, q)}</td><td class="${g >= 0 ? 'kup' : 'kdn'}">${g >= 0 ? '高 ' : '低 '}${fmt(Math.abs(x.p - last), q)}（${sp(g, 2)}）</td><td class="txt">${esc(x.n || '')}</td><td><button type="button" class="tx" data-del="${x.id}">刪除</button></td></tr>`; }).join('') + '</tbody></table>';
+    el.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.del) Lines.del(d.code, b.dataset.del);
+      else if (b.dataset.clear && confirm(`確定刪除 ${d.name} 的全部 ${L.length} 條水平線？`)) Lines.save(d.code, []);
+    };
+  }
+
+  /* ---------- 畫一張 K 棒圖（首頁與 K 棒頁共用）：K 棒＋均線，選用成交量，最下方 KD ---------- */
+  function chartInto(box, d, bars, S, o) {
+    const LW = window.LightweightCharts, q = dp(d);
+      const ink = T('--ink-2'), grid = T('--grid'), up = T('--kup'), dn = T('--kdn');
+      const chart = LW.createChart(box, {
+        autoSize: true,
+        layout: { background: { color: 'transparent' }, textColor: T('--tick'), fontFamily: 'IBM Plex Mono, Noto Sans TC, monospace', fontSize: o.fs || 12, attributionLogo: true, panes: { separatorColor: T('--line'), enableResize: false } },
+        grid: { vertLines: { color: grid }, horzLines: { color: grid } },
+        rightPriceScale: o.slim ? { borderColor: T('--axis'), minimumWidth: 0 } : { borderColor: T('--axis') }, timeScale: { borderColor: T('--axis'), rightOffset: 4, minBarSpacing: 0.5 },
+        crosshair: { mode: 0 }, localization: { locale: 'zh-TW', timeFormatter: (t) => {
+          /* 十字線底下的日期：日 K = 2026/10/30（五），週 K = 該週第一個交易日起，月 K = 2026/10 */
+          const ds = typeof t === 'string' ? t : `${t.year}-${String(t.month).padStart(2, '0')}-${String(t.day).padStart(2, '0')}`;
+          if (o.p === 'M') return ds.slice(0, 7).replace('-', '/');
+          const wd = '日一二三四五六'[new Date(ds + 'T00:00:00Z').getUTCDay()];
+          return dstr(ds) + (o.p === 'W' ? ' 起的一週' : `（${wd}）`);
+        } },
+      });
+      const toT = (b) => b.t;
+      /* slim（看盤頁）：價格軸刻度、最新價與十字線標籤去掉不必要的小數，依「那個數值本身」的大小決定（不用建圖當下的最高價，縮放／捲到低價區也不會錯）；
+         水平線的價位標籤維持商品原本位數；資料、圖例、水平線的價位精度不變（minMove 不動）。首頁期貨區不傳 slim，完全不變 */
+      const pxFmt = o.slim ? (v) => fmt(v, candle._isLine && candle._isLine(v) ? q : axisDp(Math.abs(v), q)) : (v) => fmt(v, q);
+      const candle = chart.addSeries(LW.CandlestickSeries, { upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceLineVisible: false, priceFormat: Object.assign({ type: 'custom', formatter: pxFmt, minMove: minMove(d) }, o.slim ? { tickmarksFormatter: (vs) => axisTicks(vs, q) } : {}) }, 0);
+      candle.priceScale().applyOptions({ mode: o.p === 'M' ? 1 : 0 });   // 月 K 用對數刻度，20 年漲幅才看得清楚
+      candle.setData(bars.map(b => ({ time: toT(b), open: b.o, high: b.h, low: b.l, close: b.c })));
+      const maSeries = {};
+      MAS.forEach(n => { if (!o.mas.has(n)) return; const s = chart.addSeries(LW.LineSeries, { color: T(MA_COLOR(n)), lineWidth: 2, priceFormat: { type: 'custom', formatter: (v) => fmt(v, q) }, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, 0);
+        s.setData(bars.map((b, i) => S.ma[n][i] == null ? { time: toT(b) } : { time: toT(b), value: S.ma[n][i] })); maSeries[n] = s; });
+      /* 扣抵三角（K 棒下方，顏色 = 均線顏色）＋ 推算換月日（只在日 K） */
+      const mk = [];
+      if (o.marks) MAS.forEach(n => { const x = S.ded[n]; if (x && o.mas.has(n)) mk.push({ time: x.t, position: 'belowBar', shape: 'arrowUp', color: T(MA_COLOR(n)), text: '扣' + n }); });
+      const have = new Set(bars.map(b => b.t));
+      if (o.marks && o.p === 'D') (d.rolls || []).forEach(r => { if (have.has(r.date)) mk.push({ time: r.date, position: 'aboveBar', shape: 'circle', color: T('--muted'), text: '換月', size: 0.6 }); });
+      mk.sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
+      LW.createSeriesMarkers(candle, mk);
+      let pane = 1;
+      if (o.vol) {
+        const vs = chart.addSeries(LW.HistogramSeries, { priceFormat: { type: 'volume' }, priceLineVisible: false, lastValueVisible: false }, pane++);
+        vs.setData(bars.map(b => b.v == null ? { time: toT(b) } : { time: toT(b), value: b.v, color: tint(b.c >= b.o ? up : dn, 0.55) }));
+      }
+      const kd = o.kd !== false;   // kd:false（總覽牆的小圖）不畫 KD 窗格
+      const kdPane = pane;
+      let kS = null, dS = null;
+      if (kd) {
+      kS = chart.addSeries(LW.LineSeries, { color: T('--s1'), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, priceFormat: { type: 'price', precision: 1, minMove: 0.1 } }, kdPane);
+      dS = chart.addSeries(LW.LineSeries, { color: T('--s2'), lineWidth: 2, priceLineVisible: false, lastValueVisible: true, priceFormat: { type: 'price', precision: 1, minMove: 0.1 } }, kdPane);
+      kS.setData(bars.map((b, i) => S.K[i] == null ? { time: toT(b) } : { time: toT(b), value: S.K[i] }));
+      dS.setData(bars.map((b, i) => S.D[i] == null ? { time: toT(b) } : { time: toT(b), value: S.D[i] }));
+      [20, 80].forEach(v => kS.createPriceLine({ price: v, color: T('--axis'), lineWidth: 1, lineStyle: 2, axisLabelVisible: false }));
+      }
+      const panes = chart.panes();
+      if (kd) { panes[0].setStretchFactor(o.vol ? 0.64 : 0.74); if (o.vol) panes[1].setStretchFactor(0.11); panes[kdPane].setStretchFactor(0.25); }
+      const n = bars.length, show = o.show || { D: 160, W: 150, M: 160 }[o.p];
+      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - show), to: n + 3 });
+      /* 首頁小圖：滑鼠滾輪／雙指縮放、按住拖曳平移；手機上下滑動仍是捲動頁面 */
+      if (o.compact) chart.applyOptions({ handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: false, vertTouchDrag: false }, handleScale: { mouseWheel: true, pinch: true, axisPressedMouseMove: false, axisDoubleClickReset: true }, crosshair: { mode: 0, horzLine: { visible: false, labelVisible: false }, vertLine: { labelVisible: true } } });
+      attachLines(chart, candle, box, d, q, !!o.readonly);
+      if (typeof ALERTS !== 'undefined') ALERTS.attach(chart, candle, box, d, q, !!o.readonly);   // 到價提醒的鈴鐺線（沒載入 alerts.js 的頁面不受影響）
+      return chart;
+  }
+
+  /* ---------- 首頁：指數期貨區（可收合）：兩張 K 棒圖（K 棒、均線、KD），數值與扣抵在 K 棒頁 ---------- */
+  const OPEN_LS = 'erd-futures-open';
+  async function home(sec, base, link) {
+    const el = sec.querySelector('#futHome'), tg = sec.querySelector('#futToggle');
+    let st = { p: 'D' }, charts = [], ready = false;
+    const isOpen = () => ls.get(OPEN_LS) !== '0';
+    const setOpen = (v) => { ls.set(OPEN_LS, v ? '1' : '0'); tg.setAttribute('aria-expanded', String(v)); tg.innerHTML = v ? '收合 <span aria-hidden="true">▴</span>' : '展開 <span aria-hidden="true">▾</span>'; el.hidden = !v; if (v && !ready) render(); };
+    tg.addEventListener('click', () => setOpen(!isOpen()));
+    wireTool(el);
+    async function render() {
+      ready = true;
+      let metas, codes;
+      try {
+        const got = await Promise.allSettled(CODES.map(c => meta(base, c)));
+        codes = CODES.filter((c, i) => got[i].status === 'fulfilled'); metas = got.filter(g => g.status === 'fulfilled').map(g => g.value);
+        if (!codes.length) throw new Error('no data');
+      } catch (e) { el.innerHTML = `<p class="fut-note">目前讀不到期貨資料（第一次資料還在產生，或這裡不是網站版）。請到 <a href="${link}" target="_blank" rel="noopener">網站的 K 棒頁</a> 查看。</p>`; return; }
+      const datas = await Promise.all(codes.map(c => load(base, c)));
+      if (datas.some(d => !d)) {
+        el.innerHTML = `<div class="fut-lockbox"></div><p class="fut-note">${metas.map(m => `${m.name}期貨資料截至 ${dstr(m.lastDate)}`).join('；')}，解鎖後顯示。</p>`;
+        lockForm(el.querySelector('.fut-lockbox'), base, () => { ready = false; render(); });
+        return;
+      }
+      const legend = MAS.map(n => `<span><i style="background:${T(MA_COLOR(n))}"></i>MA${n}</span>`).join('') + `<span><i style="background:${T('--s1')}"></i>K</span><span><i style="background:${T('--s2')}"></i>D</span>`;
+      el.innerHTML = `<div class="fut-ctrl"><div class="seg" role="group" aria-label="週期">${['D', 'W', 'M'].map(p => `<button type="button" data-p="${p}" aria-pressed="${p === st.p}">${{ D: '日K', W: '週K', M: '月K' }[p]}</button>`).join('')}</div><div class="fut-leg">${legend}</div>${toolBtn()}<span class="fut-hint">滑鼠滾輪縮放、按住拖曳左右移動；畫好的水平線可拖曳，點一下可改顏色或刪除</span></div>
+        <div class="fut-cards">${datas.map(d => `<article class="co fut-co${d.market === 'TW' ? ' fut-wide' : ''}" data-code="${d.code}">
+          <div class="co-top"><h2>${d.name}期貨<span class="code">${d.exchange} · 連續近月${d.market === 'TW' ? ' · 日盤' : ''}</span></h2>${badge(fresh(d.lastDate))}</div>
+          <div class="fut-px"></div>
+          <div class="fut-mini"></div>
+          <div class="foot"><span>資料截至 ${dstr(d.lastDate)}</span><a class="go" href="${link}?s=${d.code}">看數值與扣抵 →</a></div>
+        </article>`).join('')}</div>`;
+      el.querySelector('.fut-ctrl').addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (!b) return; st.p = b.dataset.p; el.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === st.p))); draw(datas); });
+      draw(datas);
+    }
+    function draw(datas) {
+      charts.forEach(c => c.remove()); charts = [];
+      datas.forEach(d => {
+        const card = el.querySelector(`[data-code="${d.code}"]`), bars = aggregate(toBars(d), st.p), S = study(bars), b = bars[bars.length - 1], pv = bars[bars.length - 2];
+        const ch = pv ? (b.c / pv.c - 1) * 100 : null, up = ch >= 0, unit = { D: '日', W: '週', M: '月' }[st.p];
+        card.querySelector('.fut-px').innerHTML = `<b>${fmt(b.c, dp(d.code))}</b><span class="${up ? 'kup' : 'kdn'}">${ch == null ? '' : (up ? '▲' : '▼') + ' ' + sp(ch, 2)}</span><small>較上一${unit}</small>`;
+        charts.push(chartInto(card.querySelector('.fut-mini'), d, bars, S, { p: st.p, mas: new Set(MAS), vol: false, marks: false, show: { D: 120, W: 104, M: 120 }[st.p], compact: true }));
+      });
+    }
+    const redraw = () => { if (ready && charts.length) draw(CODES.filter(c => cache[c]).map(c => cache[c])); };
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    setOpen(isOpen());
+  }
+
+  /* 大台指的來源說明（期交所官方資料，沒有第二來源） */
+  const pendList = (d) => d.pending && d.pending.length ? `<li><details><summary class="pend">待確認：${d.pending.length} 天的 K 棒沒有採用（點開看日期與原因）</summary><ul>${d.pending.map(p => `<li>${p.date ? dstr(p.date) + '：' : ''}${esc(p.reason)}</li>`).join('')}</ul></details></li>` : '';
+  function srcTW(d) {
+    return `<li>價格：<a href="${d.source.url}" target="_blank" rel="noopener">${esc(d.source.n)}</a>，和美國期貨同一班自動抓（台北早上，沒抓到會自動重試；這次抓取：${esc(d.fetchedAt.replace('T', ' ').slice(0, 16))} UTC）。延遲資料，只供研究，不能拿來下單。</li>` +
+      `<li>只用日盤（一般交易時段 08:45–13:45）的開高低收與成交量，不含夜盤（盤後交易時段 15:00–05:00）。收盤價是期交所公布的收盤價，不是結算價。</li>` +
+      `<li>近月：每天取最早到期的單一月份合約（不含價差、週契約）。圖上「換月」圓點是近月合約實際換成下一個月份的第一天（到期日是每月第三個星期三）。連續合約沒有做價格調整，換月時會有跳空。</li>` +
+      `<li>交叉核對：期交所是官方交易所資料，目前沒有第二個免費來源可以自動比對。</li>` +
+      `<li>週 K、月 K 由日 K 合成；MA 為收盤價簡單平均，KD 為 (9,3,3) 台灣算法，扣抵值為下一根會被扣掉的那根收盤價。</li>` + pendList(d);
+  }
+
+  /* TradingView 補充的 K 棒（Yahoo 沒有的早期歷史與缺漏日） */
+  function tvLine(d) {
+    const x = d.extra; if (!x) return '';
+    if (x.rejected) return '';
+    return `<li>補充來源：<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.n)}</a> 補了 ${x.prepended + x.filled} 根 K 棒` +
+      (x.prepended ? `（Yahoo 第一天之前的 ${x.prepended} 根，從 ${dstr(x.dates[0])} 起` : '（') + (x.filled ? `${x.prepended ? '；' : ''}中間缺漏或不合理的 ${x.filled} 天` : '') + `）。` +
+      `採用前先比對兩邊都有的 ${x.overlap} 天收盤價，差距中位數 ${x.medianDiffPct}%；缺漏日前後各 3 天也要一致才補。其餘日子都是 Yahoo。</li>`;
+  }
+  /* 美國期貨（YM／NQ）的來源說明；原本直接寫在 page() 裡，抽成函式讓看盤頁（assets/kbar.js）共用，文字與行為沒有改 */
+  function srcUS(d) {
+    const cr = d.cross || {}, cme = (d.cme || []).filter(x => x.ok != null);
+    const checked = cr.ok || cme.length;
+    return `<li>價格：<a href="${d.source.url}" target="_blank" rel="noopener">${esc(d.source.n)}</a>，美國收盤後自動抓（台北早上，沒抓到會自動重試；這次抓取：${esc(d.fetchedAt.replace('T', ' ').slice(0, 16))} UTC）。延遲資料，只供研究，不能拿來下單。</li>` +
+        `<li>交叉核對：` + (cr.ok ? `<a href="${d.check.url}" target="_blank" rel="noopener">${esc(d.check.n)}</a> 收盤價比對 ${cr.compared} 天，差超過 0.1% 的有 ${cr.mismatch} 天（其中 ${cr.mismatchInRollWindow} 天在換月期間），最大差 ${cr.maxDiffPct}%。` : '') +
+        (cme.length ? `CME 官方結算價比對最近 ${cme.length} 天，${cme.filter(x => x.ok).length} 天一致（差 ≤ 0.1%）。` : '') +
+        (checked ? '' : `<span class="pend">待確認：這次兩個核對來源（Stooq、CME 官網）都擋住自動抓取，價格只有 Yahoo 單一來源。</span>`) + `</li>` +
+        tvLine(d) +
+        `<li>收盤價：用 Yahoo 的日收盤價。它是否等於 CME 官方結算價：待確認。成交量顯示空白的日子是來源沒有提供成交量。</li>` +
+        `<li>換月：圖上「換月」圓點是依 CME 慣例（到期日前 8 天）推算的日期，不是來源公布的日期。連續合約沒有做價格調整，換月時會有小跳空。</li>` +
+        `<li>週 K、月 K 由日 K 合成；MA 為收盤價簡單平均，KD 為 (9,3,3) 台灣算法，扣抵值為下一根會被扣掉的那根收盤價。</li>` +
+        pendList(d);
+  }
+  const srcFut = (d) => d.market === 'TW' ? srcTW(d) : srcUS(d);
+
+  /* ---------- K 棒頁 ---------- */
+  function page(root, base) {
+    const q = new URLSearchParams(location.search);
+    const st = { code: CODES.includes(q.get('s')) ? q.get('s') : 'ym', p: { D: 'D', W: 'W', M: 'M' }[q.get('p')] || 'D', mas: new Set(MAS), vol: true };
+    const $r = (s) => root.querySelector(s);
+    let chart = null;
+    async function go() {
+      const d = await load(base, st.code);
+      if (!d) { $r('#futBody').hidden = true; $r('#futLock').hidden = false; lockForm($r('#futLock'), base, go); return; }
+      $r('#futLock').hidden = true; $r('#futBody').hidden = false;
+      history.replaceState(null, '', `?s=${st.code}&p=${st.p}`);
+      draw(d);
+    }
+    function sync() {
+      root.querySelectorAll('[data-code]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.code === st.code)));
+      root.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === st.p)));
+      root.querySelectorAll('[data-ma]').forEach(b => b.setAttribute('aria-pressed', String(st.mas.has(+b.dataset.ma))));
+      $r('#futVol').setAttribute('aria-pressed', String(st.vol));
+    }
+    function draw(d) {
+      sync();
+      const LW = window.LightweightCharts, bars = aggregate(toBars(d), st.p), S = study(bars), q = dp(d.code);
+      const done = periodDone(bars[bars.length - 1].last || bars[bars.length - 1].t, st.p);
+      const pName = { D: '日 K', W: '週 K', M: '月 K' }[st.p];
+      $r('#futTitle').textContent = `${d.name}期貨 ${pName}`;
+      $r('#futSub').textContent = `${d.exchange} 連續近月合約（未調整${d.session ? '，' + d.session : ''}）· 資料 ${dstr(d.firstDate)} – ${dstr(d.lastDate)}` + (done ? '' : `· 最後一根${pName.replace(' K', '')}尚未收完，只算到 ${dstr(d.lastDate)}`);
+      if (chart) { chart.remove(); chart = null; }
+      chart = chartInto($r('#futChart'), d, bars, S, { p: st.p, mas: st.mas, vol: st.vol, marks: true });
+      linesList($r('#futLines'), d);
+      const n = bars.length;
+      /* 十字游標所在那一根的數值 */
+      const idx = Object.fromEntries(bars.map((b, i) => [b.t, i]));
+      const leg = (i) => {
+        const b = bars[i], p = bars[i - 1], ch = p ? (b.c / p.c - 1) * 100 : null;
+        $r('#futLeg').innerHTML = `<span class="d">${dstr(b.t)}${st.p !== 'D' && b.last && b.last !== b.t ? '–' + dstr(b.last).slice(5) : ''}</span>` +
+          `<span>開 <b>${fmt(b.o, q)}</b></span><span>高 <b>${fmt(b.h, q)}</b></span><span>低 <b>${fmt(b.l, q)}</b></span><span>收 <b class="${ch >= 0 ? 'kup' : 'kdn'}">${fmt(b.c, q)}</b> ${ch == null ? '' : sp(ch, 2)}</span>` +
+          MAS.filter(n => st.mas.has(n)).map(n => `<span><i style="background:${T(MA_COLOR(n))}"></i>MA${n} ${fmt(S.ma[n][i], q)}</span>`).join('') +
+          `<span><i style="background:${T('--s1')}"></i>K ${fmt(S.K[i], 1)}</span><span><i style="background:${T('--s2')}"></i>D ${fmt(S.D[i], 1)}</span>`;
+      };
+      leg(n - 1);
+      chart.subscribeCrosshairMove(p => { const i = p && p.time != null ? idx[typeof p.time === 'string' ? p.time : `${p.time.year}-${String(p.time.month).padStart(2, '0')}-${String(p.time.day).padStart(2, '0')}`] : null; leg(i == null ? n - 1 : i); });
+      /* 均線與扣抵表 */
+      const last = bars[n - 1];
+      $r('#futMaTbl').innerHTML = `<thead><tr><th>均線</th><th>目前</th><th>扣抵值</th><th>扣抵那一根</th><th>最新收盤 − 扣抵值</th><th class="txt">若下一根收盤跟最新收盤一樣</th></tr></thead><tbody>` +
+        MAS.map(n => { const x = S.ded[n], m = S.ma[n][bars.length - 1]; if (!x || m == null) return `<tr><td><i class="dot" style="background:${T(MA_COLOR(n))}"></i>MA${n}</td><td colspan="5" class="txt">資料不足 ${n} 根</td></tr>`;
+          const diff = last.c - x.c, nx = m + diff / n;
+          return `<tr><td><i class="dot" style="background:${T(MA_COLOR(n))}"></i>MA${n}</td><td>${fmt(m, q)}</td><td>${fmt(x.c, q)}</td><td>${dstr(x.t)}</td><td class="${diff >= 0 ? 'kup' : 'kdn'}">${diff >= 0 ? '+' : '−'}${fmt(Math.abs(diff), q)}</td><td class="txt">${diff > 0 ? '均線上揚' : diff < 0 ? '均線下彎' : '均線持平'}，變成 ${fmt(nx, q)}</td></tr>`; }).join('') + '</tbody>';
+      /* 來源與待確認 */
+      $r('#futSrc').innerHTML = srcFut(d);
+    }
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || !b.closest('.fut-ctrl')) return;
+      if (b.dataset.code) st.code = b.dataset.code; else if (b.dataset.p) st.p = b.dataset.p;
+      else if (b.dataset.ma) { const n = +b.dataset.ma; st.mas.has(n) ? st.mas.delete(n) : st.mas.add(n); }
+      else if (b.id === 'futVol') st.vol = !st.vol;
+      else if (b.id === 'futLockBtn') { lock(); }
+      go();
+    });
+    wireTool(root);
+    Lines.on((c) => { if (cache[st.code] && (c == null || c === st.code)) linesList($r('#futLines'), cache[st.code]); });
+    root.querySelector('#futMaBtns').innerHTML = MAS.map(n => `<button type="button" data-ma="${n}" aria-pressed="true"><i style="background:${T(MA_COLOR(n))}"></i>${n}</button>`).join('');
+    const redraw = () => { if (cache[st.code]) draw(cache[st.code]); };
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    go();
+  }
+
+  return { CODES, SYMS: CODES, DP, unlock, lock, load, meta, aggregate, study, sma, kd, deduct, summary, periodDone, home, page, MAS, Lines,
+    // 以下給 assets/kbar.js（看盤頁、個股頁 K 棒）使用
+    arm, tool, chartInto, axisDp, axisTicks, toBars, lockForm, linesList, wireTool, toolBtn, keyFromStore, decrypt, fmt, dp, dstr, esc, fresh, badge, srcFut, MA_COLOR, cache, getJSON };
+})();
+
+/* 盤中 K 棒整理與「自動關鍵價位」計算。純函式，只有這一份：盤中 K 頁（assets/intraday.js）與碰價通知（tools/intraday_touch.cjs）共用。
+   K 棒格式：{ t: 開始時間（UTC 秒）, o, h, l, c, v }
+   標「自訂」的參數是本站先選的值，不是通用標準。 */
+(function (root) {
+  const PARAM = {
+    pivot: 3,          // 自訂：左右各 3 根都比它低（高）才算轉折高（低）點
+    lookbackDays: 5,   // 看最近幾個交易日
+    keep: 3,           // 支撐、壓力各留幾條
+    minGap: 0.15,      // 自訂：兩條距離小於「近 20 日平均振幅 × 0.15」就取後來那條
+    near: 0.05,        // 自訂：離現價小於平均振幅 × 0.05 的轉折價位不畫
+    cluster: 0.10,     // 自訂：不同種類的價位差距在平均振幅 × 0.10 以內算重疊
+  };
+  const fmtCT = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
+  /* CME 交易日：芝加哥 17:00 開始的夜盤算隔天 */
+  const dayCache = new Map();
+  function tradeDate(t) {
+    const hr = Math.floor(t / 3600);
+    if (dayCache.has(hr)) return dayCache.get(hr);
+    const p = Object.fromEntries(fmtCT.formatToParts(new Date(hr * 3600e3)).map(x => [x.type, x.value]));
+    let d = `${p.year}-${p.month}-${p.day}`;
+    if (+p.hour >= 17) d = new Date(Date.parse(d + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10);
+    dayCache.set(hr, d);
+    return d;
+  }
+  function group(bars, keyOf, tOf) {
+    const out = []; let cur = null, k0 = null;
+    for (const b of bars) {
+      const k = keyOf(b);
+      if (k !== k0) { cur = { t: tOf(b, k), o: b.o, h: b.h, l: b.l, c: b.c, v: b.v || 0 }; out.push(cur); k0 = k; }
+      else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v || 0; }
+    }
+    return out;
+  }
+  const to60 = (b30) => group(b30, b => Math.floor(b.t / 3600), (b, k) => k * 3600);
+  const toDaily = (b30) => group(b30, b => tradeDate(b.t), (b, k) => k);
+  function sma(cl, n) { const out = Array(cl.length).fill(null); let s = 0; for (let i = 0; i < cl.length; i++) { s += cl[i]; if (i >= n) s -= cl[i - n]; if (i >= n - 1) out[i] = s / n; } return out; }
+  /* KD(9,3,3)：與現有期貨頁 assets/futures.js 同一算法 */
+  function kd(bars, n = 9) {
+    const K = [], D = []; let k = 50, d = 50;
+    for (let i = 0; i < bars.length; i++) {
+      if (i < n - 1) { K.push(null); D.push(null); continue; }
+      let hi = -Infinity, lo = Infinity; for (let j = i - n + 1; j <= i; j++) { hi = Math.max(hi, bars[j].h); lo = Math.min(lo, bars[j].l); }
+      const rsv = hi === lo ? 50 : (bars[i].c - lo) / (hi - lo) * 100;
+      k = k * 2 / 3 + rsv / 3; d = d * 2 / 3 + k / 3; K.push(k); D.push(d);
+    }
+    return { K, D };
+  }
+  const avgRange = (days, n = 20) => { const x = days.slice(-n); return x.reduce((s, b) => s + b.h - b.l, 0) / x.length; };
+
+  /* 轉折價位：支撐 = 被收盤突破的前高；壓力 = 被收盤跌破的前低。回傳由舊到新 */
+  function swing(b60, price, R, P = PARAM) {
+    const days = [...new Set(b60.map(b => tradeDate(b.t)))].slice(-P.lookbackDays), from = days[0];
+    const w = b60.filter(b => tradeDate(b.t) >= from), k = P.pivot;
+    const run = (up) => {
+      const val = (b) => up ? b.h : -b.l, close = (b) => up ? b.c : -b.c;
+      let L = [];
+      for (let i = k; i < w.length - k; i++) {
+        const v = val(w[i]);
+        let ok = true;
+        for (let j = i - k; j <= i + k && ok; j++) if (j !== i && (j < i ? val(w[j]) >= v : val(w[j]) > v)) ok = false;
+        if (!ok) continue;
+        const br = w.findIndex((b, j) => j > i && close(b) > v);
+        if (br < 0) continue;                                   // 還沒被突破＝最後一條，不畫
+        L.push({ p: up ? w[i].h : w[i].l, t: w[i].t, brokenAt: w[br].t });
+      }
+      const s = up ? 1 : -1, out = [];
+      L = L.filter(x => s * (price - x.p) > P.near * R);         // 支撐在現價下方、壓力在現價上方，太近不畫
+      for (let i = L.length - 1; i >= 0 && out.length < P.keep; i--) {   // 由新往舊；多方支撐要越來越高、空方壓力要越來越低
+        const prev = out[out.length - 1];
+        if (!prev || s * (prev.p - L[i].p) > P.minGap * R) out.push(L[i]);
+      }
+      return out.reverse();
+    };
+    return { support: run(true), resist: run(false) };
+  }
+
+  /* 全部關鍵價位。days＝已收盤的日 K（不含進行中的今天）、b60＝到目前為止的 60 分 K、price＝現價 */
+  function levels(days, b60, price, P = PARAM) {
+    const y = days[days.length - 1], R = avgRange(days), rg = y.h - y.l, out = [];
+    const add = (g, n, p, how) => out.push({ g, n, p, how });
+    add('prev', '昨高', y.h, '前一個交易日最高');
+    add('prev', '昨低', y.l, '前一個交易日最低');
+    add('prev', '昨中值', (y.h + y.l) / 2, '（昨高＋昨低）÷ 2');
+    add('gate', '上關', y.l + rg * 1.382, '昨低＋振幅 × 1.382');
+    add('gate', '下關', y.h - rg * 1.382, '昨高－振幅 × 1.382');
+    const cl = days.map(b => b.c);
+    [5, 10, 20, 50, 100].forEach(n => { if (cl.length >= n) add('ma', '日' + n + 'MA', cl.slice(-n).reduce((a, b) => a + b, 0) / n, `最近 ${n} 天收盤平均`); });
+    const five = days.slice(-5);
+    add('range', '5日高', Math.max(...five.map(b => b.h)), '最近 5 天區間上緣');
+    add('range', '5日低', Math.min(...five.map(b => b.l)), '最近 5 天區間下緣');
+    const d = swing(b60, price, R, P);
+    d.support.forEach((x, i) => out.push({ g: 'swing', n: '支撐' + (i + 1), p: x.p, t: x.t, how: '被突破的前高（60 分 K）' }));
+    d.resist.forEach((x, i) => out.push({ g: 'swing', n: '壓力' + (i + 1), p: x.p, t: x.t, how: '被跌破的前低（60 分 K）' }));
+    out.forEach(a => { a.with = out.filter(b => b !== a && b.g !== a.g && Math.abs(a.p - b.p) <= P.cluster * R).map(b => b.n); });
+    return { list: out.sort((a, b) => b.p - a.p), R };
+  }
+
+  /* 某個交易日「盤中第一次碰到」每個價位的時間。價位只用那天開盤前的資料算，不偷看未來。 */
+  function touches(b30, days, date, groups, P = PARAM) {
+    const before = b30.filter(b => tradeDate(b.t) < date), today = b30.filter(b => tradeDate(b.t) === date);
+    if (!before.length || !today.length) return [];
+    const L = levels(days.filter(b => b.t < date), to60(before), before[before.length - 1].c, P).list.filter(x => groups.has(x.g));
+    const ev = []; let prev = before[before.length - 1].c;
+    const hit = new Set();
+    for (const b of today) {
+      for (const x of L) {
+        if (hit.has(x.n)) continue;
+        const lo = Math.min(b.l, prev), hi = Math.max(b.h, prev);     // 把跳空也算進去
+        if (lo <= x.p && x.p <= hi) { hit.add(x.n); ev.push({ t: b.t + 1800, g: x.g, n: x.n, p: x.p, dir: prev < x.p ? 'up' : 'down', with: x.with }); }
+      }
+      prev = b.c;
+    }
+    return ev;
+  }
+  /* 會發通知的價位（少而準）：昨高、昨低一定算；轉折價位要和別種價位重疊才算 */
+  const alertable = (e) => e.n === '昨高' || e.n === '昨低' || (/^(支撐|壓力)/.test(e.n) && e.with.length > 0);
+  const api = { PARAM, alertable, tradeDate, to60, toDaily, sma, kd, avgRange, swing, levels, touches };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.LV = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* 期貨盤中 K 頁（futures/intraday/）：MYM、MNQ 的 30 分、60 分、日 K，自動關鍵價位，碰價紀錄。
+   解鎖、解密、格式沿用 assets/futures.js（FUT）；價位計算全部在 assets/levels.js（LV），這裡只畫。
+   資料在獨立分支 intraday-data（{ b30: [[t,o,h,l,c,v]…], days: [[日期,…]…] }），由 tools/intraday_update.py 寫入。
+   圖上時間是台北時間：Lightweight Charts 只畫 UTC，所以盤中 K 的時間先加 8 小時再交給它。 */
+const INTRADAY = (() => {
+  const SYMS = [['mym', '微型小道瓊 MYM'], ['mnq', '微型小那指 MNQ']];
+  const PER = [['30', '30 分'], ['60', '60 分'], ['D', '日 K']];
+  const GROUPS = [['prev', '昨日高低', '--ink-2'], ['swing', '轉折支撐壓力', '--s2'], ['range', '5 日區間', '--s3'], ['ma', '日 K 均線', '--s4'], ['gate', '上下關', '--s7']];
+  const MAS = [5, 10, 20, 50, 100], TZ = 8 * 3600, LS = 'erd-intraday-v1', REFRESH = 5 * 60e3;
+  const $ = (id) => document.getElementById(id), two = (n) => String(n).padStart(2, '0');
+  const obj = ([t, o, h, l, c, v]) => ({ t, o, h, l, c, v });
+  const color = (g) => GROUPS.find((x) => x[0] === g)[2];
+  const pick = (v, list, d) => list.includes(v) ? v : d;
+  const st = { s: 'mym', p: '60', g: ['prev', 'swing'], ma: [5, 10, 20] };
+  let cfg, chart = null, shown = '', now = null;
+  const data = {};
+
+  function restore() {
+    let x = {}; try { x = JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { /* 沒存過 */ }
+    st.s = pick(x.s, SYMS.map((a) => a[0]), st.s); st.p = pick(x.p, PER.map((a) => a[0]), st.p);
+    if (Array.isArray(x.g)) st.g = x.g.filter((k) => GROUPS.some((a) => a[0] === k));
+    if (Array.isArray(x.ma)) st.ma = x.ma.filter((n) => MAS.includes(n));
+  }
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) { /* 私密視窗 */ } };
+  const parts = (t) => { const d = new Date((t + TZ) * 1e3); return { d: `${two(d.getUTCMonth() + 1)}/${two(d.getUTCDate())}`, m: `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}` }; };
+  const stamp = (t) => { const p = parts(t); return `${p.d} ${p.m}`; };
+
+  function seg(id, list, on) {
+    $(id).innerHTML = list.map(([k, n, c]) => `<button type="button" data-k="${k}" aria-pressed="${on(k)}">${c ? `<i style="background:${T(c)}"></i>` : ''}${n}</button>`).join('');
+  }
+  function controls() {
+    seg('idSym', SYMS, (k) => k === st.s); seg('idPer', PER, (k) => k === st.p);
+    seg('idMa', MAS.map((n) => [n, 'MA' + n, FUT.MA_COLOR(n)]), (k) => st.ma.includes(k));
+    seg('idGrp', GROUPS, (k) => st.g.includes(k));
+  }
+
+  /* 讀一個商品。回傳有沒有拿到新內容；解不開或讀不到就丟出說明文字 */
+  async function load(code) {
+    const key = await FUT.keyFromStore(); if (!key) return false;
+    let f; try { f = await FUT.getJSON(cfg.base + code + '.enc.json'); } catch (e) { throw new Error(/ 404$/.test(e.message) ? '還沒有資料：自動抓取還沒跑過第一次。' : '讀不到資料，請檢查網路後重新整理。'); }
+    if (data[code] && data[code].iv === f.iv) return false;
+    let d; try { d = await FUT.decrypt(f, key); } catch (e) { throw new Error('資料解不開：密碼可能換過。請到「看盤 K 棒」頁上鎖後重新解鎖。'); }
+    const b30 = d.b30.map(obj), days = d.days.map(obj).concat(LV.toDaily(b30));
+    data[code] = { ...d, iv: f.iv, b30, b60: LV.to60(b30), days };
+    return true;
+  }
+
+  function state(d) {
+    const last = d.b30[d.b30.length - 1], late = Math.round((Date.now() / 1e3 - last.t) / 60), out = [];
+    out.push(`最新一根 K 棒從台北 ${stamp(last.t)} 開始。`);
+    if (late > 24 * 60) out.push(`<span class="warn">已經 ${Math.floor(late / 1440)} 天沒有新 K 棒，可能是週末、假日，或自動更新停了。</span>`);
+    else if (late > 100) out.push(`<span class="warn">已經 ${Math.floor(late / 60)} 小時沒有新 K 棒，可能是休市，或自動更新慢了。</span>`);
+    const today = LV.tradeDate(last.t), roll = (d.rolls || []).filter((r) => r.date <= today).pop();
+    if (roll && (Date.parse(today) - Date.parse(roll.date)) / 864e5 <= 7) out.push(`<span class="warn">${roll.date.slice(5).replace('-', '/')} 前後換月（推算），換月的跳空會讓昨高昨低、均線和轉折價位失準。</span>`);
+    $('idState').innerHTML = out.join(' ');
+  }
+
+  function draw(keep) {
+    controls();
+    const d = data[st.s]; $('idGrid').hidden = !d; if (!d) return;
+    const LW = LightweightCharts, q = d.dp, f = (n) => FUT.fmt(n, q), day = st.p === 'D';
+    const bars = st.p === '30' ? d.b30 : st.p === '60' ? d.b60 : d.days, time = (b) => day ? b.t : b.t + TZ;
+    const price = d.b30[d.b30.length - 1].c, today = d.days[d.days.length - 1].t;
+    const L = LV.levels(d.days.slice(0, -1), d.b60, price).list.filter((x) => st.g.includes(x.g));
+    const ma = st.ma.slice().sort((a, b) => a - b).map((n) => [n, LV.sma(bars.map((b) => b.c), n)]), kd = LV.kd(bars);
+    const range = keep && chart ? chart.timeScale().getVisibleLogicalRange() : null, grew = keep ? bars.length - keep : 0;
+    if (chart) chart.remove();
+    const up = T('--kup'), dn = T('--kdn'), grid = T('--grid'), axis = T('--axis'), pf = { type: 'price', precision: q, minMove: d.tick };
+    chart = LW.createChart($('idChart'), {
+      autoSize: true, crosshair: { mode: 0 }, localization: { locale: 'zh-TW' },
+      layout: { background: { color: 'transparent' }, textColor: T('--muted'), fontSize: 12, attributionLogo: true, panes: { separatorColor: axis, enableResize: false } },
+      grid: { vertLines: { color: grid }, horzLines: { color: grid } }, rightPriceScale: { borderColor: axis },
+      timeScale: { borderColor: axis, timeVisible: !day, secondsVisible: false, rightOffset: 4 },
+    });
+    const line = (color, pane, extra) => chart.addSeries(LW.LineSeries, { color, lineWidth: 2, priceLineVisible: false, crosshairMarkerVisible: false, ...extra }, pane);
+    const pts = (vals) => bars.map((b, i) => vals[i] == null ? { time: time(b) } : { time: time(b), value: vals[i] });
+    const c = chart.addSeries(LW.CandlestickSeries, { upColor: up, downColor: dn, borderUpColor: up, borderDownColor: dn, wickUpColor: up, wickDownColor: dn, priceFormat: pf, priceLineColor: T('--ink-2') }, 0);
+    c.setData(bars.map((b) => ({ time: time(b), open: b.o, high: b.h, low: b.l, close: b.c })));
+    ma.forEach(([n, v]) => line(T(FUT.MA_COLOR(n)), 0, { lastValueVisible: false, priceFormat: pf }).setData(pts(v)));
+    L.forEach((x) => c.createPriceLine({ price: x.p, color: T(color(x.g)), lineWidth: x.with.length ? 2 : 1, lineStyle: x.g === 'swing' ? 0 : 2, title: x.n, axisLabelVisible: true }));
+    const kf = { type: 'price', precision: 1, minMove: 0.1 };
+    line(T('--s1'), 1, { priceFormat: kf, title: 'K' }).setData(pts(kd.K));
+    line(T('--s2'), 1, { priceFormat: kf, title: 'D' }).setData(pts(kd.D));
+    chart.panes()[0].setStretchFactor(0.78); chart.panes()[1].setStretchFactor(0.22);
+    const n = bars.length;
+    chart.timeScale().setVisibleLogicalRange(range ? { from: range.from + grew, to: range.to + grew } : { from: n - Math.round($('idChart').clientWidth / 8), to: n + 4 });
+
+    const at = new Map(bars.map((b, i) => [time(b), i]));
+    const leg = (i) => {
+      const b = bars[i];
+      $('idLeg').innerHTML = `<span>${day ? FUT.dstr(b.t) : stamp(b.t)}</span>` + [['開', b.o], ['高', b.h], ['低', b.l], ['收', b.c]].map(([k, v]) => `<span>${k} <b>${f(v)}</b></span>`).join('') +
+        ma.map(([k, v]) => `<span><i style="background:${T(FUT.MA_COLOR(k))}"></i> MA${k} <b>${f(v[i])}</b></span>`).join('') + `<span>K <b>${FUT.fmt(kd.K[i], 1)}</b></span><span>D <b>${FUT.fmt(kd.D[i], 1)}</b></span>`;
+    };
+    leg(n - 1);
+    chart.subscribeCrosshairMove((p) => { let t = p.time; if (t && t.year) t = `${t.year}-${two(t.month)}-${two(t.day)}`; leg(at.get(t) ?? n - 1); });
+
+    const cur = `<tr class="now"><td>現價</td><td>${f(price)}</td><td></td></tr>`; let done = false;
+    $('idLv').innerHTML = L.map((x) => {
+      const pre = !done && x.p < price ? (done = true, cur) : '', g = x.p - price;
+      return pre + `<tr><td><i style="background:${T(color(x.g))}"></i> ${x.n}<small>${x.with.length ? '與' + x.with.join('、') + '重疊' : x.how}</small></td><td>${f(x.p)}</td><td>${g >= 0 ? '+' : '−'}${f(Math.abs(g))}</td></tr>`;
+    }).join('') + (done ? '' : cur);
+    /* 通知看的是全部種類，所以先全部算再篩選；重疊與否才會和手機收到的一致 */
+    const ev = LV.touches(d.b30, d.days, today, new Set(GROUPS.map((x) => x[0]))).filter((e) => st.g.includes(e.g));
+    $('idTouchT').textContent = `${today.slice(5).replace('-', '/')} 交易日的碰價紀錄`;
+    $('idEv').innerHTML = ev.map((e) => `<tr><td>${stamp(e.t - 1800)}–${parts(e.t).m}</td><td>${e.dir === 'up' ? '往上碰到' : '往下碰到'}${e.n}${LV.alertable(e) ? ' <span class="fresh">通知</span>' : ''}${e.with.length ? `<small>與${e.with.join('、')}重疊</small>` : ''}</td><td>${f(e.p)}</td></tr>`).join('') || '<tr><td colspan="3">這個交易日還沒碰到勾選的價位。</td></tr>';
+    $('idSpan').hidden = false;
+    $('idSpan').innerHTML = `<b>範圍</b>：30 分 K 從 ${FUT.dstr(LV.tradeDate(d.b30[0].t))} 開始，日 K 從 ${FUT.dstr(d.days[0].t)} 開始；最後抓取 ${stamp(Date.parse(d.fetchedAt) / 1e3)}（台北）。`;
+    state(d); shown = st.s + st.p; now = n;
+  }
+
+  async function show(refresh) {
+    const code = st.s;
+    if (!await FUT.keyFromStore()) {
+      $('idBody').hidden = true; $('idLock').hidden = false;
+      FUT.lockForm($('idLock'), cfg.futBase, () => show());
+      return;
+    }
+    $('idLock').hidden = true; $('idBody').hidden = false;
+    if (!refresh && data[code]) draw(); else if (!refresh) { controls(); $('idGrid').hidden = true; $('idState').textContent = '讀取中…'; }
+    try {
+      const fresh = await load(code);
+      if (code !== st.s) return;
+      if (fresh || !chart || shown !== st.s + st.p) draw(refresh && shown === st.s + st.p ? now : 0); else state(data[code]);
+    } catch (e) {
+      if (code === st.s) $('idState').innerHTML = `<span class="warn">${FUT.esc(e.message)}</span>`;
+    }
+  }
+
+  function init(c) {
+    cfg = c; restore();
+    $('idCtrl').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const id = b.parentElement.id, k = b.dataset.k, flip = (a, v) => a.includes(v) ? a.filter((x) => x !== v) : a.concat(v);
+      if (id === 'idSym') st.s = k; else if (id === 'idPer') st.p = k; else if (id === 'idMa') st.ma = flip(st.ma, +k); else st.g = flip(st.g, k);
+      save();
+      if (id === 'idSym') show(); else draw(id === 'idPer' ? 0 : now);
+      const again = document.querySelector(`#${id} [data-k="${k}"]`); if (again) again.focus();
+    });
+    const redraw = () => { if (data[st.s] && chart) draw(now); };
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+    new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const tick = () => { if (!document.hidden && !$('idBody').hidden) show(true); };
+    setInterval(tick, REFRESH);
+    document.addEventListener('visibilitychange', tick);
+    show();
+  }
+  return { init };
+})();
+
+/* 手機上把「參考用」的章節預設收合（2026-12-22）。
+   ┌ 標記 ─────────────────────────────┐      ┌ 手機（≤720px）──────────────┐
+   │ <section id="glossary" data-fold> │ ──▶ │ 指標小辭典          展開 ▾ │
+   └───────────────────────────────────┘      └──────────────────────────────┘
+   桌機完全不變。點標題那一列就展開；從章節目錄、文中連結或網址 #錨點 跳過來時自動展開，不會跳到空白處。
+   沒有 JavaScript 時內容照常全部顯示。樣式在 theme.css 的「手機收合」。 */
+const FOLD = (() => {
+  const set = (sec, open) => {
+    sec.classList.toggle('is-folded', !open);
+    const b = sec.querySelector('.fold-btn'); if (!b) return;
+    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '收合 ▴' : '展開 ▾';
+  };
+  /* 錨點可以是章節本身，也可以是章節裡面的某一張卡 */
+  const openFor = (id) => {
+    let el = null; try { el = id && document.getElementById(id); } catch (e) { return; }
+    const sec = el && el.closest('section[data-fold].is-folded'); if (sec) set(sec, true);
+  };
+  const init = () => {
+    const secs = [...document.querySelectorAll('section[data-fold]')];
+    if (!secs.length) return;
+    secs.forEach(sec => {
+      const head = sec.querySelector('.sec-head'), h2 = head && head.querySelector('h2');
+      if (!h2 || head.querySelector('.fold-btn')) return;
+      const b = h2.ownerDocument.createElement('button');
+      b.type = 'button'; b.className = 'fold-btn'; b.setAttribute('aria-label', '展開或收合：' + h2.textContent.trim());
+      h2.appendChild(b); set(sec, false);
+      h2.addEventListener('click', e => {
+        if (e.target.closest('a') || getComputedStyle(b).display === 'none') return;
+        set(sec, sec.classList.contains('is-folded'));
+      });
+    });
+    const fromHash = () => openFor(decodeURIComponent(location.hash.slice(1)));
+    /* capture：要搶在捲動之前展開，位置才算得對 */
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"],[data-anchor]'); if (!a) return;
+      openFor(a.getAttribute('data-anchor') || decodeURIComponent(a.getAttribute('href').slice(1)));
+    }, true);
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  };
+  return { init, openFor };
+})();
+FOLD.init();
+
+INTRADAY.init({ base: 'https://raw.githubusercontent.com/ZLO-25/Enterprise-Revenue-Dashboard/intraday-data/', futBase: '../../data/futures/' });
+</script>
+
+<script id="sb-cfg" type="application/json">{"title":"企業財報追蹤板","qv":"f6da0426","early":true,"rates":true,"companies":[{"code":"tsmc","name":"台積電","ticker":"2330","sector":"半導體","path":"tsmc/"},{"code":"pltr","name":"Palantir","ticker":"PLTR","sector":"軟體與網路服務","path":"pltr/"},{"code":"nvda","name":"輝達","ticker":"NVDA","sector":"半導體","path":"nvda/"},{"code":"tsla","name":"特斯拉","ticker":"TSLA","sector":"電動車與太空","path":"tsla/"},{"code":"anet","name":"Arista","ticker":"ANET","sector":"硬體與網通","path":"anet/"},{"code":"spcx","name":"SpaceX","ticker":"SPCX","sector":"電動車與太空","path":"spcx/"},{"code":"samsung","name":"三星電子","ticker":"005930","sector":"半導體","path":"samsung/"},{"code":"delta","name":"台達電","ticker":"2308","sector":"硬體與網通","path":"delta/"},{"code":"msft","name":"微軟","ticker":"MSFT","sector":"軟體與網路服務","path":"msft/"},{"code":"mu","name":"美光","ticker":"MU","sector":"半導體","path":"mu/"},{"code":"amzn","name":"亞馬遜","ticker":"AMZN","sector":"軟體與網路服務","path":"amzn/"},{"code":"aapl","name":"蘋果","ticker":"AAPL","sector":"硬體與網通","path":"aapl/"},{"code":"meta","name":"Meta","ticker":"META","sector":"軟體與網路服務","path":"meta/"},{"code":"avgo","name":"博通","ticker":"AVGO","sector":"半導體","path":"avgo/"},{"code":"mrvl","name":"邁威爾","ticker":"MRVL","sector":"半導體","path":"mrvl/"},{"code":"amd","name":"超微","ticker":"AMD","sector":"半導體","path":"amd/"},{"code":"crwd","name":"CrowdStrike","ticker":"CRWD","sector":"軟體與網路服務","path":"crwd/"},{"code":"panw","name":"Palo Alto Networks","ticker":"PANW","sector":"軟體與網路服務","path":"panw/"},{"code":"rklb","name":"火箭實驗室","ticker":"RKLB","sector":"電動車與太空","path":"rklb/"},{"code":"gev","name":"GE Vernova","ticker":"GEV","sector":"能源與電力","path":"gev/"},{"code":"googl","name":"Google","ticker":"GOOGL","sector":"軟體與網路服務","path":"googl/"},{"code":"csco","name":"思科","ticker":"CSCO","sector":"硬體與網通","path":"csco/"},{"code":"asml","name":"艾司摩爾","ticker":"ASML","sector":"半導體","path":"asml/"},{"code":"allring","name":"萬潤","ticker":"6187","sector":"半導體","path":"allring/"},{"code":"gd","name":"通用動力","ticker":"GD","sector":"國防與航太","path":"gd/"},{"code":"lmt","name":"洛克希德馬丁","ticker":"LMT","sector":"國防與航太","path":"lmt/"},{"code":"ceg","name":"星座能源","ticker":"CEG","sector":"能源與電力","path":"ceg/"},{"code":"lhx","name":"L3哈里斯","ticker":"LHX","sector":"國防與航太","path":"lhx/"},{"code":"rtx","name":"雷神技術","ticker":"RTX","sector":"國防與航太","path":"rtx/"},{"code":"etn","name":"伊頓","ticker":"ETN","sector":"能源與電力","path":"etn/"},{"code":"bwxt","name":"BWX科技","ticker":"BWXT","sector":"能源與電力","path":"bwxt/"},{"code":"xom","name":"埃克森美孚","ticker":"XOM","sector":"能源與電力","path":"xom/"},{"code":"ge","name":"奇異航太","ticker":"GE","sector":"國防與航太","path":"ge/"},{"code":"yageo","name":"國巨","ticker":"2327","sector":"硬體與網通","path":"yageo/"},{"code":"lite","name":"朗美通","ticker":"LITE","sector":"硬體與網通","path":"lite/"},{"code":"cohr","name":"高意","ticker":"COHR","sector":"硬體與網通","path":"cohr/"},{"code":"fn","name":"Fabrinet","ticker":"FN","sector":"硬體與網通","path":"fn/"},{"code":"axti","name":"AXT","ticker":"AXTI","sector":"半導體","path":"axti/"},{"code":"cdns","name":"Cadence","ticker":"CDNS","sector":"軟體與網路服務","path":"cdns/"},{"code":"lrcx","name":"科林研發","ticker":"LRCX","sector":"半導體","path":"lrcx/"},{"code":"honhai","name":"鴻海","ticker":"2317","sector":"硬體與網通","path":"honhai/"}],"root":"../../","page":"intraday","code":""}</script><script src="../../assets/sidebar.js?v=05910edc"></script>
+</body></html>

@@ -169,10 +169,29 @@ export async function handleRequest(request, env, f = fetch, nowMs = Date.now())
 }
 
 /* 每天台北 08:00：叫醒 alerts-daily（workflow_dispatch 幾乎立刻執行）。失敗只留 log，GitHub 備援排程會補 */
-export async function dispatchDaily(env, f = fetch) {
-  const r = await f(`${GH}/repos/${env.REPO}/actions/workflows/alerts-daily.yml/dispatches`, {
+async function dispatch(env, file, f) {
+  const r = await f(`${GH}/repos/${env.REPO}/actions/workflows/${file}/dispatches`, {
     method: 'POST', headers: { ...ghHeaders(env), 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main' }),
   });
-  if (!(r.status === 204 || r.ok)) console.log(`叫醒 alerts-daily 失敗（GitHub ${r.status}）`);
+  if (!(r.status === 204 || r.ok)) console.log(`叫醒 ${file} 失敗（GitHub ${r.status}）`);
   return r.status;
+}
+export const dispatchDaily = (env, f = fetch) => dispatch(env, 'alerts-daily.yml', f);
+
+/* CME 股價指數期貨現在該不該抓：開盤時間是芝加哥週日 17:00 到週五 16:00，每天 16:00–17:00 休息。
+   往回看 15 分鐘：資料本來就晚約 10 分鐘，收盤後第一班（16:12）還要抓到最後一根。國定假日不判斷，多抓一次沒有壞處。 */
+const CT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: '2-digit', hourCycle: 'h23' });
+export function marketHours(ms) {
+  const p = Object.fromEntries(CT.formatToParts(new Date(ms - 15 * 60e3)).map((x) => [x.type, x.value]));
+  const h = +p.hour, d = p.weekday;
+  if (d === 'Sat' || h === 16) return false;
+  if (d === 'Sun') return h >= 17;
+  if (d === 'Fri') return h < 16;
+  return true;
+}
+/* 排程入口：每天 00:00 那一班叫醒每日報告，其餘（每小時 12、42 分）叫醒盤中 K；休市就不叫 */
+export const DAILY_CRON = '0 0 * * *';
+export async function onCron(cron, ms, env, f = fetch) {
+  if (cron === DAILY_CRON) return dispatchDaily(env, f);
+  return marketHours(ms) ? dispatch(env, 'futures-intraday.yml', f) : null;
 }

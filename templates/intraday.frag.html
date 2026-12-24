@@ -1,0 +1,103 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+{{THEME}}
+#idBody:not([hidden]) { display: grid; gap: 40px; }
+#idBody > section { min-width: 0; }
+.id-ctrl { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.id-ctrl .seg { flex-wrap: wrap; }
+.id-ctrl button { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; }
+.id-ctrl button i, .id-lv i, .id-leg i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; flex: none; vertical-align: middle; }
+.id-ctrl button[aria-pressed="false"] i { opacity: 0.35; }
+.id-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.id-chart { height: clamp(420px, 66vh, 720px); min-width: 0; }
+.id-leg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 0.82rem; color: var(--ink-2); min-height: 1.5em; }
+.id-leg b { font-family: var(--font-data); font-weight: 500; color: var(--ink); }
+.id-side table, .id-touch table { width: 100%; }
+.id-side td, .id-side th, .id-touch td, .id-touch th { white-space: normal; vertical-align: top; }
+.id-side td:first-child, .id-touch td:nth-child(2) { font-family: var(--font-cjk); text-align: left; }
+.id-touch th:nth-child(2) { text-align: left; }
+.id-touch { max-width: 760px; }
+.id-side small, .id-touch small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
+.id-lv tr.now td { background: var(--chip-bg); color: var(--chip-ink); font-weight: 600; }
+.id-state { font-size: 0.9rem; color: var(--ink-2); }
+.id-state .warn { color: var(--ink); font-weight: 600; }
+@media (max-width: 980px) { .id-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<!-- 期貨盤中 K 頁：MYM、MNQ 的 30 分、60 分、日 K 與自動關鍵價位。資料加密，解鎖後才顯示；說明見 docs/INTRADAY.md。 -->
+<div class="secnav secnav-watch" role="navigation" aria-label="章節">
+  <div class="scroller">
+    <a class="homelink" href="{{HOME}}">← 所有公司</a>
+    <a href="../">日 K、週 K、月 K</a>
+    <a href="#chart">盤中 K</a>
+    <a href="#touch">碰價紀錄</a>
+    <a href="#rules">價位怎麼算</a>
+  </div>
+</div>
+
+<main class="wrap wrap-watch">
+  <header class="masthead" id="top">
+    <h1>期貨盤中 K</h1>
+    <p class="lede">微型小道瓊與微型小那指的 30 分、60 分、日 K，自動畫出當天的關鍵價位。開盤時約每 30 分鐘更新一次，是延遲行情。</p>
+  </header>
+
+  <div id="idLock" hidden></div>
+  <div id="idBody" hidden>
+    <section id="chart">
+      <div class="card wide">
+        <div class="id-ctrl" id="idCtrl">
+          <div class="seg" id="idSym" role="group" aria-label="商品"></div>
+          <div class="seg" id="idPer" role="group" aria-label="週期"></div>
+          <div class="seg" id="idMa" role="group" aria-label="均線"></div>
+          <div class="seg" id="idGrp" role="group" aria-label="關鍵價位"></div>
+        </div>
+        <p class="id-state" id="idState" role="status"></p>
+        <div class="id-grid" id="idGrid">
+          <div><div class="id-leg" id="idLeg"></div><div class="id-chart" id="idChart"></div></div>
+          <div class="id-side"><table class="id-lv"><thead><tr><th>關鍵價位</th><th>價格</th><th>距現價</th></tr></thead><tbody id="idLv"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="touch">
+      <div class="sec-head"><h2 id="idTouchT">碰價紀錄</h2><p class="sub">目前勾選的價位，在這個交易日第一次被碰到的時間。價位只用當天開盤前的資料計算。標「通知」的會傳到手機。</p></div>
+      <div class="tbl-wrap id-touch"><table><thead><tr><th>台北時間</th><th>碰到</th><th>價格</th></tr></thead><tbody id="idEv"></tbody></table></div>
+    </section>
+  </div>
+
+  <section id="rules" data-fold>
+    <div class="sec-head"><h2>價位怎麼算</h2></div>
+    <ul class="fut-src">
+      <li><b>昨高、昨低、昨中值</b>：前一個交易日的最高、最低，與兩者的平均。交易日從芝加哥 17:00 起算。</li>
+      <li><b>上關、下關</b>：昨低＋昨天振幅 × 1.382；昨高－昨天振幅 × 1.382。</li>
+      <li><b>轉折價位</b>：最近 5 個交易日的 60 分 K，被收盤突破的前高當支撐，被收盤跌破的前低當壓力，各留三條。左右各 3 根都沒有更高（低）才算轉折點，這個「3 根」是本站先選的值。</li>
+      <li><b>日 K 均線</b>：最近 5、10、20、50、100 個已收盤交易日的收盤平均。<b>5 日區間</b>：最近 5 個已收盤交易日的最高與最低。</li>
+      <li><b>重疊</b>：不同種類的價位差距在近 20 日平均振幅的 10% 以內，線會加粗。這個 10% 也是本站先選的值。</li>
+      <li><b>手機通知</b>：昨高、昨低一定通知；轉折價位要和其他種類的價位重疊才通知。同一天同一個價位只通知一次。</li>
+    </ul>
+  </section>
+
+  <section id="sources" data-fold>
+    <div class="sec-head"><h2>資料來源與限制</h2></div>
+    <ul class="fut-src">
+      <li><b>來源</b>：Yahoo Finance 的連續近月合約（<a href="https://finance.yahoo.com/quote/MYM=F/" target="_blank" rel="noopener">MYM=F</a>、<a href="https://finance.yahoo.com/quote/MNQ=F/" target="_blank" rel="noopener">MNQ=F</a>），延遲行情，沒有和第二個來源核對。</li>
+      <li><b>60 分 K 與日 K</b>：由 30 分 K 合成；更早的日 K 由 Yahoo 的 60 分 K 合成。日 K 的收盤是最後一筆成交，不是交易所結算價。</li>
+      <li><b>換月</b>：連續近月合約沒有調整價差，換月日附近的跳空不是真的漲跌。</li>
+      <li id="idSpan" hidden></li>
+    </ul>
+  </section>
+
+  <p class="disclaimer-box">本頁為個人研究用的延遲資料整理，不構成投資建議，也不能用於下單。圖表由 <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts™ 繪製（Apache-2.0）。</p>
+</main>
+
+{{LWC}}
+<script>
+{{COMMON_JS}}
+{{FUTURES_JS}}
+{{LEVELS_JS}}
+{{INTRADAY_JS}}
+{{FOLD_JS}}
+INTRADAY.init({ base: '{{INTRADAY_BASE}}', futBase: '{{FUT_BASE}}' });
+</script>

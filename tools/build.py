@@ -484,6 +484,12 @@ def main():
               ("{{HOME}}", "../"), ("{{FUT_BASE}}", "../data/futures/"), ("{{KB_BASE}}", "../data/kbar/"), ("{{KB_COMPANIES}}", js_json(kb_cos))])
     write(page("看盤 K 棒", "指數期貨與追蹤中個股的日 K、週 K、月 K，搭配均線、扣抵值、KD 與成交量；資料加密，解鎖後顯示。", ft, "../", "futures"), "futures", "index.html")
     print("futures/index.html（看盤 K 棒頁）")
+    # 期貨盤中 K 頁（資料在獨立分支 intraday-data，由 Actions 的 futures-intraday 寫入；頁面執行時才讀，所以更新不必重建網站）
+    it = fill(read("templates", "intraday.frag.html"), [("{{THEME}}", theme), ("{{COMMON_JS}}", common), ("{{FUTURES_JS}}", FUTJS), ("{{LEVELS_JS}}", read("assets", "levels.js")), ("{{INTRADAY_JS}}", read("assets", "intraday.js")), ("{{FOLD_JS}}", read("assets", "fold.js")),
+              ("{{LWC}}", '<script src="../../assets/vendor/lightweight-charts.standalone.production.js"></script>'),
+              ("{{HOME}}", "../../"), ("{{FUT_BASE}}", "../../data/futures/"), ("{{INTRADAY_BASE}}", f'https://raw.githubusercontent.com/{cfg["site"]["repo"]}/intraday-data/')])
+    write(page("期貨盤中 K", "微型小道瓊、微型小那指的 30 分、60 分、日 K 與自動關鍵價位；延遲行情，資料加密，解鎖後顯示。", it, "../../", "intraday"), "futures", "intraday", "index.html")
+    print("futures/intraday/index.html（期貨盤中 K 頁）")
     # 到價提醒頁（提醒資料 data/alerts/*.enc.json 加密，頁面執行時才讀；Worker 與 Actions 寫入，所以改提醒不必重建網站）
     at = fill(read("templates", "alerts.frag.html"), [("{{THEME}}", theme), ("{{COMMON_JS}}", common), ("{{FUTURES_JS}}", FUTJS), ("{{ALERTS_JS}}", ALERTSJS),
               ("{{HOME}}", "../"), ("{{FUT_BASE}}", "../data/futures/"), ("{{AL_ITEMS}}", js_json(al_items))])
