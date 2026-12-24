@@ -10,5 +10,6 @@ REPO = "ZLO-25/Enterprise-Revenue-Dashboard"
 ORIGIN = "https://zlo-25.github.io"
 
 # 台北 08:00（UTC 00:00）叫醒 GitHub Actions 的 alerts-daily（GitHub 自己的排程固定晚 4～6 小時，準時要靠這裡）
+# 每小時 12、42 分：開盤時間叫醒 futures-intraday（整點、半點收完一根，Yahoo 約晚 10 分鐘）；休市由 core.js 的 marketHours 擋下
 [triggers]
-crons = ["0 0 * * *"]
+crons = ["0 0 * * *", "12,42 * * * *"]

@@ -21,6 +21,7 @@
 - 每日收盤價 `data/daily/<代號>.json` **只由 GitHub Actions（prices-daily）寫入**（每天多班、含重試；財報季度更新 push 後會自動重算）。裡面的每日本益比、市值、P/S、EV/Sales、距估值門檻都是 `tools/daily_calc.py` 的公式算的，Claude 不手填、不重算、不需要觸發。Yahoo 漏掉已存過的日期時沿用存檔（檔內 `kept`）；已經被蓋掉的用 prices-daily 的 `restore_from`（舊提交編號）由 Actions 補回。首頁「本益比（今日）」欄讀的摘要 `data/daily/_pe.json` 也只由 prices-daily 寫（抄各檔 calc.latest；讀不到時用建置時的值）。
 - 個股頁「股價試算」（`assets/whatif.js`，ZL 2026-12-11 要的）：只在瀏覽器裡換股價重算，不存檔、不進燈號／訊號／提醒，頁面標「試算，不是預測」。`tools/daily_calc.py` 的公式改了要同步改它，共用案例 `tools/tests/whatif_cases.json` 兩邊都要過。
 - 個股 K 棒 `data/kbar/` **只由 GitHub Actions（prices-daily，`tools/kbar_update.py`）寫入**，AES 加密（密碼與期貨共用 `FUTURES_PASSWORD`），Claude 不手改、不手填、不在本機產生。
+- 期貨盤中 K（`futures/intraday/` 頁，[`docs/INTRADAY.md`](docs/INTRADAY.md)）：資料在獨立分支 `intraday-data`，**只由 GitHub Actions（futures-intraday，`tools/intraday_update.py`）寫入**，加密，Claude 不手改、不在本機產生。關鍵價位只在 `assets/levels.js` 算，網頁與碰價通知共用。
 - ETF（`etf/` 頁，[`docs/ETF.md`](docs/ETF.md)）：清單 `data/etf/config.json` 由 Claude 維護；`data/etf/latest.json`、`data/etf/daily/` **只由 GitHub Actions（prices-daily 的 `tools/etf_update.py`）寫入**。
 - VIX（恐慌指數）每日收盤 `data/market/vix.json` **只由 GitHub Actions（prices-daily 的 `tools/vix_update.py`）寫入**（Cboe 官方每日檔與 Yahoo ^VIX 取較新者、互相核對）；首頁「市場情緒」那一行直接讀它，區間說明標「教學」。全部歷史收盤與 20 日平均的 `data/market/vix-history.json`（走勢圖用，歷史只增不減）同樣只由 Actions 寫，Claude 不手填、不修改。總經儀表板的 VIX 另外來自 FRED，用來算方向燈。
 - 首頁「市場大事」`data/market/news.json` 是 Claude 維護的（每日檢查 ⑬ 與每週新聞），**只用 `python3 tools/daily.py market save` 寫**（`tools/market_news.py` 把關：最多 5 則、來源必填、不寫買賣建議）；規則在 `docs/SCHEDULE_PROMPT.md`「⑬ 市場大事」。
@@ -34,6 +35,7 @@ python3 tools/new_company.py …  # 新增公司腳手架（本益比需要 --ya
 python3 tools/pe.py             # 本益比計算的固定測試案例
 python3 tools/daily_calc.py     # 每日估值公式的固定測試案例
 python3 tools/prices_update.py --check  # 股價是否已到最新（只有 GitHub Actions 會真的抓）
+node --test tools/tests/levels.test.js   # 期貨關鍵價位的固定測試案例
 python3 tools/daily.py          # 每日排程今天的工作清單與狀態（set／try／done 改 data/calendar.json）
 python3 tools/daily.py story    # 各公司核心故事線與類別（寫 milestones 前先對；屬於故事線的事件 cat 用 story.cats）
 python3 tools/daily.py brief    # 每日排程的一頁摘要（清單＋股價＋論點卡轉差＋本益比＋今天要讀哪些附件）
@@ -53,7 +55,7 @@ python3 tools/tw_sbc.py <tw-raw 分支的 raw/<股票代號>/fs> <代號>   # �
 ## 合併 PR 的規則
 - CI 每天也會對主分支跑一次（健康頁「主分支每日測試」），因為每日資料直接進 main、不經過 PR。
 - **合併前必須看到 CI（`.github/workflows/ci.yml`）是綠燈**：資料核對、建置、單元測試、JavaScript 語法、瀏覽器冒煙測試。CI 紅燈就先修，不可略過。
-- 合併後刪除該 PR 的分支（PR 頁面可 Restore branch）。保留清單：`sec-raw`、`tw-raw`（Actions 的原始資料）、`rollback/*`、`shadow/*`、`pr-shots-*`。注意：這個雲端環境的 proxy 不允許刪分支，要請 ZL 在 GitHub 刪，或把 repo 設定「合併後自動刪除 head 分支」打開。
+- 合併後刪除該 PR 的分支（PR 頁面可 Restore branch）。保留清單：`sec-raw`、`tw-raw`（Actions 的原始資料）、`intraday-data`（期貨盤中 K 的累積存檔，刪了 60 天以前的 30 分 K 救不回來）、`rollback/*`、`shadow/*`、`pr-shots-*`。注意：這個雲端環境的 proxy 不允許刪分支，要請 ZL 在 GitHub 刪，或把 repo 設定「合併後自動刪除 head 分支」打開。
 - 單元測試放在 `tools/tests/`（`python3 -m unittest discover -s tools/tests`）；新增邏輯要附測試。
 
 ## 到價提醒（alerts）

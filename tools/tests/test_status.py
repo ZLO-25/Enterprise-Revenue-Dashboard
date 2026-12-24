@@ -231,5 +231,22 @@ class CapexLag(unittest.TestCase):
         self.assertEqual(r["id"], "capex-chain")
 
 
+class Intraday(unittest.TestCase):
+    def row(self, last, now):
+        return S.intraday_row([{"lastBar": last}, {"lastBar": last}], t(now))["light"]
+
+    def test_lights(self):
+        self.assertEqual(self.row("2026-12-28T15:00Z", "2026-12-28T16:12:00"), "green")
+        self.assertEqual(self.row("2026-12-28T15:00Z", "2026-12-29T01:00:00"), "yellow")
+        self.assertEqual(self.row("2026-12-28T15:00Z", "2026-12-30T01:00:00"), "red")
+
+    def test_weekend_and_holiday_do_not_count(self):
+        self.assertEqual(self.row("2026-12-18T21:30Z", "2026-12-21T01:00:00"), "green")   # 週五收盤 → 台北週一早上
+        self.assertEqual(self.row("2026-12-24T18:00Z", "2026-12-28T01:00:00"), "green")   # 聖誕節長週末
+
+    def test_no_data_is_yellow(self):
+        self.assertEqual(S.intraday_row(None, t("2026-12-28T16:12:00"))["light"], "yellow")
+
+
 if __name__ == "__main__":
     unittest.main()
