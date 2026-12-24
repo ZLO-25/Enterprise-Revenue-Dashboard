@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-24T03:32Z",
+ "fetched": "2026-12-24T07:37Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -2209,6 +2209,128 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1051627/000143774926036542/axti20261101_10q.htm",
      "high": false,
      "ok": true
+    }
+   ]
+  },
+  "cdns": {
+   "earnings8k": [
+    {
+     "date": "2026-10-26",
+     "acc": "0000813672-26-000116",
+     "doc": "cdns-20261023.htm"
+    },
+    {
+     "date": "2026-07-27",
+     "acc": "0000813672-26-000089",
+     "doc": "cdns-20260727.htm"
+    },
+    {
+     "date": "2026-04-27",
+     "acc": "0000813672-26-000044",
+     "doc": "cdns-20260427.htm"
+    }
+   ],
+   "periodic": [
+    {
+     "date": "2026-10-28",
+     "acc": "0000813672-26-000121",
+     "doc": "cdns-20260930.htm",
+     "form": "10-Q",
+     "period": "2026-09-30"
+    },
+    {
+     "date": "2026-07-29",
+     "acc": "0000813672-26-000092",
+     "doc": "cdns-20260630.htm",
+     "form": "10-Q",
+     "period": "2026-06-30"
+    },
+    {
+     "date": "2026-05-01",
+     "acc": "0000813672-26-000047",
+     "doc": "cdns-20260331.htm",
+     "form": "10-Q",
+     "period": "2026-03-31"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-10-28",
+     "form": "10-Q",
+     "acc": "0000813672-26-000121",
+     "doc": "cdns-20260930.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm",
+     "high": false,
+     "ok": true
+    }
+   ]
+  },
+  "lrcx": {
+   "earnings8k": [
+    {
+     "date": "2026-10-21",
+     "acc": "0000707549-26-000052",
+     "doc": "lrcx-20261021.htm"
+    },
+    {
+     "date": "2026-07-29",
+     "acc": "0000707549-26-000033",
+     "doc": "lrcx-20260729.htm"
+    },
+    {
+     "date": "2026-04-22",
+     "acc": "0000707549-26-000020",
+     "doc": "lrcx-20260422.htm"
+    }
+   ],
+   "periodic": [
+    {
+     "date": "2026-10-22",
+     "acc": "0000707549-26-000054",
+     "doc": "lrcx-20260927.htm",
+     "form": "10-Q",
+     "period": "2026-09-27"
+    },
+    {
+     "date": "2026-08-07",
+     "acc": "0000707549-26-000037",
+     "doc": "lrcx-20260628.htm",
+     "form": "10-K",
+     "period": "2026-06-28"
+    },
+    {
+     "date": "2026-04-23",
+     "acc": "0000707549-26-000022",
+     "doc": "lrcx-20260329.htm",
+     "form": "10-Q",
+     "period": "2026-03-29"
+    }
+   ],
+   "major": [
+    {
+     "date": "2026-10-22",
+     "form": "10-Q",
+     "acc": "0000707549-26-000054",
+     "doc": "lrcx-20260927.htm",
+     "kind": "controls",
+     "label": "公司說內部控制（揭露控制）無效",
+     "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm",
+     "high": false,
+     "ok": true
+    },
+    {
+     "date": "2026-08-27",
+     "form": "8-K",
+     "acc": "0000707549-26-000043",
+     "doc": "lrcx-20260824.htm",
+     "item": "5.02",
+     "kind": "exec",
+     "label": "高階主管或董事異動",
+     "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000043/lrcx-20260824.htm",
+     "high": false,
+     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers On August 24, 2026, Sohail U. Ahmed and Michael R. Cannon each notified the Board of Directors (the “Board”) of Lam Research Corporation (the “Company”)"
     }
    ]
   }
