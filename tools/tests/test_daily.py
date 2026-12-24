@@ -18,6 +18,17 @@ class SecHint(unittest.TestCase):
         f = {"earnings8k": [{"date": "2026-11-17"}]}
         self.assertTrue(daily.sec_hint(f, "2026-08-20", [{"date": "2026-12-01", "est": True}], self.today))
 
+    def test_early_release_with_new_10q_not_suppressed(self):   # CRWD 3Q27：公告 12/1，實際 11/23 提早公布
+        f = {"earnings8k": [{"date": "2026-11-23"}],
+             "periodic": [{"date": "2026-11-23", "form": "10-Q", "period": "2026-10-31"}]}
+        evs = [{"date": "2026-12-01", "t": "3Q27 財報"}]
+        self.assertTrue(daily.sec_hint(f, "2026-08-26", evs, dt.date(2026, 11, 24)))
+
+    def test_old_10q_does_not_unsuppress(self):   # 上一季的 10-Q 比公布日晚幾天申報，不算新財報
+        f = {"earnings8k": [{"date": "2026-11-02"}],
+             "periodic": [{"date": "2026-08-31", "form": "10-Q", "period": "2026-07-31"}]}
+        self.assertFalse(daily.sec_hint(f, "2026-08-28", [{"date": "2026-12-01", "t": "x"}], self.today))
+
     def test_no_feed(self):
         self.assertFalse(daily.sec_hint(None, "2026-08-20", [], self.today))
 
