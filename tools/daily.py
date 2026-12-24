@@ -79,9 +79,13 @@ def missed_days(last_success, today):
 def sec_hint(f, last_rd, evs, today):
     """SEC 有比上一季 rd 更新的財報 8-K → 可能是新財報。
     例外：公司已公告「未來」的財報日（events 裡有非預估、日期 ≥ 今天的項目），代表這份 8-K 不是財報
-    （例：MRVL 2026-11-02 的併購公告 8-K 2.02 沒有數字），不提示，否則會每天誤報到財報日。"""
+    （例：MRVL 2026-11-02 的併購公告 8-K 2.02 沒有數字），不提示，否則會每天誤報到財報日。
+    例外的例外：新一季的 10-Q／10-K 已經申報（報告期末晚於上一季公布日），就是真的提早公布，一定要提示
+    （例：CRWD 公告 12/1 公布，實際 2026-11-23 連同併購提早公布，被上面那條擋了 9 天）。"""
     if not (f and f.get("earnings8k") and last_rd and f["earnings8k"][0]["date"] > last_rd):
         return False
+    if any((p.get("period") or "") > last_rd for p in f.get("periodic") or []):
+        return True
     return not any(not e.get("est") and e["date"] >= today.isoformat() for e in evs)
 
 
@@ -121,7 +125,7 @@ def status(today):
             sure = [e for e in due if not e.get("est")]
             est = [e for e in due if e.get("est")]
             if hint and not sure:
-                todo.append(f"  {code}：{hint} → 快報（網頁上的公布日是預估，改成實際日期）")
+                todo.append(f"  {code}：{hint} → 快報（網頁上的公布日是預估或公司提早公布，改成實際日期）")
             elif sure:
                 todo.append(f"  {code}：{sure[0]['date']} {sure[0]['t'][:30]} → 快報")
             elif est:
