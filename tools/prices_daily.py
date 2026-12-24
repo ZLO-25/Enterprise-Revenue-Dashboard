@@ -14,9 +14,11 @@
   python3 tools/prices_daily.py                 # 抓價＋計算（Actions 用）
   python3 tools/prices_daily.py --recalc        # 不上網，只用現有收盤價重算（財報季度更新後；push 觸發）
   python3 tools/prices_daily.py --company nvda
+  python3 tools/prices_daily.py --restore-from <提交編號>…   # 抓價時，順便從舊提交的同一個檔補回 Yahoo 日線漏掉的日期
   python3 tools/prices_daily.py --stale-check   # 有公司最新收盤價落後超過 4 天（台股、韓股 12 天）→ 結束碼 1（每天最後一班用，紅燈＋GitHub 寄信）
+                                                # 同時檢查最近 10 天有沒有缺交易日（個股＋ETF）
 """
-import datetime as dt, json, os, sys, time, urllib.request
+import datetime as dt, json, os, subprocess, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -107,6 +109,106 @@ def fetch_rows(sym, frm=None, full=False):
             err = e
             time.sleep(10 * (i + 1))
     raise RuntimeError(f"{sym} 抓取失敗：{err}")
+
+
+def keep_saved(old, new, tol=TOL):
+    """Yahoo 日線有時會漏掉前幾天才給過的某一天（2026-12-22 實際發生）。已存檔、這次卻沒回來的日期 → 沿用存檔的原值，不讓覆寫蓋掉。
+    old、new：[[日期, 收盤]…]。只沿用「前後最近的共同日期收盤都一致（差 ≤ tol）」的列：對不上代表口徑變了（例如分割調整），寧可缺也不混用。
+    早於 new 起點的不管（視窗往前移）；存檔是 null（沒通過官方核對）的不沿用。回傳 (合併後的列, 沿用的日期)。"""
+    if not old or not new:
+        return new, []
+    n = {r[0]: r[1] for r in new}
+    o = {r[0]: r[1] for r in old}
+    common = sorted(d for d in n if n[d] is not None and o.get(d) is not None)
+    same = lambda d: abs(o[d] / n[d] - 1) <= tol
+    kept = []
+    for d in sorted(o):
+        if d in n or o[d] is None or d < new[0][0]:
+            continue
+        before = [x for x in common if x < d][-1:]
+        after = [x for x in common if x > d][:1]
+        if before and all(same(x) for x in before + after):
+            kept.append(d)
+        else:
+            log(f"   {d} 存檔有、來源沒有，但前後收盤對不上（口徑可能變了），不沿用")
+    return sorted(new + [[d, o[d]] for d in kept], key=lambda r: r[0]), kept
+
+
+def git_json(ref, path):
+    """某個提交裡的 JSON 檔（補回用）；沒有就 None。path 是絕對路徑。"""
+    r = subprocess.run(["git", "show", f"{ref}:{os.path.relpath(path, ROOT)}"], cwd=ROOT, capture_output=True, text=True)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def restore_refs(a):
+    """--restore-from 後面的提交編號（可多個）；讀不到的提交直接報錯，不默默略過。"""
+    if "--restore-from" not in a:
+        return []
+    refs = []
+    for x in a[a.index("--restore-from") + 1:]:
+        if x.startswith("--"):
+            break
+        refs.append(x)
+    for x in refs:
+        subprocess.run(["git", "cat-file", "-e", x + "^{commit}"], cwd=ROOT, check=True)
+    return refs
+
+
+def merge_saved(rows, old, path, refs):
+    """新抓的列＋目前存檔＋指定舊提交的存檔。回傳 (列, 不是這次來源給的日期)。"""
+    got = {r[0] for r in rows}
+    for x in [old] + [git_json(r, path) for r in refs]:
+        rows, _ = keep_saved((x or {}).get("rows"), rows)
+    kept = [r[0] for r in rows if r[0] not in got]
+    if kept:
+        log(f"   {os.path.basename(path)} 來源缺、沿用存檔：{'、'.join(kept[-5:])}")
+    return rows, kept
+
+
+def us_holidays(y):
+    """紐約證交所固定休市日（VIX 有些休市日仍有數字，要排除）。臨時休市不在內。"""
+    D = dt.date
+    nth = lambda m, wd, k: D(y, m, 1) + dt.timedelta(days=(wd - D(y, m, 1).weekday()) % 7 + 7 * (k - 1))
+    may31 = D(y, 5, 31)
+    out = {nth(1, 0, 3), nth(2, 0, 3), may31 - dt.timedelta(days=may31.weekday()), nth(9, 0, 1), nth(11, 3, 4)}
+    for m, d in ((1, 1), (6, 19), (7, 4), (12, 25)):
+        x = D(y, m, d)
+        if x.weekday() == 5 and m == 1:
+            continue                              # 元旦在週六：前一天照常開市
+        out.add(x + dt.timedelta(days={5: -1, 6: 1}.get(x.weekday(), 0)))
+    return {x.isoformat() for x in out}
+
+
+def find_gaps(groups, vix_dates, today, days=10):
+    """最近 days 天缺的交易日。groups＝{市場: {代號: [日期…]}}（市場 US／TW／KS…）。
+    美股：Cboe VIX 有收盤、又不是休市日，就應該有價；其他市場：同市場有任何一檔有那一天，就應該有。
+    只看每檔自己的頭尾之間（最新一天落後由 stale-check 另外看）。只有一檔的市場沒有對照，查不出來。"""
+    lo = (today - dt.timedelta(days=days)).isoformat()
+    hol = us_holidays(today.year) | us_holidays(today.year - 1)
+    out = []
+    for mk, files in groups.items():
+        want = {d for ds in files.values() for d in ds if d >= lo}
+        if mk == "US":
+            want |= {d for d in vix_dates if d >= lo and d not in hol}
+        for code, ds in files.items():
+            have = set(ds)
+            miss = [d for d in sorted(want) if ds and ds[0] < d < ds[-1] and d not in have]
+            if miss:
+                out.append((code, miss))
+    return out
+
+
+def gaps(today):
+    """讀現有檔案跑 find_gaps（個股＋ETF）。"""
+    groups = {}
+    ecfg = jload(os.path.join(ROOT, "data", "etf", "config.json")) or {}
+    items = [(c["code"], c["price"]["yahoo"], dfile(c["code"])) for c in companies()]
+    items += [(e["code"], e["yahoo"], os.path.join(ROOT, "data", "etf", "daily", e["code"] + ".json")) for e in ecfg.get("etfs") or []]
+    for code, sym, path in items:
+        mk = "US" if exch(sym) == US else sym.rsplit(".", 1)[1].replace("TWO", "TW")
+        groups.setdefault(mk, {})[code] = [r[0] for r in (jload(path) or {}).get("rows") or []]
+    vix = jload(os.path.join(ROOT, "data", "market", "vix-history.json")) or {}
+    return find_gaps(groups, [p[0] for p in vix.get("points") or []], today)
 
 
 def tw_official(kind, stock, d):
@@ -215,7 +317,10 @@ def main():
             if last is None or (today - dt.date.fromisoformat(last)).days > lim:
                 late.append(f"{c['code']}（最後 {last}）")
         log("每日收盤價落後（美股／ASML 超過 4 天、台韓股超過 12 天）：" + ("、".join(late) if late else "無"))
-        return 1 if late else 0
+        miss = [] if only else gaps(today)
+        log("最近 10 天缺交易日：" + ("、".join(f"{c}（{'、'.join(d)}）" for c, d in miss) if miss else "無"))
+        return 1 if late or miss else 0
+    refs = restore_refs(a)
     rc = 0
     for c in companies(only):
         code, pc = c["code"], c["price"]
@@ -224,14 +329,17 @@ def main():
             if recalc:
                 if not old:
                     continue
-                daily = {k: old[k] for k in ("symbol", "currency", "source", "fetched", "rows", "check") if k in old}
+                daily = {k: old[k] for k in ("symbol", "currency", "source", "fetched", "rows", "check", "kept") if k in old}
             else:
                 rows = fetch_rows(pc["yahoo"], pc.get("from"))
+                rows, kept = merge_saved(rows, old, dfile(code), refs)
                 chk = cross_check(pc, rows, old)
                 if pc.get("twse") or pc.get("tpex"):
                     time.sleep(3.2)               # 證交所／櫃買中心限速
                 daily = {"symbol": pc["yahoo"], "currency": pc["currency"], "source": SOURCE,
                          "fetched": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "rows": rows, "check": chk}
+                if kept:
+                    daily["kept"] = kept          # 來源這次沒給、沿用先前存檔的日期
             calc = calc_for(c, daily)
         except Exception as e:  # noqa: BLE001
             log(f"[{code}] 失敗：{e}")

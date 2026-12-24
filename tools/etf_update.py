@@ -450,6 +450,7 @@ def main(argv=None):
                 late.append(f"{e['code']}（最後 {last}）")
         log("ETF 收盤價落後（美股超過 4 天、台股超過 12 天）：" + ("、".join(late) if late else "無"))
         return 1 if late else 0
+    refs = PD.restore_refs(a)
     recalc, force_h = "--recalc" in a, "--holdings" in a
     today = dt.datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
     cos = jload(os.path.join(ROOT, "companies.json"))["companies"]
@@ -479,12 +480,15 @@ def main(argv=None):
         if e in etfs and not recalc:
             try:
                 rows = PD.fetch_rows(e["yahoo"], e.get("from"), full=True)   # ETF 頁要上市以來的完整歷史
+                rows, kept = PD.merge_saved(rows, daily, dpath, refs)
                 pc = {"twse": e["twse"]} if e.get("twse") else {}
                 chk = PD.cross_check(pc, rows, daily)
                 if pc:
                     time.sleep(3.2)                     # 證交所限速
                 new = {"symbol": e["yahoo"], "currency": e["currency"], "source": SOURCE,
                        "fetched": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "rows": rows, "check": chk}
+                if kept:
+                    new["kept"] = kept
                 if daily and daily.get("rows") == rows and daily.get("check") == chk:
                     new["fetched"] = daily.get("fetched")
                 if new != daily:
