@@ -1135,6 +1135,97 @@
       "artifact": "https://claude.ai/artifact/CY6SJ1sY6vZa2nrhpQg7Gn",
       "enabled": true,
       "cik": "0001051627"
+    },
+    {
+      "code": "cdns",
+      "name": "Cadence",
+      "nameEn": "Cadence Design Systems",
+      "ticker": "CDNS",
+      "exchange": "Nasdaq CDNS",
+      "sector": "軟體與網路服務",
+      "currency": "USD",
+      "frequency": "quarterly",
+      "path": "cdns/",
+      "schema": "v1",
+      "template": "generic",
+      "title": "Cadence 財報追蹤板",
+      "description": "Cadence（益華電腦，CDNS）每季營收、利潤率、GAAP 稀釋 EPS、現金流、未履約金額、財測與重要事件追蹤。",
+      "price": {
+        "yahoo": "CDNS",
+        "from": "2009-03",
+        "currency": "USD"
+      },
+      "primarySource": {
+        "n": "SEC EDGAR（10-Q、10-K、8-K）",
+        "url": "https://www.sec.gov/edgar/browse/?CIK=813672"
+      },
+      "tz": "US",
+      "artifact": "https://claude.ai/artifact/CY6SJ1sY6vZa2nrhpQg7Gn",
+      "enabled": false,
+      "cik": "0000813672"
+    },
+    {
+      "code": "lrcx",
+      "name": "科林研發",
+      "nameEn": "Lam Research",
+      "ticker": "LRCX",
+      "exchange": "Nasdaq LRCX",
+      "sector": "半導體",
+      "currency": "USD",
+      "frequency": "quarterly",
+      "path": "lrcx/",
+      "schema": "v1",
+      "template": "generic",
+      "title": "科林研發財報追蹤板",
+      "description": "科林研發（Lam Research，LRCX）每季營收、利潤率、GAAP 稀釋 EPS、現金流、中國占比、財測與重要事件追蹤。",
+      "price": {
+        "yahoo": "LRCX",
+        "from": "2009-09",
+        "currency": "USD"
+      },
+      "primarySource": {
+        "n": "SEC EDGAR（10-Q、10-K、8-K）",
+        "url": "https://www.sec.gov/edgar/browse/?CIK=707549"
+      },
+      "tz": "US",
+      "artifact": "https://claude.ai/artifact/CY6SJ1sY6vZa2nrhpQg7Gn",
+      "enabled": false,
+      "cik": "0000707549"
+    },
+    {
+      "code": "honhai",
+      "name": "鴻海",
+      "nameEn": "Hon Hai (Foxconn)",
+      "ticker": "2317",
+      "exchange": "TWSE 2317",
+      "sector": "硬體與網通",
+      "currency": "TWD",
+      "frequency": "quarterly",
+      "path": "honhai/",
+      "schema": "v1",
+      "template": "generic",
+      "title": "鴻海財報追蹤板",
+      "description": "鴻海（2317）2013 年以來每季營收、利潤率、基本 EPS（換成今天的股數基準）、現金流（IFRS 合併、百萬元新台幣）與重要事件追蹤。",
+      "price": {
+        "yahoo": "2317.TW",
+        "from": "2013-01",
+        "currency": "TWD",
+        "twse": "2317",
+        "adj": [
+          { "ex": "2013-09-09", "r": 1.1 },
+          { "ex": "2014-08-28", "r": 1.12 },
+          { "ex": "2015-09-03", "r": 1.05 },
+          { "ex": "2016-09-02", "r": 1.1 },
+          { "ex": "2018-10-26", "r": 0.8 }
+        ]
+      },
+      "primarySource": {
+        "n": "公開資訊觀測站：鴻海 IFRS 合併財務報告（t164sb01）",
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2317&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+      },
+      "tz": "TW",
+      "artifact": "https://claude.ai/artifact/CY6SJ1sY6vZa2nrhpQg7Gn",
+      "enabled": false
     }
   ]
 }

@@ -1,0 +1,70 @@
+{
+ "code": "cdns",
+ "status": "draft",
+ "updated": "2026-12-24",
+ "updatedBy": "Claude 整理（草稿，待 ZL 確認）",
+ "src": {
+  "n": "Cadence FY2025 10-K（2026-02-19 申報）第 1 項 Business",
+  "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm",
+  "date": "2026-02-19"
+ },
+ "products": [
+  {
+   "n": "晶片設計軟體（Core EDA）",
+   "d": "Virtuoso（類比電路）、Innovus（數位電路擺放與走線）、Jasper／Xcelium／Verisium（驗證），以及 Palladium、Protium 驗證硬體"
+  },
+  {
+   "n": "IP（現成電路設計）",
+   "d": "HBM、PCIe、UCIe 等高速介面、Tensilica 處理器、Arm Artisan 基礎 IP、Secure-IC 安全 IP"
+  },
+  {
+   "n": "系統設計與分析（SDA）",
+   "d": "Allegro X（電路板）、Sigrity／Clarity（訊號）、Celsius（散熱）、Fidelity（流體）、BETA CAE、Millennium 平台"
+  }
+ ],
+ "pains": [
+  "晶片越來越複雜，要同時顧效能、耗電與面積 → 自動化設計與 AI 最佳化工具",
+  "晶片做錯重來代價極高 → 量產前先用軟體與專用硬體反覆驗證",
+  "高速介面自己從頭設計太慢 → 買現成、驗證過的 IP",
+  "散熱、電磁、結構互相影響 → 從晶片到整機的多物理模擬"
+ ],
+ "claims": [
+  "自述 Virtuoso 是客製與類比晶片設計的「業界標準」（10-K）",
+  "客戶多簽 2～3 年的授權，期末未履約金額 78 億美元，其中約 53% 會在 12 個月內認列（10-K）",
+  "維護與產品收入占 91%、服務占 9%（10-K）"
+ ],
+ "moat": [
+  "轉換成本極高：工程師的設計流程、檔案與晶圓廠製程套件都綁在工具上，換一套等於重新訓練整個團隊。全球主要供應商只有 Cadence、新思科技（Synopsys）與西門子 EDA。",
+  "隨晶片複雜度收錢：不管哪家晶片公司贏，都要用設計工具；營收按合約分期認列，比晶片股平穩。",
+  "較弱的一面：中國占營收 16%，出口管制 2025 年曾一度中斷供貨；AI 代理若讓所需工程師與授權數變少，按人數或時間授權的收費方式會受考驗；大型併購（Hexagon 約 30 億美元）讓 GAAP 營業利益率下降。"
+ ],
+ "notes": [
+  "10-K 的產品比例只給百分比（四捨五入到整數），沒有金額"
+ ],
+ "mix": {
+  "period": "FY2025（2025 年全年）",
+  "unit": "%",
+  "total": 100,
+  "items": [
+   {
+    "n": "晶片設計軟體 Core EDA",
+    "v": 70
+   },
+   {
+    "n": "系統設計與分析 SDA",
+    "v": 16
+   },
+   {
+    "n": "IP",
+    "v": 14
+   }
+  ],
+  "src": {
+   "n": "Cadence FY2025 10-K",
+   "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/cdns-20251231.htm"
+  },
+  "notes": [
+   "公司只揭露百分比，所以總數寫 100"
+  ]
+ }
+}
