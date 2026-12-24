@@ -213,9 +213,9 @@ def flow(facts, end, prev_end, kind):
 
 
 def cover(facts, ends, E):
-    """資產負債表沒有股數時，用 10-Q／10-K 封面的流通股數（dei:EntityCommonStockSharesOutstanding，期末後 100 天內最早的一筆）。"""
+    """資產負債表沒有股數時，用 10-Q／10-K 封面的流通股數（dei:EntityCommonStockSharesOutstanding，期末後 100 天內最早的一筆；封面日期寫成期末日當天的公司也算，例如 Cadence）。"""
     lim = (dt.date.fromisoformat(E) + dt.timedelta(days=100)).isoformat()
-    best = [f for f in facts if E < f["end"] <= lim and f.get("form") in ("10-Q", "10-K")]
+    best = [f for f in facts if E <= f["end"] <= lim and f.get("form") in ("10-Q", "10-K")]
     if not best:
         return None, None
     return sorted(best, key=lambda f: f["end"])[0], "dei:EntityCommonStockSharesOutstanding（封面）"

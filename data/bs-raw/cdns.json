@@ -1,0 +1,5817 @@
+{
+"code": "cdns",
+"fetched": "2026-12-24T05:27Z",
+"splits": [],
+"niCand": {
+"2009-07-04": -74.4,
+"2009-10-03": -14.0,
+"2010-04-03": -11.8,
+"2010-07-03": 48.6,
+"2010-10-02": 126.8,
+"2011-04-02": 6.3,
+"2011-07-02": 26.9,
+"2011-10-01": 28.1,
+"2012-03-31": 31.1,
+"2012-06-30": 36.4,
+"2012-09-29": 58.6,
+"2013-03-30": 78.6,
+"2013-06-29": 9.4,
+"2013-09-28": 38.5,
+"2014-03-29": 33.1,
+"2014-06-28": 23.3,
+"2014-09-27": 37.5,
+"2015-04-04": 36.3,
+"2015-07-04": 58.2,
+"2015-10-03": 77.6,
+"2016-04-02": 50.6,
+"2016-07-02": 49.3,
+"2016-10-01": 64.7,
+"2017-04-01": 68.3,
+"2017-07-01": 69.1,
+"2017-09-30": 81.2,
+"2018-03-31": 72.9,
+"2018-06-30": 75.1,
+"2018-09-29": 99.3,
+"2019-03-30": 120.6,
+"2019-06-29": 107.2,
+"2019-09-28": 101.5,
+"2020-03-28": 124.0,
+"2020-06-27": 131.3,
+"2020-09-26": 161.6,
+"2021-04-03": 187.2,
+"2021-07-03": 155.9,
+"2021-10-02": 176.3,
+"2022-04-02": 235.3,
+"2022-07-02": 186.9,
+"2022-10-01": 186.3,
+"2023-03-31": 241.8,
+"2023-06-30": 221.1,
+"2023-09-30": 254.3,
+"2024-03-31": 247.6,
+"2024-06-30": 229.5,
+"2024-09-30": 238.1,
+"2025-03-31": 273.6,
+"2025-06-30": 160.1,
+"2025-09-30": 287.1,
+"2026-03-31": 335.7,
+"2026-06-30": 367.1,
+"2026-09-30": 289.7,
+"2010-01-02": 1.8,
+"2011-01-01": -37.0,
+"2011-12-31": 10.9,
+"2012-12-29": 313.9,
+"2013-12-28": 37.7,
+"2015-01-03": 65.0,
+"2016-01-02": 80.4,
+"2016-12-31": 38.5,
+"2017-12-30": -14.4,
+"2018-12-29": 98.4,
+"2019-12-28": 659.7,
+"2021-01-02": 173.7,
+"2022-01-01": 176.6,
+"2022-12-31": 240.4,
+"2023-12-31": 323.9,
+"2024-12-31": 340.2,
+"2025-12-31": 388.1
+},
+"quarters": [
+{
+"q": "1Q09",
+"end": null,
+"vals": {},
+"prov": {},
+"why": {
+"*": "淨利對不上 SEC 季度資料（可能早於 XBRL 或公司尚未上市）"
+}
+},
+{
+"q": "2Q09",
+"end": "2009-07-04",
+"vals": {
+"dilSh": 256.883,
+"tax": 10.78,
+"cash": 556.925
+},
+"prov": {
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+]
+},
+"why": {
+"equity": "缺 StockholdersEquity",
+"shOut": "缺 CommonStockSharesOutstanding",
+"pretax": "讀不到單季值",
+"buyback": "讀不到單季值",
+"sbc": "讀不到單季值",
+"debt": "缺 UnsecuredLongTermDebt/LongTermDebtNoncurrent"
+}
+},
+{
+"q": "3Q09",
+"end": "2009-10-03",
+"vals": {
+"dilSh": 259.193,
+"tax": -0.455,
+"sbc": 14.455,
+"cash": 570.617
+},
+"prov": {
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+]
+},
+"why": {
+"equity": "缺 StockholdersEquity",
+"shOut": "缺 CommonStockSharesOutstanding",
+"pretax": "讀不到單季值",
+"buyback": "讀不到單季值",
+"debt": "缺 UnsecuredLongTermDebt/LongTermDebtNoncurrent"
+}
+},
+{
+"q": "4Q09",
+"end": "2010-01-02",
+"vals": {
+"equity": 108.373,
+"shOut": 268.649,
+"tax": -15.603,
+"sbc": 11.016,
+"cash": 569.115,
+"debt": 436.012
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000950123-11-017955",
+"filed": "2011-02-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001193125-12-076117",
+"filed": "2012-02-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001193125-12-076117",
+"filed": "2012-02-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000950123-11-017955",
+"filed": "2011-02-24"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000950123-11-017955",
+"filed": "2011-02-24"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值",
+"pretax": "讀不到單季值",
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "1Q10",
+"end": "2010-04-03",
+"vals": {
+"shOut": 266.244,
+"dilSh": 262.597,
+"tax": 5.008,
+"sbc": 10.372,
+"cash": 619.303
+},
+"prov": {
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+]
+},
+"why": {
+"equity": "缺 StockholdersEquity",
+"pretax": "讀不到單季值",
+"buyback": "讀不到單季值",
+"debt": "缺 UnsecuredLongTermDebt/LongTermDebtNoncurrent"
+}
+},
+{
+"q": "2Q10",
+"end": "2010-07-03",
+"vals": {
+"equity": 162.68,
+"shOut": 266.244,
+"dilSh": 266.423,
+"pretax": -5.853,
+"tax": -54.46,
+"sbc": 10.435,
+"cash": 475.603,
+"debt": 541.767
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000950123-10-072486",
+"filed": "2010-08-04"
+}
+]
+},
+"why": {
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "3Q10",
+"end": "2010-10-02",
+"vals": {
+"equity": 295.987,
+"shOut": 267.211,
+"dilSh": 263.302,
+"pretax": -16.466,
+"tax": -143.219,
+"buyback": 0.0,
+"sbc": 12.01,
+"cash": 509.035,
+"debt": 548.093
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000950123-10-098122",
+"filed": "2010-10-29"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q10",
+"end": "2011-01-01",
+"vals": {
+"equity": 276.654,
+"shOut": 267.116,
+"pretax": -33.672,
+"tax": 3.365,
+"buyback": 0.0,
+"sbc": 10.643,
+"cash": 557.409,
+"debt": 549.662
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0001193125-12-076117",
+"filed": "2012-02-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0001193125-12-076117",
+"filed": "2012-02-24"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0001193125-12-076117",
+"filed": "2012-02-24"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q11",
+"end": "2011-04-02",
+"vals": {
+"equity": 297.706,
+"shOut": 268.942,
+"dilSh": 268.578,
+"pretax": 11.027,
+"tax": 4.704,
+"sbc": 9.357,
+"cash": 612.208,
+"debt": 556.197
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000950123-11-041834",
+"filed": "2011-04-29"
+}
+]
+},
+"why": {
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "2Q11",
+"end": "2011-07-02",
+"vals": {
+"equity": 331.316,
+"shOut": 269.103,
+"dilSh": 270.885,
+"pretax": 22.583,
+"tax": -4.325,
+"buyback": 0.0,
+"sbc": 10.341,
+"cash": 665.317,
+"debt": 562.785
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000950123-11-070291",
+"filed": "2011-07-29"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q11",
+"end": "2011-10-01",
+"vals": {
+"equity": 376.596,
+"shOut": 272.334,
+"dilSh": 270.741,
+"pretax": 28.591,
+"tax": 0.485,
+"sbc": 11.891,
+"cash": 696.101,
+"debt": 569.512
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0001193125-11-286241",
+"filed": "2011-10-28"
+}
+]
+},
+"why": {
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "4Q11",
+"end": "2011-12-31",
+"vals": {
+"equity": 411.13,
+"shOut": 272.68,
+"pretax": 33.225,
+"tax": 22.333,
+"buyback": 0.0,
+"sbc": 11.999,
+"cash": 601.602,
+"debt": 425.981
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q12",
+"end": "2012-03-31",
+"vals": {
+"equity": 460.752,
+"shOut": 274.641,
+"dilSh": 277.733,
+"pretax": 39.247,
+"tax": 8.143,
+"sbc": 11.525,
+"cash": 659.687,
+"debt": 431.112
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0001193125-12-191236",
+"filed": "2012-04-27"
+}
+]
+},
+"why": {
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "2Q12",
+"end": "2012-06-30",
+"vals": {
+"equity": 502.013,
+"shOut": 274.894,
+"dilSh": 275.318,
+"pretax": 45.723,
+"tax": 9.337,
+"sbc": 10.361,
+"cash": 661.658,
+"debt": 436.298
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0001193125-12-316862",
+"filed": "2012-07-26"
+}
+]
+},
+"why": {
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "3Q12",
+"end": "2012-09-29",
+"vals": {
+"equity": 588.388,
+"shOut": 280.008,
+"dilSh": 283.328,
+"pretax": 50.573,
+"tax": -8.011,
+"sbc": 12.399,
+"cash": 649.099,
+"debt": 441.623
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0001445305-12-003230",
+"filed": "2012-10-25"
+}
+]
+},
+"why": {
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "4Q12",
+"end": "2012-12-29",
+"vals": {
+"equity": 915.171,
+"shOut": 280.644,
+"pretax": 52.728,
+"tax": -261.146,
+"sbc": 13.276,
+"cash": 726.357,
+"debt": 447.011
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"debt": [
+{
+"c": "ConvertibleLongTermNotesPayable",
+"acc": "0000813672-13-000007",
+"filed": "2013-02-21"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-14-000008",
+"filed": "2014-02-20"
+},
+{
+"c": "LineOfCreditFacilityAmountOutstanding",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值",
+"buyback": "讀不到單季值"
+}
+},
+{
+"q": "1Q13",
+"end": "2013-03-30",
+"vals": {
+"equity": 1019.673,
+"shOut": 282.995,
+"dilSh": 292.151,
+"pretax": 51.049,
+"tax": -27.56,
+"buyback": 0.0,
+"sbc": 13.81,
+"cash": 810.152,
+"debt": 452.571
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"debt": [
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-13-000015",
+"filed": "2013-04-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q13",
+"end": "2013-06-29",
+"vals": {
+"equity": 1040.26,
+"shOut": 283.941,
+"dilSh": 294.443,
+"pretax": 37.632,
+"tax": 28.203,
+"buyback": 0.0,
+"sbc": 15.111,
+"cash": 577.233,
+"debt": 558.179
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"debt": [
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+},
+{
+"c": "LineOfCreditFacilityAmountOutstanding",
+"acc": "0000813672-13-000021",
+"filed": "2013-07-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q13",
+"end": "2013-09-28",
+"vals": {
+"equity": 1096.206,
+"shOut": 287.743,
+"dilSh": 296.958,
+"pretax": 40.882,
+"tax": 2.382,
+"buyback": 0.0,
+"sbc": 18.566,
+"cash": 620.403,
+"debt": 513.837
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"debt": [
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+},
+{
+"c": "LineOfCreditFacilityAmountOutstanding",
+"acc": "0000813672-13-000027",
+"filed": "2013-10-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q13",
+"end": "2013-12-28",
+"vals": {
+"equity": 1156.105,
+"shOut": 288.133,
+"pretax": 29.433,
+"tax": -8.272,
+"buyback": 0.0,
+"sbc": 18.798,
+"cash": 536.26,
+"debt": 324.826
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+},
+{
+"c": "LineOfCreditFacilityAmountOutstanding",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-15-000008",
+"filed": "2015-02-20"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q14",
+"end": "2014-03-29",
+"vals": {
+"equity": 1214.202,
+"shOut": 289.512,
+"dilSh": 301.034,
+"pretax": 38.426,
+"tax": 5.356,
+"buyback": 12.517,
+"sbc": 18.864,
+"cash": 532.761,
+"debt": 329.058
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"debt": [
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-14-000013",
+"filed": "2014-04-21"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q14",
+"end": "2014-06-28",
+"vals": {
+"equity": 1260.484,
+"shOut": 290.04,
+"dilSh": 305.755,
+"pretax": 29.763,
+"tax": 6.5,
+"buyback": 12.515,
+"sbc": 19.077,
+"cash": 557.416,
+"debt": 433.333
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"debt": [
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+},
+{
+"c": "LineOfCreditFacilityAmountOutstanding",
+"acc": "0000813672-14-000021",
+"filed": "2014-07-21"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q14",
+"end": "2014-09-27",
+"vals": {
+"equity": 1284.727,
+"shOut": 292.72,
+"dilSh": 309.995,
+"pretax": 46.109,
+"tax": 8.574,
+"buyback": 37.543,
+"sbc": 22.877,
+"cash": 500.483,
+"debt": 337.711
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"debt": [
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-14-000026",
+"filed": "2014-10-20"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q14",
+"end": "2015-01-03",
+"vals": {
+"equity": 1333.574,
+"shOut": 291.584,
+"pretax": 66.704,
+"tax": 1.674,
+"buyback": 37.542,
+"sbc": 22.974,
+"cash": 932.161,
+"debt": 691.175
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q15",
+"end": "2015-04-04",
+"vals": {
+"equity": 1363.19,
+"shOut": 292.673,
+"dilSh": 311.847,
+"pretax": 42.312,
+"tax": 6.053,
+"buyback": 36.797,
+"sbc": 21.861,
+"cash": 887.736,
+"debt": 642.372
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-15-000013",
+"filed": "2015-04-27"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q15",
+"end": "2015-07-04",
+"vals": {
+"equity": 1397.215,
+"shOut": 291.38,
+"dilSh": 313.665,
+"pretax": 69.571,
+"tax": 11.411,
+"buyback": 56.279,
+"sbc": 21.703,
+"cash": 647.851,
+"debt": 348.733
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-15-000024",
+"filed": "2015-07-27"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q15",
+"end": "2015-10-03",
+"vals": {
+"equity": 1384.562,
+"shOut": 297.496,
+"dilSh": 313.186,
+"pretax": 75.563,
+"tax": -2.061,
+"buyback": 120.059,
+"sbc": 24.117,
+"cash": 616.091,
+"debt": 348.76
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-15-000032",
+"filed": "2015-10-27"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q15",
+"end": "2016-01-02",
+"vals": {
+"equity": 1376.115,
+"shOut": 309.392,
+"pretax": 80.15,
+"tax": -0.224,
+"buyback": 120.054,
+"sbc": 24.66,
+"cash": 616.686,
+"debt": 343.288
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-17-000006",
+"filed": "2017-02-10"
+},
+{
+"c": "ConvertibleNotesPayableCurrent",
+"acc": "0000813672-16-000040",
+"filed": "2016-02-18"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q16",
+"end": "2016-04-02",
+"vals": {
+"equity": 1234.052,
+"shOut": 300.862,
+"dilSh": 303.434,
+"pretax": 57.442,
+"tax": 6.88,
+"buyback": 240.0,
+"sbc": 24.632,
+"cash": 810.4,
+"debt": 692.862
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+},
+{
+"c": "LineOfCredit",
+"acc": "0000813672-16-000045",
+"filed": "2016-04-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q16",
+"end": "2016-07-02",
+"vals": {
+"equity": 1075.393,
+"shOut": 292.339,
+"dilSh": 295.201,
+"pretax": 63.852,
+"tax": 14.517,
+"buyback": 240.1,
+"sbc": 25.356,
+"cash": 669.573,
+"debt": 693.073
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+},
+{
+"c": "LineOfCredit",
+"acc": "0000813672-16-000050",
+"filed": "2016-07-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q16",
+"end": "2016-10-01",
+"vals": {
+"equity": 926.796,
+"shOut": 286.715,
+"dilSh": 287.473,
+"pretax": 63.625,
+"tax": -1.087,
+"buyback": 240.096,
+"sbc": 29.998,
+"cash": 524.333,
+"debt": 693.277
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-16-000056",
+"filed": "2016-10-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q16",
+"end": "2016-12-31",
+"vals": {
+"equity": 741.77,
+"shOut": 278.099,
+"pretax": 52.234,
+"tax": 13.757,
+"buyback": 240.093,
+"sbc": 29.231,
+"cash": 465.232,
+"debt": 693.493
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-18-000008",
+"filed": "2018-02-20"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q17",
+"end": "2017-04-01",
+"vals": {
+"equity": 840.592,
+"shOut": 279.601,
+"dilSh": 277.736,
+"pretax": 74.182,
+"tax": 5.923,
+"buyback": 0.0,
+"sbc": 27.436,
+"cash": 544.128,
+"debt": 693.709
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-17-000011",
+"filed": "2017-04-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q17",
+"end": "2017-07-01",
+"vals": {
+"equity": 951.793,
+"shOut": 280.201,
+"dilSh": 279.526,
+"pretax": 77.366,
+"tax": 8.239,
+"buyback": 0.0,
+"sbc": 30.482,
+"cash": 655.998,
+"debt": 643.927
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-17-000017",
+"filed": "2017-07-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q17",
+"end": "2017-09-30",
+"vals": {
+"equity": 1010.74,
+"shOut": 282.36,
+"dilSh": 281.4,
+"pretax": 86.547,
+"tax": 5.39,
+"buyback": 50.013,
+"sbc": 36.09,
+"cash": 678.284,
+"debt": 644.146
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-17-000023",
+"filed": "2017-10-26"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q17",
+"end": "2017-12-30",
+"vals": {
+"equity": 989.202,
+"shOut": 282.067,
+"pretax": 76.951,
+"tax": 91.393,
+"buyback": 50.012,
+"sbc": 36.015,
+"cash": 688.087,
+"debt": 729.369
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+},
+{
+"c": "LongTermDebtCurrent",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-19-000008",
+"filed": "2019-02-27"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q18",
+"end": "2018-03-31",
+"vals": {
+"equity": 1142.298,
+"shOut": 281.906,
+"dilSh": 281.651,
+"pretax": 78.169,
+"tax": 5.284,
+"buyback": 50.013,
+"sbc": 37.901,
+"cash": 746.968,
+"debt": 689.592
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+},
+{
+"c": "LongTermDebtCurrent",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-18-000014",
+"filed": "2018-04-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q18",
+"end": "2018-06-30",
+"vals": {
+"equity": 1187.988,
+"shOut": 282.808,
+"dilSh": 280.774,
+"pretax": 90.025,
+"tax": 14.876,
+"buyback": 50.012,
+"sbc": 40.956,
+"cash": 819.54,
+"debt": 644.818
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+},
+{
+"c": "LongTermDebtCurrent",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-18-000020",
+"filed": "2018-07-23"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q18",
+"end": "2018-09-29",
+"vals": {
+"equity": 1257.417,
+"shOut": 282.142,
+"dilSh": 281.646,
+"pretax": 99.559,
+"tax": 0.241,
+"buyback": 50.011,
+"sbc": 46.264,
+"cash": 544.585,
+"debt": 345.113
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-18-000025",
+"filed": "2018-10-22"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q18",
+"end": "2018-12-29",
+"vals": {
+"equity": 1288.401,
+"shOut": 280.015,
+"pretax": 108.637,
+"tax": 10.212,
+"buyback": 100.023,
+"sbc": 42.594,
+"cash": 533.298,
+"debt": 445.291
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-20-000007",
+"filed": "2020-02-24"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q19",
+"end": "2019-03-30",
+"vals": {
+"equity": 1365.837,
+"shOut": 281.03,
+"dilSh": 280.615,
+"pretax": 128.246,
+"tax": 7.691,
+"buyback": 81.114,
+"sbc": 42.253,
+"cash": 538.898,
+"debt": 395.47
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-19-000014",
+"filed": "2019-04-22"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q19",
+"end": "2019-06-29",
+"vals": {
+"equity": 1430.545,
+"shOut": 280.153,
+"dilSh": 281.054,
+"pretax": 128.589,
+"tax": 21.354,
+"buyback": 75.006,
+"sbc": 44.257,
+"cash": 633.415,
+"debt": 345.652
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-19-000022",
+"filed": "2019-07-22"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q19",
+"end": "2019-09-28",
+"vals": {
+"equity": 1480.262,
+"shOut": 280.593,
+"dilSh": 280.666,
+"pretax": 116.708,
+"tax": 15.194,
+"buyback": 75.011,
+"sbc": 48.279,
+"cash": 655.216,
+"debt": 345.833
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-19-000027",
+"filed": "2019-10-21"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q19",
+"end": "2019-12-28",
+"vals": {
+"equity": 2102.894,
+"shOut": 279.855,
+"pretax": 105.425,
+"tax": -554.25,
+"buyback": 75.017,
+"sbc": 46.758,
+"cash": 705.21,
+"debt": 346.019
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q20",
+"end": "2020-03-28",
+"vals": {
+"equity": 2157.994,
+"shOut": 279.187,
+"dilSh": 279.265,
+"pretax": 130.18,
+"tax": 6.192,
+"buyback": 100.022,
+"sbc": 46.482,
+"cash": 946.285,
+"debt": 696.205
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-20-000013",
+"filed": "2020-04-20"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q20",
+"end": "2020-06-27",
+"vals": {
+"equity": 2256.631,
+"shOut": 278.794,
+"dilSh": 279.08,
+"pretax": 150.666,
+"tax": 19.378,
+"buyback": 75.014,
+"sbc": 46.907,
+"cash": 1189.186,
+"debt": 696.394
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-20-000020",
+"filed": "2020-07-20"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q20",
+"end": "2020-09-26",
+"vals": {
+"equity": 2395.718,
+"shOut": 278.931,
+"dilSh": 280.024,
+"pretax": 165.713,
+"tax": 4.083,
+"buyback": 75.011,
+"sbc": 45.334,
+"cash": 1306.564,
+"debt": 696.584
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-20-000027",
+"filed": "2020-10-19"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q20",
+"end": "2021-01-02",
+"vals": {
+"equity": 2493.018,
+"shOut": 278.941,
+"pretax": 186.189,
+"tax": 12.451,
+"buyback": 130.017,
+"sbc": 58.545,
+"cash": 928.432,
+"debt": 346.793
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-22-000012",
+"filed": "2022-02-22"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-21-000021",
+"filed": "2021-05-14"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q21",
+"end": "2021-04-03",
+"vals": {
+"equity": 2542.432,
+"shOut": 278.265,
+"dilSh": 280.14,
+"pretax": 202.421,
+"tax": 15.252,
+"buyback": 172.267,
+"sbc": 52.596,
+"cash": 742.981,
+"debt": 346.988
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-21-000016",
+"filed": "2021-04-26"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q21",
+"end": "2021-07-03",
+"vals": {
+"equity": 2516.743,
+"shOut": 276.78,
+"dilSh": 278.558,
+"pretax": 183.265,
+"tax": 27.365,
+"buyback": 220.023,
+"sbc": 50.518,
+"cash": 847.16,
+"debt": 347.186
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-21-000028",
+"filed": "2021-07-26"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q21",
+"end": "2021-10-02",
+"vals": {
+"equity": 2631.262,
+"shOut": 277.141,
+"dilSh": 278.311,
+"pretax": 188.695,
+"tax": 12.388,
+"buyback": 110.011,
+"sbc": 52.746,
+"cash": 1013.819,
+"debt": 347.385
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-21-000037",
+"filed": "2021-10-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q21",
+"end": "2022-01-01",
+"vals": {
+"equity": 2740.675,
+"shOut": 276.796,
+"pretax": 194.054,
+"tax": 17.475,
+"buyback": 109.996,
+"sbc": 54.23,
+"cash": 1088.94,
+"debt": 347.588
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-23-000011",
+"filed": "2023-02-13"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q22",
+"end": "2022-04-02",
+"vals": {
+"equity": 2760.183,
+"shOut": 275.759,
+"dilSh": 276.918,
+"pretax": 309.921,
+"tax": 74.586,
+"buyback": 250.016,
+"sbc": 59.469,
+"cash": 1134.752,
+"debt": 347.792
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-22-000022",
+"filed": "2022-04-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q22",
+"end": "2022-07-02",
+"vals": {
+"equity": 2625.229,
+"shOut": 273.87,
+"dilSh": 275.172,
+"pretax": 272.645,
+"tax": 85.725,
+"buyback": 350.033,
+"sbc": 64.27,
+"cash": 1029.544,
+"debt": 347.999
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-22-000037",
+"filed": "2022-07-25"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q22",
+"end": "2022-10-01",
+"vals": {
+"equity": 2708.128,
+"shOut": 274.316,
+"dilSh": 274.957,
+"pretax": 252.272,
+"tax": 65.967,
+"buyback": 150.013,
+"sbc": 73.451,
+"cash": 1026.051,
+"debt": 797.799
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-22-000054",
+"filed": "2022-10-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q22",
+"end": "2022-12-31",
+"vals": {
+"equity": 2745.113,
+"shOut": 272.675,
+"pretax": 210.525,
+"tax": -29.867,
+"buyback": 300.029,
+"sbc": 73.249,
+"cash": 882.325,
+"debt": 748.078
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+},
+{
+"c": "UnsecuredDebtCurrent",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q23",
+"end": "2023-03-31",
+"vals": {
+"equity": 2940.876,
+"shOut": 272.684,
+"dilSh": 273.159,
+"pretax": 321.487,
+"tax": 79.683,
+"buyback": 125.01,
+"sbc": 74.288,
+"cash": 916.963,
+"debt": 678.301
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-23-000025",
+"filed": "2023-04-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q23",
+"end": "2023-06-30",
+"vals": {
+"equity": 2908.455,
+"shOut": 271.79,
+"dilSh": 272.996,
+"pretax": 298.424,
+"tax": 77.304,
+"buyback": 325.109,
+"sbc": 76.608,
+"cash": 873.925,
+"debt": 648.551
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-23-000041",
+"filed": "2023-07-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q23",
+"end": "2023-09-30",
+"vals": {
+"equity": 3113.894,
+"shOut": 272.062,
+"dilSh": 272.427,
+"pretax": 299.953,
+"tax": 45.632,
+"buyback": 125.008,
+"sbc": 88.032,
+"cash": 961.982,
+"debt": 648.801
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-23-000068",
+"filed": "2023-10-23"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q23",
+"end": "2023-12-31",
+"vals": {
+"equity": 3404.271,
+"shOut": 271.706,
+"pretax": 362.062,
+"tax": 38.163,
+"buyback": 125.007,
+"sbc": 86.683,
+"cash": 1008.152,
+"debt": 649.056
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+},
+{
+"c": "UnsecuredDebtCurrent",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-24-000034",
+"filed": "2024-02-14"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q24",
+"end": "2024-03-31",
+"vals": {
+"equity": 3567.596,
+"shOut": 272.134,
+"dilSh": 273.544,
+"pretax": 310.043,
+"tax": 62.4,
+"buyback": 125.006,
+"sbc": 88.129,
+"cash": 1012.418,
+"debt": 649.312
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+},
+{
+"c": "UnsecuredDebtCurrent",
+"acc": "0000813672-24-000092",
+"filed": "2024-04-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q24",
+"end": "2024-06-30",
+"vals": {
+"equity": 4260.892,
+"shOut": 273.82,
+"dilSh": 273.52,
+"pretax": 315.71,
+"tax": 86.19,
+"buyback": 125.004,
+"sbc": 87.569,
+"cash": 1058.955,
+"debt": 1348.667
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+},
+{
+"c": "UnsecuredDebtCurrent",
+"acc": "0000813672-24-000155",
+"filed": "2024-07-24"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q24",
+"end": "2024-09-30",
+"vals": {
+"equity": 4563.338,
+"shOut": 274.263,
+"dilSh": 273.958,
+"pretax": 333.414,
+"tax": 95.303,
+"buyback": 150.008,
+"sbc": 109.013,
+"cash": 2786.04,
+"debt": 2825.19
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+},
+{
+"c": "UnsecuredDebtCurrent",
+"acc": "0000813672-24-000192",
+"filed": "2024-10-30"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q24",
+"end": "2024-12-31",
+"vals": {
+"equity": 4673.578,
+"shOut": 273.851,
+"pretax": 436.652,
+"tax": 96.442,
+"buyback": 150.008,
+"sbc": 106.508,
+"cash": 2644.03,
+"debt": 2476.183
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+},
+{
+"c": "UnsecuredDebtCurrent",
+"acc": "0000813672-25-000024",
+"filed": "2025-02-21"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q25",
+"end": "2025-03-31",
+"vals": {
+"equity": 4776.257,
+"shOut": 273.042,
+"dilSh": 273.631,
+"pretax": 355.692,
+"tax": 82.113,
+"buyback": 350.007,
+"sbc": 107.613,
+"cash": 2777.674,
+"debt": 2477.159
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-25-000051",
+"filed": "2025-04-30"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q25",
+"end": "2025-06-30",
+"vals": {
+"equity": 5006.538,
+"shOut": 272.49,
+"dilSh": 272.899,
+"pretax": 280.607,
+"tax": 120.556,
+"buyback": 175.009,
+"sbc": 118.325,
+"cash": 2822.762,
+"debt": 2478.145
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-25-000113",
+"filed": "2025-07-30"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q25",
+"end": "2025-09-30",
+"vals": {
+"equity": 5199.002,
+"shOut": 272.201,
+"dilSh": 273.798,
+"pretax": 392.783,
+"tax": 105.661,
+"buyback": 200.009,
+"sbc": 116.073,
+"cash": 2753.246,
+"debt": 2479.142
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-25-000148",
+"filed": "2025-10-29"
+}
+]
+},
+"why": {}
+},
+{
+"q": "4Q25",
+"end": "2025-12-31",
+"vals": {
+"equity": 5474.181,
+"shOut": 271.799,
+"pretax": 492.961,
+"tax": 104.825,
+"buyback": 200.009,
+"sbc": 113.164,
+"cash": 3001.317,
+"debt": 2480.15
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"shOut": [
+{
+"c": "CommonStockSharesOutstanding",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000016",
+"filed": "2026-02-19"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+},
+{
+"c": "LongTermDebtCurrent",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+]
+},
+"why": {
+"dilSh": "讀不到單季值"
+}
+},
+{
+"q": "1Q26",
+"end": "2026-03-31",
+"vals": {
+"equity": 6561.463,
+"shOut": 275.816,
+"dilSh": 273.725,
+"pretax": 428.103,
+"tax": 92.443,
+"buyback": 200.0,
+"sbc": 138.183,
+"cash": 1406.668,
+"debt": 2906.17
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-26-000047",
+"filed": "2026-05-01"
+}
+]
+},
+"why": {}
+},
+{
+"q": "2Q26",
+"end": "2026-06-30",
+"vals": {
+"equity": 6857.963,
+"shOut": 275.393,
+"dilSh": 276.163,
+"pretax": 510.234,
+"tax": 143.158,
+"buyback": 200.006,
+"sbc": 146.89,
+"cash": 1440.443,
+"debt": 2482.2
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+],
+"debt": [
+{
+"c": "UnsecuredLongTermDebt",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-26-000092",
+"filed": "2026-07-29"
+}
+]
+},
+"why": {}
+},
+{
+"q": "3Q26",
+"end": "2026-09-30",
+"vals": {
+"equity": 6875.251,
+"shOut": 274.379,
+"dilSh": 275.278,
+"pretax": 408.335,
+"tax": 118.588,
+"buyback": 400.019,
+"sbc": 144.763,
+"cash": 1452.02,
+"debt": 2633.242
+},
+"prov": {
+"equity": [
+{
+"c": "StockholdersEquity",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"shOut": [
+{
+"c": "dei:EntityCommonStockSharesOutstanding（封面）",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"dilSh": [
+{
+"c": "WeightedAverageNumberOfDilutedSharesOutstanding",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"pretax": [
+{
+"c": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"tax": [
+{
+"c": "IncomeTaxExpenseBenefit",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"buyback": [
+{
+"c": "PaymentsForRepurchaseOfCommonStock",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"sbc": [
+{
+"c": "ShareBasedCompensation",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"cash": [
+{
+"c": "CashAndCashEquivalentsAtCarryingValue",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+],
+"debt": [
+{
+"c": "LongTermDebtNoncurrent",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+},
+{
+"c": "LongTermDebtCurrent",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+},
+{
+"c": "LinesOfCreditCurrent",
+"acc": "0000813672-26-000121",
+"filed": "2026-10-28"
+}
+]
+},
+"why": {}
+}
+]
+}
