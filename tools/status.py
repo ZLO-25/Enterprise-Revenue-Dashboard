@@ -133,6 +133,7 @@ def actions_block(now, use_api):
     rows.append(mcap_row(jload("data", "mcap", "latest.json", default=None), now))
     rows.append(macro_row(jload("data", "macro", "latest.json", default=None), now))
     rows.append(f13_row(jload("data", "13f", "latest.json", default=None), now))
+    rows.append(market_news_row(jload("data", "market", "news.json", default=None), (now + TPE).date()))
     rows.append(capex_row(now))
     # SEC 清單用檔案時間判斷（由 daily-prep 寫入，比 workflow 紀錄更直接）。放在 sec-feed workflow 那列後面
     feed = jload("data", "sec-feed.json", default={}) or {}
@@ -217,6 +218,19 @@ def f13_row(doc, now):
         row["light"], row["note"] = "yellow", f"最新一季是 {newest}（{age} 天前），超過 140 天沒有新一季"
     else:
         row["light"], row["note"] = "green", f"最新一季 {newest}（{age} 天前）"
+    return row
+
+
+def market_news_row(doc, today):
+    """首頁「市場大事」：看最後一次搜尋是幾天前（週二～六與週日都會看，財報季模式時只剩每週日，所以最長 7 天算正常）。"""
+    cj = check_job("market-news")
+    row = {"id": "market-news", "label": cj["label"], "kind": "daily", "light": "yellow", "note": "還沒有資料檔", **info(cj)}
+    if not doc or not doc.get("checked"):
+        return row
+    age = (today - dt.date.fromisoformat(doc["checked"])).days
+    row["lastOk"] = doc["checked"]
+    row["light"] = "red" if age > 9 else "yellow" if age > 4 else "green"
+    row["note"] = f"{age} 天前搜尋過，目前 {len(doc.get('items') or [])} 則" + ("（財報季模式時每日檢查會跳過，只剩每週日）" if row["light"] == "yellow" else "")
     return row
 
 

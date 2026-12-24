@@ -70,3 +70,17 @@ test('pick：重大申報排在紅燈之後、財報事件之前', () => {
   const r = T.pick({ today: '2026-12-15', limit: 3, statusHref: 's/', alerts: ['A'], events: [ev('2026-12-15', 'Z', false)], majors: [{ text: '輝達 有重大申報', href: 'nvda/#major' }] });
   assert.deepEqual(r.items.map(i => i.kind), ['alert', 'major', 'event']);
 });
+
+test('news：還沒有結果的在前、已有結果又超過 21 天的不顯示、只有媒體來源要標', () => {
+  const it = (id, up, open, k) => ({ id, d: up, up, open, src: [{ n: 'a', u: 'https://a', k }] });
+  const r = T.news({ checked: '2026-12-24', items: [it('gone', '2026-12-02', false, 'w'), it('wait', '2026-11-01', true, 'm'), it('new', '2026-12-23', false, 'w')] }, '2026-12-24');
+  assert.deepEqual(r.items.map(x => x.id), ['wait', 'new']);
+  assert.deepEqual(r.items.map(x => x.media), [true, false]);
+  assert.equal(r.old, false);
+});
+
+test('news：超過 5 天沒搜尋、或沒有檔案要提醒', () => {
+  assert.equal(T.news({ checked: '2026-12-19', items: [] }, '2026-12-24').old, false);
+  assert.equal(T.news({ checked: '2026-12-18', items: [] }, '2026-12-24').old, true);
+  assert.equal(T.news(null, '2026-12-24').old, true);
+});

@@ -18,7 +18,7 @@
   {{KBAR_JS}}      assets/kbar.js（看盤頁：個股＋期貨；個股頁的 K 棒檢視由 daily.js 延遲載入同一支檔）
   {{ALERTS_JS}}    assets/alerts.js（到價提醒：看盤頁與 alerts/ 頁內嵌；首頁與個股頁改用 <script src>）；{{AL_ITEMS}} 可設提醒的標的清單（公司、ETF、期貨）
   {{FUT_BASE}}     加密期貨資料的資料夾網址；{{FUT_LINK}} K 棒頁網址；{{LWC}} Lightweight Charts（首頁與 K 棒頁）
-  首頁另有 {{COMPANIES}}、{{DATASETS}}、{{SITE_TITLE}}、{{REPO}}
+  首頁另有 {{COMPANIES}}、{{DATASETS}}、{{SITE_TITLE}}、{{REPO}}、{{MARKET_NEWS}}（市場大事 data/market/news.json 的備援版）
 新增公司只要補 companies.json、data/<code>.json 與 companies/<code>/SOURCES.md；資料符合 v1 就用 templates/generic.frag.html，不必改本檔。
 """
 import datetime as dt
@@ -31,6 +31,7 @@ import thesis as THESIS
 import buffett as BUFFETT
 import daily_calc as DAILY
 import major as MAJOR
+import market_news as MARKET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if "--root" in sys.argv:
@@ -308,7 +309,8 @@ def build_combined(cfg, companies, datasets, theme, common):
                        ("{{COMPANIES}}", js_json(companies)), ("{{DATASETS}}", js_json(home_data(datasets, cfg["site"].get("homeSlim")))),
                        ("{{SITE_TITLE}}", title), ("{{REPO}}", cfg["site"]["repo"]), ("{{FUTURES_JS}}", FUTJS),
                        ("{{FUT_BASE}}", cfg["site"]["pagesUrl"] + "data/futures/"), ("{{FUT_LINK}}", cfg["site"]["pagesUrl"] + "futures/"), ("{{LWC}}", CDN_LWC),
-                       ("{{CAL_LINK}}", cfg["site"]["pagesUrl"] + "calendar/"), ("{{STATUS_LINK}}", cfg["site"]["pagesUrl"] + "status/")])
+                       ("{{CAL_LINK}}", cfg["site"]["pagesUrl"] + "calendar/"), ("{{STATUS_LINK}}", cfg["site"]["pagesUrl"] + "status/"),
+                       ("{{MARKET_NEWS}}", js_json(MARKET.load()))])
     html, code = split_frag(home)
     views.append({"id": "overview", "label": "總覽", "html": html, "code": code, "path": ""})
     for c in companies:
@@ -459,7 +461,8 @@ def main():
                                        ("{{COMPANIES}}", js_json(pub)), ("{{DATASETS}}", js_json(home_data(datasets, cfg["site"].get("homeSlim")))),
                                        ("{{SITE_TITLE}}", cfg["site"]["title"]), ("{{REPO}}", cfg["site"]["repo"]), ("{{FUTURES_JS}}", FUTJS),
                                        ("{{FUT_BASE}}", fb), ("{{FUT_LINK}}", fl), ("{{LWC}}", lwc),
-                                       ("{{CAL_LINK}}", fl.replace("futures/", "calendar/")), ("{{STATUS_LINK}}", fl.replace("futures/", "status/"))])
+                                       ("{{CAL_LINK}}", fl.replace("futures/", "calendar/")), ("{{STATUS_LINK}}", fl.replace("futures/", "status/")),
+                                       ("{{MARKET_NEWS}}", js_json(MARKET.load()))])   # 市場大事：建置時的版本當備援，打開時另外讀最新檔
     fb, fl, lwc = "data/futures/", "futures/", LOCAL_LWC
     write(page(cfg["site"]["title"], "多家公司財報與營收追蹤總覽：最新一季、近四季、年化成長、利潤率與自由現金流比較。", home(LOCAL_CHART.format(rel="")), "", "home"), "index.html")
     fb, fl, lwc = pages_url + "data/futures/", pages_url + "futures/", CDN_LWC

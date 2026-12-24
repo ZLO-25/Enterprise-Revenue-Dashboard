@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import daily  # noqa: E402
 import major as MJ  # noqa: E402
+import market_news as MN  # noqa: E402
 import pe as PE  # noqa: E402
 
 LIGHTS = os.path.join(ROOT, "data", "brief-lights.json")
@@ -416,7 +417,7 @@ def main():
     if redo and not need["analysis"]:
         files.append("docs/schedule/analysis.md（「重大申報後更新」一節：" + redo[0][0] + "）")
     quiet = not (need["flash"] or need["est"] or need["complete"] or need["verify"] or need["analysis"] or majors or redo)
-    print("\n⑪ 今天要讀的指令附件：" + ("無（安靜日：不讀附件，直接回報 → done）" if quiet else ""))
+    print("\n⑪ 今天要讀的指令附件：" + ("無（安靜日：不讀附件，做完 ⑬ 就回報 → done）" if quiet else ""))
     for f in files:
         print("  · " + f)
     sec_codes = [c for c in need["flash"] + need["verify"] if os.path.isdir(os.path.join(ROOT, "data", "inbox", c))]
@@ -430,6 +431,8 @@ def main():
             print("  · 還沒寫進時間軸：" + x)
         for i, (code, d, n) in enumerate(redo):
             print(f"  · 分析可能過時：{code} 的分析是 {d} 寫的，之後有 {n} 件重大申報 → " + ("今天更新這一家" if i == 0 and not need["analysis"] else "留到之後（一天最多更新一家，新一季的分析優先）"))
+    print("\n⑬ 市場大事" + ("：財報季模式，今天不搜尋（留給每週日）" if season else "（首頁那一塊；做法在 docs/SCHEDULE_PROMPT.md「⑬ 市場大事」，安靜日也要做）：\n  "
+          + "\n  ".join(MN.brief_lines(MN.load(), today))))
     for x in (jload("data", "status", "latest.json", default={}) or {}).get("issues") or []:
         if x["days"] >= 3:
             print(f"\n通報還開著 {x['days']} 天：#{x['no']} {x['title']}（{x['url']}）→ 回報 ⑤ 寫一行，能修就修，修好就關掉")

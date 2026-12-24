@@ -676,6 +676,12 @@ def main():
         for e in err:
             print("   -", e)
         failed |= bool(err)
+        import market_news as MN
+        err = MN.check(MN.load(), {c["code"] for c in cfg["companies"] if c.get("enabled")})
+        print("[data/market/news.json] " + ("通過" if not err else f"{len(err)} 項未通過"))
+        for e in err:
+            print("   -", e)
+        failed |= bool(err)
     for code in codes:
         err = []
         try:

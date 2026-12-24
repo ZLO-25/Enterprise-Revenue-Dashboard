@@ -23,6 +23,7 @@
 - 個股 K 棒 `data/kbar/` **只由 GitHub Actions（prices-daily，`tools/kbar_update.py`）寫入**，AES 加密（密碼與期貨共用 `FUTURES_PASSWORD`），Claude 不手改、不手填、不在本機產生。
 - ETF（`etf/` 頁，[`docs/ETF.md`](docs/ETF.md)）：清單 `data/etf/config.json` 由 Claude 維護；`data/etf/latest.json`、`data/etf/daily/` **只由 GitHub Actions（prices-daily 的 `tools/etf_update.py`）寫入**。
 - VIX（恐慌指數）每日收盤 `data/market/vix.json` **只由 GitHub Actions（prices-daily 的 `tools/vix_update.py`）寫入**（Cboe 官方每日檔與 Yahoo ^VIX 取較新者、互相核對）；首頁「市場情緒」那一行直接讀它，區間說明標「教學」。全部歷史收盤與 20 日平均的 `data/market/vix-history.json`（走勢圖用，歷史只增不減）同樣只由 Actions 寫，Claude 不手填、不修改。總經儀表板的 VIX 另外來自 FRED，用來算方向燈。
+- 首頁「市場大事」`data/market/news.json` 是 Claude 維護的（每日檢查 ⑬ 與每週新聞），**只用 `python3 tools/daily.py market save` 寫**（`tools/market_news.py` 把關：最多 5 則、來源必填、不寫買賣建議）；規則在 `docs/SCHEDULE_PROMPT.md`「⑬ 市場大事」。
 - 預估本益比（分析師預估）只有每月快照，**不回填**；它是網站上唯一不是財報／公司公告的數字，一律標「分析師預估」。
 
 ## 常用指令

@@ -58,6 +58,14 @@ const EVCAL = (() => {
     L.push('END:VCALENDAR');
     return L.join('\r\n');
   }
-  return { addDays, tpeDate, dow, monday, md, mdw, days, sortEv, pick, weeks, ics };
+  /* 首頁「市場大事」（data/market/news.json，規則在 tools/market_news.py）：還沒有結果的在前，再來新的在前；已有結果又 21 天沒更新的不顯示（排程停了也不會一直掛著舊聞）。
+     old＝超過 5 天沒搜尋（平常週二～六與週日都會看，最長隔 2 天）；media＝一個書面來源都沒有 */
+  function news(doc, today) {
+    const cut = addDays(today, -21);
+    const items = ((doc && doc.items) || []).filter(x => x.open || x.up >= cut).sort((a, b) => (!!b.open - !!a.open) || (a.up < b.up ? 1 : a.up > b.up ? -1 : a.d < b.d ? 1 : -1))
+      .map(x => Object.assign({ media: !x.src.some(s => s.k === 'w') }, x));
+    return { items, checked: (doc && doc.checked) || null, old: !(doc && doc.checked) || days(doc.checked, today) > 5 };
+  }
+  return { news, addDays, tpeDate, dow, monday, md, mdw, days, sortEv, pick, weeks, ics };
 })();
 if (typeof module !== 'undefined') module.exports = EVCAL;
