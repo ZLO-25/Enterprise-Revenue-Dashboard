@@ -147,6 +147,11 @@ table.co-tbl { font-size: 0.84rem; }
 .td-tag.alert,.td-tag.major{border-color:var(--bad-text);color:var(--bad-text);font-weight:600}.td-tag.event{background:var(--chip-bg);color:var(--chip-ink);border-color:transparent}
 .td-quiet{color:var(--muted)}.td-more{font-size:.85rem;color:var(--muted)}
 .td-foot{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;margin-top:4px}
+.mk-sub{margin:4px 0 0;font-size:.82rem;color:var(--muted)}
+.mk-list{list-style:none;margin:6px 0 0;padding:0}.mk-list>li{padding:10px 0;border-top:1px dashed var(--line);line-height:1.6}.mk-list>li:first-child{border-top:0}
+.mk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.mk-h time{font-family:var(--font-data);font-size:.8rem;color:var(--muted)}
+.mk-list summary{cursor:pointer;list-style:none;position:relative;padding-right:20px}.mk-list summary::-webkit-details-marker{display:none}.mk-list summary::after{content:'▾';position:absolute;right:2px;top:0;color:var(--muted)}.mk-list details[open]>summary::after{content:'▴'}.mk-st{font-size:.85rem;color:var(--ink-2)}
+.mk-list p{margin:2px 0 0;font-size:.92rem;overflow-wrap:anywhere}.mk-meta{margin-top:4px;font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px;overflow-wrap:anywhere}.mk-meta a{color:inherit;text-decoration:underline}
 .td-mood{border-top:1px dashed var(--line);margin:8px 0 6px;padding-top:8px;line-height:1.6}
 .td-mood .mm{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.td-mood b{font-family:var(--font-data);font-size:1.05rem}
 .td-mood .mz{font-weight:600}.td-mood .mz.tense{color:var(--bad-text)}.td-mood .td-tag.tense{border-color:var(--bad-text);color:var(--bad-text);font-weight:600}
@@ -172,6 +177,13 @@ table.co-tbl { font-size: 0.84rem; }
       <ul class="td-list" id="tdList"><li class="td-quiet">讀取中…</li></ul>
       <div class="td-mood" id="tdMood" hidden></div>
       <div class="td-foot"><a href="{{CAL_LINK}}">財報行事曆（未來 90 天）→</a><a href="{{STATUS_LINK}}">系統健康 →</a></div>
+    </div>
+  </section>
+
+  <section id="market" aria-label="市場大事">
+    <div class="td-box"><div class="td-head"><h2>市場大事</h2><span class="td-date" id="mkDate"></span></div>
+      <p class="mk-sub">會同時影響很多公司、或整個市場的事（法案、利率、關稅、能源）。單一公司的事看各公司頁的重要事件。</p>
+      <ul class="mk-list" id="mkList"><li class="td-quiet">讀取中…</li></ul>
     </div>
   </section>
 
@@ -562,6 +574,23 @@ applyFilter();
     if (r.more) li.push(`<li class="td-more">還有 ${r.more} 則 → <a href="${CL}">行事曆</a>／<a href="${SL}">系統健康</a></li>`);
     $('#tdList').innerHTML = li.join('');
   });
+  /* 市場大事：先畫建置時放進頁面的版本，再讀最新檔（Claude 每次檢查只 push 這個檔，不重建網站）；讀不到或比較舊就沿用 */
+  (function () {
+    const built = {{MARKET_NEWS}}, wide = innerWidth > 700;   // 手機只展開第一則（頁面才不會太長），桌機全部展開
+    const paint = (doc) => {
+      const r = EVCAL.news(doc, today);
+      $('#mkDate').textContent = r.checked ? '最後查看 ' + EVCAL.mdw(r.checked) : '';
+      $('#mkList').innerHTML = (r.old ? '<li class="td-quiet">⚠ 已經超過 5 天沒有更新，下面可能不是最新進度。</li>' : '') + (r.items.map((x, i) => {
+        const co = x.codes.filter(c => NM[c]).map(c => `<a href="${NM[c].path}">${esc(NM[c].name)}</a>`).join('、');
+        return `<li><details${wide || i === 0 ? ' open' : ''}><summary><div class="mk-h"><time datetime="${esc(x.d)}">${EVCAL.mdw(x.d)}</time><b>${esc(x.t)}</b>${x.media ? '<span class="src-tag src-m" title="還沒讀到政府、央行或公司的原文">待確定：只讀到媒體報導</span>' : ''}</div><div class="mk-st"><b>進度</b>（${EVCAL.md(x.up)}）：${esc(x.status)}</div></summary>` +
+          `<p>${esc(x.what)}</p><p><span class="src-tag src-v" title="觀點：本站的判斷，不是新聞內容">觀點</span> ${esc(x.why)}</p>` +
+          `<div class="mk-meta">${co ? `<span><b>可能影響</b>：${co}</span>` : ''}` +
+          `<span><b>來源</b>：${x.src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>（${s.k === 'w' ? '書面' : '媒體'}）`).join('、')}</span></div></details></li>`;
+      }).join('') || '<li class="td-quiet">最近沒有達到標準的市場大事。</li>');
+    };
+    paint(built);
+    get('market/news.json').then(d => { if (d && Array.isArray(d.items) && (d.checked || '') >= (built.checked || '')) paint(d); });
+  })();
   /* VIX 走勢圖：展開時才抓 market/vix-history.json（全部歷史收盤＋20 日平均，tools/vix_update.py 在 Actions 算好，這裡只畫）。
      檔案還沒產生（合併後要等下一次每日更新）或抓不到：顯示說明，並改畫 vix.json 的 points（約一年，沒有平均線）。 */
   function vixTrend(v, zs) {

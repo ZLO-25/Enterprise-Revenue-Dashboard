@@ -43,7 +43,7 @@
     return null;
   }
   // 首頁內部快速錨點（只列首頁真的有的區塊）
-  var ANCHORS = [["today", "今天該看什麼"], ["futures", "指數期貨"], ["companies", "公司列表"], ["score", "長期體質記分板"], ["compare", "跨公司比較"], ["freshness", "資料新鮮度"]];
+  var ANCHORS = [["today", "今天該看什麼"], ["market", "市場大事"], ["futures", "指數期貨"], ["companies", "公司列表"], ["score", "長期體質記分板"], ["compare", "跨公司比較"], ["freshness", "資料新鮮度"]];
 
   // ---- localStorage（無痕模式可能丟例外，一律包起來）
   function load() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }

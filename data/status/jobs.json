@@ -180,6 +180,17 @@
    "retry": "不重試（只是檢查）；抓取的重試看 macro-weekly"
   },
   {
+   "id": "market-news",
+   "group": "check",
+   "label": "首頁「市場大事」（最後一次搜尋是哪一天）",
+   "workflow": null,
+   "branch": null,
+   "kind": "daily",
+   "freq": "隨每日檢查（台北週二～六 08:18）與每週新聞（週日 06:00）更新；財報季模式的日子每日檢查會跳過",
+   "method": "不是 workflow：Claude 搜尋整體市場的大事後用 python3 tools/daily.py market save 寫 data/market/news.json；這一列只看檔案裡的 checked 日期，超過 4 天判黃燈、超過 9 天判紅燈",
+   "retry": "不重試（只是檢查）；漏掉的日子由下一次每日檢查或每週日排程接著看"
+  },
+  {
    "id": "capex-chain",
    "group": "check",
    "label": "AI 資本支出鏈（內容檢查：最新一季資本支出有沒有跟上財報）",
@@ -276,7 +287,7 @@
    "kind": "daily",
    "trigger": "trig_01CpC7MUpPAfrWAZfS4yxSxW",
    "freq": "台北週二～六 08:18",
-   "method": "Claude 排程照 docs/SCHEDULE_PROMPT.md：先跑 python3 tools/daily.py brief --wait-prep（叫醒每日準備並等它做完），只做今天該做的公司更新並 push",
+   "method": "Claude 排程照 docs/SCHEDULE_PROMPT.md：先跑 python3 tools/daily.py brief --wait-prep（叫醒每日準備並等它做完），只做今天該做的公司更新，再用 1～2 次搜尋更新首頁「市場大事」（財報季模式跳過），然後 push",
    "retry": "缺跑的日子由隔天的排程補做（brief 會列出缺跑每天發生的事；連續缺 2 天以上亮紅燈）；整週額度用完時，週日 06:00 的每週新聞排程最後一步會叫醒它補跑一次；積壓做不完時，當天最多加跑一次，其餘留給明天"
   },
   {
@@ -288,7 +299,7 @@
    "kind": "weekly",
    "trigger": "trig_01RyLx6r8GG3Zj8MJuboqA8L",
    "freq": "每週日 06:00",
-   "method": "Claude 排程照 docs/WEEKLY_NEWS_PROMPT.md：整理過去一週的大新聞、總經一週摘要，補記 token 用量（data/token-usage.json），最後檢查每日檢查有沒有缺跑，有就叫醒它補跑一次",
+   "method": "Claude 排程照 docs/WEEKLY_NEWS_PROMPT.md：整理過去一週的大新聞、首頁「市場大事」的進度、總經一週摘要，補記 token 用量（data/token-usage.json），最後檢查每日檢查有沒有缺跑，有就叫醒它補跑一次",
    "retry": "超過 9 天沒跑，由每日檢查補觸發一次（3 天內不重複）；排程本身沒有重試"
   },
   {

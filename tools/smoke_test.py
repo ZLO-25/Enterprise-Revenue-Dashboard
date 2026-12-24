@@ -2,7 +2,7 @@
 量化回測（首頁 #dca）：跑一次預設回測、切三種顯示篩選；再開 #monthly（每月定期投入）、#vol（大跌與回本）各跑一次，線不對或有 JavaScript 錯誤就失敗（quant()）。個股頁要有「回測這檔」連結。
 用法：python3 tools/smoke_test.py [--shots DIR]   （需要 playwright 與 chromium；先 python3 tools/build.py）
 外部字型／CDN 載入失敗不算錯誤（CI 可能沒外網），只看頁面自己的 JavaScript 例外與 console.error。"""
-import functools, http.server, os, re, sys, threading
+import functools, http.server, json, os, re, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -321,6 +321,11 @@ def main():
                     if pg.evaluate("id => document.getElementById(id).classList.contains('is-folded')", folds[0][0]):
                         errs.append(f"用錨點 #{folds[0][0]} 跳過來時沒有自動展開")
                 if path == "/":
+                    # 市場大事：檔案裡有幾則就要畫出幾則，每則都要有來源連結
+                    mk = json.load(open(os.path.join(ROOT, "data", "market", "news.json"), encoding="utf8"))["items"]
+                    got = pg.evaluate("[...document.querySelectorAll('#mkList li')].filter(l => l.querySelector('.mk-meta a[target=_blank]')).length")
+                    if got < len([x for x in mk if x["open"]]) or got > len(mk):
+                        errs.append(f"市場大事應有 {len(mk)} 則，實際 {got}")
                     # 體質記分板：一列一家公司；選「全部」後每一組欄位都不可以比畫面寬
                     pg.click('#scoreSec button[data-sec="全部"]', timeout=5000)
                     rows, want = pg.evaluate("[document.querySelectorAll('#scoreTbl tbody tr').length, Number(document.querySelector('#scoreSec button[data-sec=全部] .n').textContent)]")
