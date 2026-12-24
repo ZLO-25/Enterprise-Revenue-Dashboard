@@ -233,6 +233,10 @@ def daily_part():
         pe = PE.pe_text(L.get("pe"))
         rows.append(f"{c['code']} {L['d'][5:]} {L['c']} PE {pe}")
     head = ("✗ 每日收盤價落後：" + "、".join(late) + "（prices-daily 每天多班會自己補，21:12 那班仍落後會寄信；不要自己抓或填）") if late else "每日收盤價都是最新"
+    import prices_daily as PD
+    miss = PD.gaps(today)
+    if miss:
+        head += "\n   ✗ 最近 10 天缺交易日：" + "、".join(f"{c}（{'、'.join(d)}）" for c, d in miss) + "（回報 ⑤ 寫一行；補回方法見 prices-daily.yml 的 restore_from，不可自己填）"
     return head, rows
 
 

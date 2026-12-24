@@ -5,6 +5,7 @@
 #      台北 21:12 最後一班：抓一次並檢查，有公司收盤價落後（美股超過 4 天、台韓股超過 12 天）→ 紅燈，GitHub 寄信通知
 #      GitHub 免費排程常漏跑，所以多排幾班；每班約 1 分鐘，收盤價沒變就不提交。
 #   ② 抓 Yahoo 近 5 年日線 → 台股最新一天對證交所／櫃買中心 → tools/daily_calc.py 公式算本益比等 → data/daily/<代號>.json
+#      Yahoo 漏掉已存過的日期 → 沿用存檔（檔內 kept 列出）；最後一班也檢查最近 10 天有沒有缺交易日
 #   ③ 頁面打開時直接讀 data/daily/<代號>.json，所以不必重建網站
 #   ⑥ ETF（data/etf/config.json）：tools/etf_update.py 抓收盤價→ data/etf/daily/，每 7 天抓一次持股與費用率 → data/etf/latest.json（ETF 頁直接讀）
 #   ⑤ 同一個 job 接著更新個股日 K（tools/kbar_update.py：Yahoo OHLCV → 與上面的每日收盤核對 → 加密 → data/kbar/，密碼同期貨 FUTURES_PASSWORD）
@@ -32,6 +33,9 @@ on:
       company:
         description: "只更新這一家（代號，可空白＝全部）"
         required: false
+      restore_from:
+        description: "從舊提交補回 Yahoo 漏掉的日期：完整 40 碼提交編號，可多個用空白隔開"
+        required: false
 permissions:
   contents: write
   issues: write
@@ -50,6 +54,16 @@ jobs:
       - name: 安裝套件
         if: github.event_name != 'push'
         run: pip install --quiet yfinance cryptography
+      - name: 取得要補回的舊提交
+        if: github.event.inputs.restore_from != ''
+        env:
+          REFS: ${{ github.event.inputs.restore_from }}
+        run: |
+          for r in $REFS; do
+            [[ "$r" =~ ^[0-9a-f]{40}$ ]] || { echo "提交編號格式不對"; exit 1; }
+            git fetch -q --depth=1 origin "$r"
+          done
+          echo "RESTORE=--restore-from $(echo $REFS)" >> "$GITHUB_ENV"
       - name: 抓收盤價、核對、算本益比
         env:
           COMPANY: ${{ github.event.inputs.company }}
@@ -57,10 +71,10 @@ jobs:
           ARGS=""
           if [ -n "$COMPANY" ]; then ARGS="--company $COMPANY"; fi
           if [ "${{ github.event_name }}" = "push" ]; then ARGS="$ARGS --recalc"; fi
-          python3 tools/prices_daily.py $ARGS
+          python3 tools/prices_daily.py $ARGS $RESTORE
       - name: ETF 收盤價、報酬、持股（每 7 天）
         if: always() && github.event_name != 'push' && github.event.inputs.company == ''
-        run: python3 tools/etf_update.py
+        run: python3 tools/etf_update.py $RESTORE
       - name: VIX 收盤（首頁市場情緒）
         if: always() && github.event_name != 'push' && github.event.inputs.company == ''
         run: python3 tools/vix_update.py
@@ -72,7 +86,7 @@ jobs:
         run: |
           ARGS=""
           if [ -n "$COMPANY" ]; then ARGS="--company $COMPANY"; fi
-          python3 tools/kbar_update.py $ARGS
+          python3 tools/kbar_update.py $ARGS $RESTORE
       - name: 有變動才提交
         if: always()
         run: |

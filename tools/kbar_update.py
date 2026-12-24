@@ -168,6 +168,30 @@ def verify_with_daily(bars, daily, n=CHECK_DAYS, tol=TOL):
     return kept, pending, {"n": CHECK_N, "note": note}
 
 
+# ---------- 來源漏掉的日期沿用存檔 ----------
+def saved_bars(outers, password, key_root=None):
+    """先前存檔（近期檔）解出來的 K 棒；解不開就略過並印訊息。"""
+    out = []
+    for o in outers:
+        if not o:
+            continue
+        try:
+            out.append(decrypt(o, password, key_root)["bars"])
+        except Exception as e:  # noqa: BLE001
+            log(f"  存檔解不開（{type(e).__name__}），不沿用")
+    return out
+
+
+def merge_saved(bars, saved):
+    """同 prices_daily.keep_saved（用收盤價判斷口徑），沿用整根 K 棒的原值。"""
+    for old in saved:
+        _, kept = PD.keep_saved([[b[0], b[4]] for b in old], [[b[0], b[4]] for b in bars])
+        if kept:
+            log(f"  來源缺、沿用存檔：{'、'.join(kept[-5:])}")
+            bars = sorted(bars + [b for b in old if b[0] in kept], key=lambda b: b[0])
+    return bars
+
+
 # ---------- 需要抓嗎／落後 ----------
 def needs_fetch(prev_outer, daily):
     """不上網判斷：沒有舊檔、舊檔是 provisional、K 棒落後 data/daily 最新有效收盤日、或沒有 daily 可比 → 抓。"""
@@ -414,13 +438,13 @@ def fetch_raw(sym, frm, now_date):
     raise RuntimeError(f"{sym} 抓取失敗：{type(err).__name__}")
 
 
-def process(c, password, outdir, *, daily_dir=None, fetcher=fetch_raw, now_utc=None, key_root=None):
+def process(c, password, outdir, *, daily_dir=None, fetcher=fetch_raw, now_utc=None, key_root=None, restore=()):
     """單一公司：判斷要不要抓 → 抓 → 整理 → 核對 daily → 寫檔。回傳狀態字串（up-to-date／written／unchanged／empty）。"""
     code, pc = c["code"], c["price"]
     daily = jload(os.path.join(c.get("dailyDir") or daily_dir or os.path.join(ROOT, "data", "daily"), code + ".json"))
     path = os.path.join(outdir, code + ".enc.json")
     prev = jload(path)
-    if not needs_fetch(prev, daily) and not etf_short(c, prev, daily):
+    if not restore and not needs_fetch(prev, daily) and not etf_short(c, prev, daily):
         log(f"[{code}] 已是最新")
         return "up-to-date"
     tz, hh, mm = PD.exch(pc["yahoo"])
@@ -428,6 +452,8 @@ def process(c, password, outdir, *, daily_dir=None, fetcher=fetch_raw, now_utc=N
     raw, info_fn, ex = fetcher(pc["yahoo"], pc.get("from"), now.date())
     bars, prov = normalize_rows(raw, now, (tz, hh, mm), info_fn)
     bars, pend_sane, _ = finalize(bars, prov)
+    if bars:
+        bars = merge_saved(bars, saved_bars([prev, *restore], password, key_root))
     bars, pend_daily, check = verify_with_daily(bars, daily)
     fix_last_volume(bars)
     pending = pend_sane + pend_daily
@@ -436,7 +462,7 @@ def process(c, password, outdir, *, daily_dir=None, fetcher=fetch_raw, now_utc=N
         return "empty"
     provisional = bars[-1][0] in prov
     if prev and not provisional and not prev.get("provisional") and prev.get("lastDate") == bars[-1][0] \
-            and prev.get("pendingCount", 0) == len(pending) and (prev.get("firstDate") or "") <= bars[0][0]:   # 這次抓到更早的歷史（ETF 補歷史）→ 要寫
+            and prev.get("pendingCount", 0) == len(pending) and prev.get("bars", 0) >= len(bars) and (prev.get("firstDate") or "") <= bars[0][0]:   # 這次抓到更早的歷史（ETF 補歷史）→ 要寫
         log(f"[{code}] 沒有新的 K 棒，不更新檔案")
         return "unchanged"
     meta = {"code": code, "name": c["name"], "yahoo": pc["yahoo"], "currency": pc.get("currency"),
@@ -462,10 +488,11 @@ def main(argv=None):
         return 1
     out = outdir_default()
     os.makedirs(out, exist_ok=True)
+    refs = PD.restore_refs(a)
     fails = []
     for c in cos:
         try:
-            process(c, pw, out)
+            process(c, pw, out, restore=[x for x in (PD.git_json(r, os.path.join(out, c["code"] + ".enc.json")) for r in refs) if x])
         except Exception as e:  # noqa: BLE001
             log(f"[{c['code']}] 失敗：{type(e).__name__}：{str(e)[:120]}；保留舊檔")
             fails.append(c["code"])
