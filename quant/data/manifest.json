@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 02:50 UTC",
+ "updated": "2026-12-25 02:42 UTC",
  "source": "Yahoo Finance（透過 yfinance，Adj Close 還原權息價）",
  "groups": [
   {
@@ -11,8 +11,8 @@
      "note": "價格指數，不含股息；歷史可回溯到 1927 年，適合看 1929 大蕭條等早期事件",
      "file": "prices/_GSPC.json",
      "currency": "USD",
-     "start": "1928-01-18",
-     "end": "2026-12-23",
+     "start": "1928-01-19",
+     "end": "2026-12-24",
      "rows": 24851
     },
     {
@@ -22,8 +22,8 @@
      "file": "prices/_IXIC.json",
      "currency": "USD",
      "start": "1971-02-05",
-     "end": "2026-12-23",
-     "rows": 14089
+     "end": "2026-12-24",
+     "rows": 14090
     },
     {
      "symbol": "SPY",
@@ -31,8 +31,8 @@
      "file": "prices/SPY.json",
      "currency": "USD",
      "start": "1993-01-29",
-     "end": "2026-12-23",
-     "rows": 8534
+     "end": "2026-12-24",
+     "rows": 8535
     },
     {
      "symbol": "VOO",
@@ -40,8 +40,8 @@
      "file": "prices/VOO.json",
      "currency": "USD",
      "start": "2010-09-09",
-     "end": "2026-12-23",
-     "rows": 4098
+     "end": "2026-12-24",
+     "rows": 4099
     },
     {
      "symbol": "VTI",
@@ -49,8 +49,8 @@
      "file": "prices/VTI.json",
      "currency": "USD",
      "start": "2001-06-15",
-     "end": "2026-12-23",
-     "rows": 6419
+     "end": "2026-12-24",
+     "rows": 6420
     },
     {
      "symbol": "QQQ",
@@ -58,8 +58,8 @@
      "file": "prices/QQQ.json",
      "currency": "USD",
      "start": "1999-03-10",
-     "end": "2026-12-23",
-     "rows": 6992
+     "end": "2026-12-24",
+     "rows": 6993
     },
     {
      "symbol": "DIA",
@@ -67,8 +67,8 @@
      "file": "prices/DIA.json",
      "currency": "USD",
      "start": "1998-01-20",
-     "end": "2026-12-23",
-     "rows": 7278
+     "end": "2026-12-24",
+     "rows": 7279
     }
    ]
   },
@@ -81,8 +81,8 @@
      "file": "prices/VT.json",
      "currency": "USD",
      "start": "2008-06-26",
-     "end": "2026-12-23",
-     "rows": 4653
+     "end": "2026-12-24",
+     "rows": 4654
     },
     {
      "symbol": "VXUS",
@@ -90,8 +90,8 @@
      "file": "prices/VXUS.json",
      "currency": "USD",
      "start": "2011-01-28",
-     "end": "2026-12-23",
-     "rows": 4000
+     "end": "2026-12-24",
+     "rows": 4001
     },
     {
      "symbol": "EFA",
@@ -99,8 +99,8 @@
      "file": "prices/EFA.json",
      "currency": "USD",
      "start": "2001-08-27",
-     "end": "2026-12-23",
-     "rows": 6369
+     "end": "2026-12-24",
+     "rows": 6370
     },
     {
      "symbol": "EEM",
@@ -108,8 +108,8 @@
      "file": "prices/EEM.json",
      "currency": "USD",
      "start": "2003-04-14",
-     "end": "2026-12-23",
-     "rows": 5963
+     "end": "2026-12-24",
+     "rows": 5964
     }
    ]
   },
@@ -122,8 +122,8 @@
      "file": "prices/BND.json",
      "currency": "USD",
      "start": "2007-04-10",
-     "end": "2026-12-23",
-     "rows": 4960
+     "end": "2026-12-24",
+     "rows": 4961
     },
     {
      "symbol": "AGG",
@@ -131,8 +131,8 @@
      "file": "prices/AGG.json",
      "currency": "USD",
      "start": "2003-09-29",
-     "end": "2026-12-23",
-     "rows": 5847
+     "end": "2026-12-24",
+     "rows": 5848
     },
     {
      "symbol": "TLT",
@@ -140,8 +140,8 @@
      "file": "prices/TLT.json",
      "currency": "USD",
      "start": "2002-07-30",
-     "end": "2026-12-23",
-     "rows": 6141
+     "end": "2026-12-24",
+     "rows": 6142
     },
     {
      "symbol": "IEF",
@@ -149,8 +149,8 @@
      "file": "prices/IEF.json",
      "currency": "USD",
      "start": "2002-07-30",
-     "end": "2026-12-23",
-     "rows": 6141
+     "end": "2026-12-24",
+     "rows": 6142
     },
     {
      "symbol": "SHY",
@@ -158,8 +158,8 @@
      "file": "prices/SHY.json",
      "currency": "USD",
      "start": "2002-07-30",
-     "end": "2026-12-23",
-     "rows": 6141
+     "end": "2026-12-24",
+     "rows": 6142
     },
     {
      "symbol": "GLD",
@@ -167,8 +167,8 @@
      "file": "prices/GLD.json",
      "currency": "USD",
      "start": "2004-11-18",
-     "end": "2026-12-23",
-     "rows": 5559
+     "end": "2026-12-24",
+     "rows": 5560
     }
    ]
   },
@@ -182,7 +182,7 @@
      "file": "prices/0050.TW.json",
      "currency": "TWD",
      "start": "2009-01-02",
-     "end": "2026-12-24",
+     "end": "2026-12-23",
      "rows": 4399
     },
     {
@@ -192,7 +192,7 @@
      "file": "prices/006208.TW.json",
      "currency": "TWD",
      "start": "2012-06-22",
-     "end": "2026-12-24",
+     "end": "2026-12-23",
      "rows": 3539
     },
     {
@@ -242,7 +242,7 @@
      "file": "prices/00631L.TW.json",
      "currency": "TWD",
      "start": "2014-10-23",
-     "end": "2026-12-24",
+     "end": "2026-12-23",
      "rows": 2967
     },
     {
@@ -277,7 +277,7 @@
      "file": "prices/2800.HK.json",
      "currency": "HKD",
      "start": "2008-01-02",
-     "end": "2026-12-24",
+     "end": "2026-12-23",
      "rows": 4676
     }
    ]
@@ -291,8 +291,8 @@
      "file": "prices/AAPL.json",
      "currency": "USD",
      "start": "1980-12-12",
-     "end": "2026-12-23",
-     "rows": 11601
+     "end": "2026-12-24",
+     "rows": 11602
     },
     {
      "symbol": "MSFT",
@@ -300,8 +300,8 @@
      "file": "prices/MSFT.json",
      "currency": "USD",
      "start": "1986-03-13",
-     "end": "2026-12-23",
-     "rows": 10275
+     "end": "2026-12-24",
+     "rows": 10276
     },
     {
      "symbol": "NVDA",
@@ -309,8 +309,8 @@
      "file": "prices/NVDA.json",
      "currency": "USD",
      "start": "1999-01-22",
-     "end": "2026-12-23",
-     "rows": 7024
+     "end": "2026-12-24",
+     "rows": 7025
     },
     {
      "symbol": "GOOGL",
@@ -318,8 +318,8 @@
      "file": "prices/GOOGL.json",
      "currency": "USD",
      "start": "2004-08-19",
-     "end": "2026-12-23",
-     "rows": 5623
+     "end": "2026-12-24",
+     "rows": 5624
     },
     {
      "symbol": "AMZN",
@@ -327,8 +327,8 @@
      "file": "prices/AMZN.json",
      "currency": "USD",
      "start": "1997-05-15",
-     "end": "2026-12-23",
-     "rows": 7449
+     "end": "2026-12-24",
+     "rows": 7450
     },
     {
      "symbol": "META",
@@ -336,8 +336,8 @@
      "file": "prices/META.json",
      "currency": "USD",
      "start": "2012-05-18",
-     "end": "2026-12-22",
-     "rows": 3670
+     "end": "2026-12-24",
+     "rows": 3672
     },
     {
      "symbol": "TSLA",
@@ -345,8 +345,8 @@
      "file": "prices/TSLA.json",
      "currency": "USD",
      "start": "2010-06-29",
-     "end": "2026-12-23",
-     "rows": 4148
+     "end": "2026-12-24",
+     "rows": 4149
     },
     {
      "symbol": "BRK-B",
@@ -354,8 +354,8 @@
      "file": "prices/BRK-B.json",
      "currency": "USD",
      "start": "1996-05-09",
-     "end": "2026-12-23",
-     "rows": 7706
+     "end": "2026-12-24",
+     "rows": 7707
     },
     {
      "symbol": "TSM",
@@ -363,8 +363,8 @@
      "file": "prices/TSM.json",
      "currency": "USD",
      "start": "1997-10-09",
-     "end": "2026-12-23",
-     "rows": 7347
+     "end": "2026-12-24",
+     "rows": 7348
     },
     {
      "symbol": "GD",
@@ -372,8 +372,8 @@
      "file": "prices/GD.json",
      "currency": "USD",
      "start": "1962-01-02",
-     "end": "2026-12-23",
-     "rows": 16354
+     "end": "2026-12-24",
+     "rows": 16355
     },
     {
      "symbol": "LMT",
@@ -381,8 +381,8 @@
      "file": "prices/LMT.json",
      "currency": "USD",
      "start": "1962-01-02",
-     "end": "2026-12-23",
-     "rows": 16353
+     "end": "2026-12-24",
+     "rows": 16354
     },
     {
      "symbol": "CEG",
@@ -390,8 +390,8 @@
      "file": "prices/CEG.json",
      "currency": "USD",
      "start": "2022-01-19",
-     "end": "2026-12-22",
-     "rows": 1237
+     "end": "2026-12-24",
+     "rows": 1239
     },
     {
      "symbol": "LHX",
@@ -399,8 +399,8 @@
      "file": "prices/LHX.json",
      "currency": "USD",
      "start": "1981-12-31",
-     "end": "2026-12-23",
-     "rows": 11336
+     "end": "2026-12-24",
+     "rows": 11337
     },
     {
      "symbol": "RTX",
@@ -408,8 +408,8 @@
      "file": "prices/RTX.json",
      "currency": "USD",
      "start": "1962-04-02",
-     "end": "2026-12-23",
-     "rows": 16291
+     "end": "2026-12-24",
+     "rows": 16292
     },
     {
      "symbol": "ETN",
@@ -417,8 +417,8 @@
      "file": "prices/ETN.json",
      "currency": "USD",
      "start": "1972-06-01",
-     "end": "2026-12-23",
-     "rows": 13755
+     "end": "2026-12-24",
+     "rows": 13756
     },
     {
      "symbol": "BWXT",
@@ -426,8 +426,8 @@
      "file": "prices/BWXT.json",
      "currency": "USD",
      "start": "2010-08-02",
-     "end": "2026-12-23",
-     "rows": 4125
+     "end": "2026-12-24",
+     "rows": 4126
     },
     {
      "symbol": "XOM",
@@ -435,8 +435,8 @@
      "file": "prices/XOM.json",
      "currency": "USD",
      "start": "1962-01-02",
-     "end": "2026-12-23",
-     "rows": 16354
+     "end": "2026-12-24",
+     "rows": 16355
     },
     {
      "symbol": "GE",
@@ -444,8 +444,8 @@
      "file": "prices/GE.json",
      "currency": "USD",
      "start": "1962-01-02",
-     "end": "2026-12-23",
-     "rows": 16354
+     "end": "2026-12-24",
+     "rows": 16355
     },
     {
      "symbol": "LITE",
@@ -453,8 +453,8 @@
      "file": "prices/LITE.json",
      "currency": "USD",
      "start": "2015-07-23",
-     "end": "2026-12-22",
-     "rows": 2872
+     "end": "2026-12-24",
+     "rows": 2874
     },
     {
      "symbol": "COHR",
@@ -462,8 +462,8 @@
      "file": "prices/COHR.json",
      "currency": "USD",
      "start": "1987-10-02",
-     "end": "2026-12-23",
-     "rows": 9881
+     "end": "2026-12-24",
+     "rows": 9882
     },
     {
      "symbol": "FN",
@@ -471,8 +471,8 @@
      "file": "prices/FN.json",
      "currency": "USD",
      "start": "2010-06-25",
-     "end": "2026-12-23",
-     "rows": 4150
+     "end": "2026-12-24",
+     "rows": 4151
     },
     {
      "symbol": "AXTI",
@@ -480,8 +480,8 @@
      "file": "prices/AXTI.json",
      "currency": "USD",
      "start": "1998-05-21",
-     "end": "2026-12-23",
-     "rows": 7193
+     "end": "2026-12-24",
+     "rows": 7194
     }
    ]
   },
@@ -495,8 +495,8 @@
      "file": "prices/BTC-USD.json",
      "currency": "USD",
      "start": "2014-09-17",
-     "end": "2026-12-24",
-     "rows": 4481
+     "end": "2026-12-25",
+     "rows": 4482
     },
     {
      "symbol": "ETH-USD",
@@ -505,8 +505,8 @@
      "file": "prices/ETH-USD.json",
      "currency": "USD",
      "start": "2017-11-09",
-     "end": "2026-12-24",
-     "rows": 3332
+     "end": "2026-12-25",
+     "rows": 3333
     }
    ]
   },
@@ -519,8 +519,8 @@
      "file": "prices/PLTR.json",
      "currency": "USD",
      "start": "2020-09-30",
-     "end": "2026-12-22",
-     "rows": 1565
+     "end": "2026-12-24",
+     "rows": 1567
     },
     {
      "symbol": "ANET",
@@ -528,8 +528,8 @@
      "file": "prices/ANET.json",
      "currency": "USD",
      "start": "2014-06-06",
-     "end": "2026-12-22",
-     "rows": 3156
+     "end": "2026-12-24",
+     "rows": 3158
     },
     {
      "symbol": "SPCX",
@@ -537,8 +537,8 @@
      "file": "prices/SPCX.json",
      "currency": "USD",
      "start": "2026-06-12",
-     "end": "2026-12-22",
-     "rows": 134
+     "end": "2026-12-24",
+     "rows": 136
     },
     {
      "symbol": "005930.KS",
@@ -564,8 +564,8 @@
      "file": "prices/MU.json",
      "currency": "USD",
      "start": "1984-06-01",
-     "end": "2026-12-23",
-     "rows": 10724
+     "end": "2026-12-24",
+     "rows": 10725
     },
     {
      "symbol": "AVGO",
@@ -573,8 +573,8 @@
      "file": "prices/AVGO.json",
      "currency": "USD",
      "start": "2009-08-06",
-     "end": "2026-12-23",
-     "rows": 4373
+     "end": "2026-12-24",
+     "rows": 4374
     },
     {
      "symbol": "MRVL",
@@ -582,8 +582,8 @@
      "file": "prices/MRVL.json",
      "currency": "USD",
      "start": "2000-06-30",
-     "end": "2026-12-23",
-     "rows": 6660
+     "end": "2026-12-24",
+     "rows": 6661
     },
     {
      "symbol": "AMD",
@@ -591,8 +591,8 @@
      "file": "prices/AMD.json",
      "currency": "USD",
      "start": "1980-03-17",
-     "end": "2026-12-23",
-     "rows": 11789
+     "end": "2026-12-24",
+     "rows": 11790
     },
     {
      "symbol": "CRWD",
@@ -600,8 +600,8 @@
      "file": "prices/CRWD.json",
      "currency": "USD",
      "start": "2019-06-12",
-     "end": "2026-12-22",
-     "rows": 1894
+     "end": "2026-12-24",
+     "rows": 1896
     },
     {
      "symbol": "PANW",
@@ -609,8 +609,8 @@
      "file": "prices/PANW.json",
      "currency": "USD",
      "start": "2012-07-20",
-     "end": "2026-12-22",
-     "rows": 3627
+     "end": "2026-12-24",
+     "rows": 3629
     },
     {
      "symbol": "RKLB",
@@ -618,8 +618,8 @@
      "file": "prices/RKLB.json",
      "currency": "USD",
      "start": "2020-11-24",
-     "end": "2026-12-22",
-     "rows": 1526
+     "end": "2026-12-24",
+     "rows": 1528
     },
     {
      "symbol": "GEV",
@@ -627,8 +627,8 @@
      "file": "prices/GEV.json",
      "currency": "USD",
      "start": "2024-03-27",
-     "end": "2026-12-22",
-     "rows": 688
+     "end": "2026-12-24",
+     "rows": 690
     },
     {
      "symbol": "CSCO",
@@ -636,8 +636,8 @@
      "file": "prices/CSCO.json",
      "currency": "USD",
      "start": "1990-02-16",
-     "end": "2026-12-23",
-     "rows": 9280
+     "end": "2026-12-24",
+     "rows": 9281
     },
     {
      "symbol": "ASML.AS",
@@ -645,8 +645,8 @@
      "file": "prices/ASML.AS.json",
      "currency": "EUR",
      "start": "1998-07-20",
-     "end": "2026-12-22",
-     "rows": 7316
+     "end": "2026-12-23",
+     "rows": 7317
     },
     {
      "symbol": "6187.TWO",
