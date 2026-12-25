@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "items": [
   {
    "id": "us-chip-export-act",
    "d": "2026-12-21",
-   "up": "2026-12-24",
+   "up": "2026-12-25",
    "t": "美國國會通過晶片出口管制法案（含 MATCH Act）",
    "what": "參議院 12/20 通過，眾議院 12/21 以 331 比 0 通過。高階 AI 晶片賣到中國等國、關鍵晶片設備賣給當地特定晶片廠，都要許可且原則上不准，設備維修也算。盟國要在 150 天內跟上，最多再延 90 天。",
-   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。中國已說會反制，稀土供應也要留意。",
-   "status": "已送到川普手上，還沒決定簽不簽；媒體說期限約在 1 月初",
+   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國在考慮擴大稀土出口限制來反制，還沒宣布。",
+   "status": "川普 12/24 說不會否決、收到後就會簽；目前還沒讀到已簽署的消息",
    "open": true,
    "codes": [
     "asml",
@@ -28,13 +28,23 @@
      "k": "m"
     },
     {
-     "n": "IO+",
-     "u": "https://ioplus.nl/en/posts/trump-hesitant-to-sign-match-act",
+     "n": "Stock Analysis",
+     "u": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027",
      "k": "m"
     },
     {
-     "n": "Stock Analysis",
-     "u": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027",
+     "n": "Axios",
+     "u": "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia",
+     "k": "m"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html",
+     "k": "m"
+    },
+    {
+     "n": "路透（Yahoo 轉載）",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html",
      "k": "m"
     }
    ]
