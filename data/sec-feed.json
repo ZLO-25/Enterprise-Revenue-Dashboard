@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-24T07:37Z",
+ "fetched": "2026-12-25T00:19Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -159,17 +159,6 @@
      "high": true,
      "who": "執行長",
      "quote": "On November 11, 2026, the Board of Directors, or the Board, of NVIDIA Corporation accepted the resignation of Jen-Hsun Huang, as NVIDIA’s President, Chief Executive Officer and member of the Board, effective immediately"
-    },
-    {
-     "date": "2026-08-26",
-     "form": "10-Q",
-     "acc": "0001045810-26-000075",
-     "doc": "nvda-20260726.htm",
-     "kind": "controls",
-     "label": "公司說內部控制（揭露控制）無效",
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
-     "high": false,
-     "ok": true
     }
    ]
   },
@@ -480,18 +469,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
      "high": false,
      "ok": true
-    },
-    {
-     "date": "2026-08-26",
-     "form": "8-K",
-     "acc": "0001104659-26-101067",
-     "doc": "tm2624017d1_8k.htm",
-     "item": "5.02",
-     "kind": "exec",
-     "label": "高階主管或董事異動",
-     "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926101067/tm2624017d1_8k.htm",
-     "high": false,
-     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On August 26, 2026, Micron Technology, Inc. (\"Micron\" or the “Company”) announced that Manish Bhatia, 54, the Company’s current Executive Vice Presiden"
     }
    ]
   },
