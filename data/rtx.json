@@ -806,6 +806,15 @@
    "t": "2020-04-03 聯合技術與雷神合併、改名 Raytheon Technologies，並分拆 Otis 與 Carrier",
    "src": "https://www.sec.gov/Archives/edgar/data/101829/000010182920000033/exhibit991-03292020ray.htm",
    "st": "p"
+  },
+  {
+   "d": "2026-12-21",
+   "cat": "missile",
+   "t": "Raytheon 取得 6.92 億美元美國陸軍合約修改，供應 4 套 NASAMS 防空系統（對埃及軍售），預計 2031-01-31 完成",
+   "src": "https://www.aerotechnews.com/blog/2026/12/23/contract-briefs-818/",
+   "st": "p",
+   "unc": 1,
+   "note": "待確定：讀到的是媒體整理的合約公告；決標日 12/21 來自 Army Recognition 報導"
   }
  ],
  "story": {

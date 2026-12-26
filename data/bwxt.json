@@ -1370,6 +1370,20 @@
    "t": "完成分拆火力發電事業，公司只留下核能業務",
    "src": "https://www.sec.gov/Archives/edgar/data/1486957/000115752315002786/a51157003-ex991.htm",
    "st": "p"
+  },
+  {
+   "d": "2026-12-22",
+   "cat": "nuclear",
+   "t": "宣布擴建維吉尼亞州 Lynchburg 的 TRISO 核燃料產線，產能將增加到近四倍；投資金額與完工時間未揭露",
+   "src": "https://finviz.com/news/435881/bwxt-announces-expansion-of-triso-fuel-manufacturing-capability-in-lynchburg",
+   "st": "f"
+  },
+  {
+   "d": "2026-12-22",
+   "cat": "other",
+   "t": "董事會核准新的股票買回額度，最多 3.75 億美元；前一個 5 億美元計畫已用完，其中 3.476 億美元是 11、12 月買的",
+   "src": "https://finviz.com/news/436073/bwx-technologies-announces-new-375-million-share-repurchase-program",
+   "st": "p"
   }
  ],
  "story": {

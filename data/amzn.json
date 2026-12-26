@@ -2109,6 +2109,13 @@
    "t": "自研 AI 晶片 Trainium2 機器正式上線，公司稱性價比比現行 GPU 機器好 30–40%",
    "src": "https://press.aboutamazon.com/2024/12/aws-trainium2-instances-now-generally-available",
    "st": "p"
+  },
+  {
+   "d": "2026-12-21",
+   "cat": "aws",
+   "t": "與 Vistra 簽 20 年購電合約，買 Beaver Valley 核電廠現有近 1,900 MW 電力；另出資支持在同一地點評估新建 960 MW 小型核電機組（還沒做最終投資決定）",
+   "src": "https://investor.vistracorp.com/news-events/news-releases/detail/348/vistra-amazon-and-x-energy-partner-to-advance-development-of-1-gigawatt-advanced-nuclear-project-in-pjm",
+   "st": "p"
   }
  ],
  "sources": [

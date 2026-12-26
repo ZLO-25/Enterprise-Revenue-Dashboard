@@ -2538,6 +2538,20 @@
    "t": "第一套 High-NA EUV（EXE:5000）的首批模組出貨給 Intel",
    "src": "https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
    "st": "p"
+  },
+  {
+   "d": "2026-12-18",
+   "cat": "profit",
+   "t": "2026-01-28 公布的股票買回計畫執行完畢（最後一筆買回在 12/18，公司 12/21 公告）",
+   "src": "https://finviz.com/news/435531/asml-reports-transactions-and-completion-of-its-current-share-buyback-program",
+   "st": "p"
+  },
+  {
+   "d": "2026-12-22",
+   "cat": "other",
+   "t": "公司就美國國會通過 MATCH Act 發聲明：表決本身不會立刻改變營運，但擔心影響在中國的設備維修服務；2027 年浸潤式 DUV 產能仍計畫增加 30%",
+   "src": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act",
+   "st": "p"
   }
  ],
  "sources": [

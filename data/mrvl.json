@@ -2169,6 +2169,15 @@
    "t": "Lumentum 交易進度：當天遞交 S-4（合併登記與股東會委託書）；公司說目標在 2027 年底前完成交易（本站 11/2 紀錄的預計時程是 2028 上半年）",
    "src": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm",
    "st": "p"
+  },
+  {
+   "d": "2026-12-21",
+   "cat": "dc",
+   "t": "Lumentum 交易進度：美國聯邦貿易委員會（FTC）要求兩家公司補交更多資料（second request），審查時間拉長；兩家股東會訂在 2027-02-09",
+   "src": "https://fourweekmba.com/ai-marvell-mrvl-lumentum-lite-ftc-stops-the-deal-clock/",
+   "st": "p",
+   "unc": 1,
+   "note": "待確定：FTC 這一段來自媒體轉述 12/22 的合併說明書，原文能讀到的部分沒有這一段；股東會日期已在說明書（SEC 0001104659-26-140110）讀到"
   }
  ],
  "sources": [

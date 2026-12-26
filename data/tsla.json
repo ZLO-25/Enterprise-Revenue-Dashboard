@@ -2331,6 +2331,15 @@
    "st": "f",
    "unc": 1,
    "note": "待確定：只有媒體轉述 3Q26 法說會，季度簡報沒寫這個時間"
+  },
+  {
+   "d": "2026-12-23",
+   "cat": "robotaxi",
+   "t": "宣布交付第一輛賣給一般車主的 Cybercab（售價 29,990 美元）；公司說車子自己開到買家家中",
+   "src": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/",
+   "st": "p",
+   "unc": 1,
+   "note": "待確定：只讀到媒體報導（Electrek）；公司沒說途中有沒有跟車或遠端操作"
   }
  ],
  "sources": [

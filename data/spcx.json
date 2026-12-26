@@ -305,6 +305,15 @@
    "t": "Starlink 消費者用戶達 1,360 萬，每月 ARPU 69 美元",
    "src": "https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Reports-Third-Quarter-2026-Results.pdf",
    "st": "p"
+  },
+  {
+   "d": "2026-12-22",
+   "cat": "starship",
+   "t": "星艦第 16 次飛行：第一次在同一趟軌道任務把助推器和飛船都接回來，並送上 24 顆 Starlink 衛星",
+   "src": "https://newspaceeconomy.ca/2026/12/22/spacex-starship-flight-16-first-double-catch/",
+   "st": "p",
+   "unc": 1,
+   "note": "待確定：只讀到媒體報導（New Space Economy），公司網頁讀不到內容"
   }
  ],
  "sources": [

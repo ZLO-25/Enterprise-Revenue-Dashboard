@@ -681,6 +681,13 @@
    "t": "2022-02-01 完成從 Exelon 分拆，2-02 在 Nasdaq 以 CEG 掛牌交易",
    "src": "https://www.sec.gov/Archives/edgar/data/1868275/000186827522000042/ceg-20220512991.htm",
    "st": "p"
+  },
+  {
+   "d": "2026-12-22",
+   "cat": "contract",
+   "t": "PJM 2029–2030 年度容量拍賣：旗下 PJM 電廠全部得標，共 18,625 MW（核電 15,650 MW），2029-06-01 起生效",
+   "src": "https://www.sec.gov/Archives/edgar/data/1168165/000186827526000134/ceg-20261222.htm",
+   "st": "p"
   }
  ],
  "story": {
