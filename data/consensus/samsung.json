@@ -14,6 +14,20 @@
    "revHigh": 257970000000000.0,
    "revN": 21,
    "cur": "KRW"
+  },
+  {
+   "date": "2026-12-26",
+   "period": "4Q26",
+   "epsAvg": 16346.678,
+   "epsLow": 15008.783,
+   "epsHigh": 18498.37,
+   "epsN": 10,
+   "epsBasis": "normalized",
+   "revAvg": 221790976300000.0,
+   "revLow": 211100000000000.0,
+   "revHigh": 257970000000000.0,
+   "revN": 21,
+   "cur": "KRW"
   }
  ]
 }

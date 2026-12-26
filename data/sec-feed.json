@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-25T07:50Z",
+ "fetched": "2026-12-26T01:21Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -990,17 +990,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
      "high": false,
      "ok": true
-    },
-    {
-     "date": "2026-08-27",
-     "form": "10-Q",
-     "acc": "0001535527-26-000031",
-     "doc": "crwd-20260731.htm",
-     "kind": "controls",
-     "label": "公司說內部控制（揭露控制）無效",
-     "url": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000031/crwd-20260731.htm",
-     "high": false,
-     "ok": true
     }
    ]
   },
@@ -1189,19 +1178,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm",
      "high": false,
      "ok": true
-    },
-    {
-     "date": "2026-08-27",
-     "form": "8-K",
-     "acc": "0001996810-26-000153",
-     "doc": "gev-20260825.htm",
-     "item": "5.02",
-     "kind": "exec",
-     "label": "高階主管或董事異動",
-     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000153/gev-20260825.htm",
-     "high": true,
-     "who": "財務長",
-     "quote": "On August 25, 2026, Kenneth Parks, Chief Financial Officer of GE Vernova Inc. (the \"Company\"), has decided to retire on April 2, 2027 (the \"Retirement Date\")"
     }
    ]
   },
@@ -2296,18 +2272,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm",
      "high": false,
      "ok": true
-    },
-    {
-     "date": "2026-08-27",
-     "form": "8-K",
-     "acc": "0000707549-26-000043",
-     "doc": "lrcx-20260824.htm",
-     "item": "5.02",
-     "kind": "exec",
-     "label": "高階主管或董事異動",
-     "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000043/lrcx-20260824.htm",
-     "high": false,
-     "quote": ". Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers On August 24, 2026, Sohail U. Ahmed and Michael R. Cannon each notified the Board of Directors (the “Board”) of Lam Research Corporation (the “Company”)"
     }
    ]
   }
