@@ -139,6 +139,11 @@
   "industry": "Computer Hardware",
   "checked": "2026-11-16"
  },
+ "DIS": {
+  "sector": "Communication Services",
+  "industry": "Entertainment",
+  "checked": "2026-12-26"
+ },
  "GE": {
   "sector": "Industrials",
   "industry": "Aerospace & Defense",
