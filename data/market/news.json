@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "items": [
   {
    "id": "us-chip-export-act",
    "d": "2026-12-21",
-   "up": "2026-12-25",
+   "up": "2026-12-26",
    "t": "美國國會通過晶片出口管制法案（含 MATCH Act）",
    "what": "參議院 12/20 通過，眾議院 12/21 以 331 比 0 通過。高階 AI 晶片賣到中國等國、關鍵晶片設備賣給當地特定晶片廠，都要許可且原則上不准，設備維修也算。盟國要在 150 天內跟上，最多再延 90 天。",
-   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國在考慮擴大稀土出口限制來反制，還沒宣布。",
-   "status": "川普 12/24 說不會否決、收到後就會簽；目前還沒讀到已簽署的消息",
+   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國考慮在簽署後停止稀土出口，還沒宣布；若成真，汽車等產業也會受影響。",
+   "status": "12/25 仍未簽署；川普說會簽，期限是 1/1。中國外交部說，美國若推動實施將採取堅決反制",
    "open": true,
    "codes": [
     "asml",
@@ -45,6 +45,16 @@
     {
      "n": "路透（Yahoo 轉載）",
      "u": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html",
+     "k": "m"
+    },
+    {
+     "n": "Axios（12/25）",
+     "u": "https://axios.com/2026/12/25/china-us-chips-rare-earths",
+     "k": "m"
+    },
+    {
+     "n": "半島電視台",
+     "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
      "k": "m"
     }
    ]
