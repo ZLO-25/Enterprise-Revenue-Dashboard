@@ -787,18 +787,126 @@
    "turns": 55,
    "exact": true,
    "src": "result"
-  }
- ],
- "pending": [
+  },
   {
    "date": "2026-12-23",
    "routine": "daily",
-   "session": "session_01JFJ5rcHcnMe7J8bL5bvbp5"
+   "session": "session_01JFJ5rcHcnMe7J8bL5bvbp5",
+   "model": "claude-opus-5-6",
+   "input": 130536,
+   "cacheRead": 3762597,
+   "cacheWrite": 196576,
+   "output": 45373,
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 130490,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 19984,
+     "costUsd": 0.023
+    },
+    "claude-opus-5-6": {
+     "input": 46,
+     "cacheRead": 3762597,
+     "cacheWrite": 196576,
+     "output": 25389,
+     "costUsd": 2.8331
+    }
+   },
+   "costUsd": 2.86,
+   "turns": 64,
+   "exact": true,
+   "src": "result"
   },
   {
    "date": "2026-12-24",
    "routine": "daily",
-   "session": "session_01JFJ5rafReiivcubAHcrEi4"
+   "session": "session_01JFJ5rafReiivcubAHcrEi4",
+   "model": "claude-opus-5-6",
+   "input": 24,
+   "cacheRead": 1395378,
+   "cacheWrite": 123079,
+   "output": 7041,
+   "models": {
+    "claude-opus-5-6": {
+     "input": 24,
+     "cacheRead": 1395378,
+     "cacheWrite": 123079,
+     "output": 7041,
+     "costUsd": 1.4046
+    }
+   },
+   "costUsd": 1.4,
+   "turns": 24,
+   "exact": true,
+   "src": "result"
+  },
+  {
+   "date": "2026-12-25",
+   "routine": "daily",
+   "session": "session_01JFJ5rccy7qpGENAuyMLZup",
+   "model": "claude-opus-5-6",
+   "input": 49349,
+   "cacheRead": 1817033,
+   "cacheWrite": 114930,
+   "output": 11196,
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 49317,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 4405,
+     "costUsd": 0.0071
+    },
+    "claude-opus-5-6": {
+     "input": 32,
+     "cacheRead": 1817033,
+     "cacheWrite": 114930,
+     "output": 6791,
+     "costUsd": 1.4188
+    }
+   },
+   "costUsd": 1.43,
+   "turns": 32,
+   "exact": true,
+   "src": "result"
+  },
+  {
+   "date": "2026-12-26",
+   "routine": "daily",
+   "session": "session_01JFJ5rZjCLyMDy3MAaykviH",
+   "model": "claude-opus-5-6",
+   "input": 57046,
+   "cacheRead": 2300309,
+   "cacheWrite": 136882,
+   "output": 15329,
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 57014,
+     "cacheRead": 0,
+     "cacheWrite": 0,
+     "output": 4827,
+     "costUsd": 0.0081
+    },
+    "claude-opus-5-6": {
+     "input": 32,
+     "cacheRead": 2300309,
+     "cacheWrite": 136882,
+     "output": 10502,
+     "costUsd": 1.7653
+    }
+   },
+   "costUsd": 1.77,
+   "turns": 46,
+   "exact": true,
+   "src": "result"
+  }
+ ],
+ "pending": [
+  {
+   "date": "2026-12-27",
+   "routine": "weekly-news",
+   "session": "session_01JFJ5rbnjDqHtHc44ySoJBb"
   }
  ]
 }

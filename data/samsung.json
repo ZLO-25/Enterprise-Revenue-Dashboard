@@ -1123,6 +1123,15 @@
    "st": "p",
    "unc": 1,
    "note": "待確定：三星申報沒寫客戶名稱，客戶與晶片名稱來自媒體與馬斯克的貼文"
+  },
+  {
+   "d": "2026-12-21",
+   "cat": "hbm",
+   "t": "據報計畫 2027 年投資超過 20 兆韓元，擴充 HBM4E 用的 DRAM 產能（平澤 P4、P5）",
+   "src": "https://www.sammobile.com/news/samsung-plans-massive-hbm4e-memory-production-expansion-2027/",
+   "st": "f",
+   "unc": 1,
+   "note": "待確定：SamMobile 引述韓國經濟新聞，三星沒有證實"
   }
  ],
  "sources": [

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "lastRun": "2026-12-24",
- "lastSuccess": "2026-12-24",
+ "lastRun": "2026-12-26",
+ "lastSuccess": "2026-12-26",
  "companies": {
   "tsmc": {
    "state": "waiting",
@@ -9,6 +9,6 @@
   }
  },
  "fired": {
-  "news": "2026-12-20"
+  "news": "2026-12-27"
  }
 }

@@ -1,14 +1,44 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-27",
  "items": [
+  {
+   "id": "hormuz-oil",
+   "d": "2026-12-22",
+   "up": "2026-12-27",
+   "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
+   "what": "據報 12/20～12/24 沙烏地、阿聯、伊拉克與阿曼外海接連有商船遇襲，部分說法未獲證實。布蘭特原油 12/22 收 93.90 美元，12/24 收 90.80 美元（2 月合約）。",
+   "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
+   "status": "海峽還沒有重新開放，也沒有談成重啟；通行量遠低於去年平均",
+   "open": true,
+   "codes": [
+    "xom"
+   ],
+   "src": [
+    {
+     "n": "Admiral Markets",
+     "u": "https://admiralmarkets.com/analytics/traders-blog/oil-price-today-23-december-2026",
+     "k": "m"
+    },
+    {
+     "n": "Straits 每日簡報",
+     "u": "https://straits.live/briefs/2026-12-23",
+     "k": "m"
+    },
+    {
+     "n": "Global Oil Shock",
+     "u": "https://globaloilshock.com/en/news/oil-price-week-52-2026/",
+     "k": "m"
+    }
+   ]
+  },
   {
    "id": "us-chip-export-act",
    "d": "2026-12-21",
-   "up": "2026-12-24",
+   "up": "2026-12-27",
    "t": "美國國會通過晶片出口管制法案（含 MATCH Act）",
    "what": "參議院 12/20 通過，眾議院 12/21 以 331 比 0 通過。高階 AI 晶片賣到中國等國、關鍵晶片設備賣給當地特定晶片廠，都要許可且原則上不准，設備維修也算。盟國要在 150 天內跟上，最多再延 90 天。",
-   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。中國已說會反制，稀土供應也要留意。",
-   "status": "已送到川普手上，還沒決定簽不簽；媒體說期限約在 1 月初",
+   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國考慮在簽署後停止稀土出口，還沒宣布；若成真，汽車等產業也會受影響。",
+   "status": "讀到 12/26 為止的報導仍沒說已簽署；川普 12/24 說會簽，期限是 1/1。中國外交部說，美國若推動實施將採取堅決反制",
    "open": true,
    "codes": [
     "asml",
@@ -28,39 +58,34 @@
      "k": "m"
     },
     {
-     "n": "IO+",
-     "u": "https://ioplus.nl/en/posts/trump-hesitant-to-sign-match-act",
-     "k": "m"
-    },
-    {
      "n": "Stock Analysis",
      "u": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027",
      "k": "m"
-    }
-   ]
-  },
-  {
-   "id": "hormuz-oil",
-   "d": "2026-12-22",
-   "up": "2026-12-23",
-   "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
-   "what": "據報 12/22 至少四艘油輪在伊拉克與阿聯外海遇襲，布蘭特原油收 93.90 美元；12/23 川普說沒有立即對伊朗行動的計畫，油價盤中回落約 3%。",
-   "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
-   "status": "海峽航運仍受限，還沒有解決",
-   "open": true,
-   "codes": [
-    "xom"
-   ],
-   "src": [
+    },
     {
-     "n": "Admiral Markets",
-     "u": "https://admiralmarkets.com/analytics/traders-blog/oil-price-today-23-december-2026",
+     "n": "Axios",
+     "u": "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia",
      "k": "m"
     },
     {
-     "n": "Straits 每日簡報",
-     "u": "https://straits.live/briefs/2026-12-23",
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html",
      "k": "m"
+    },
+    {
+     "n": "路透（Yahoo 轉載）",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html",
+     "k": "m"
+    },
+    {
+     "n": "Axios（12/25）",
+     "u": "https://axios.com/2026/12/25/china-us-chips-rare-earths",
+     "k": "m"
+    },
+    {
+     "n": "ASML 12/22 聲明",
+     "u": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act",
+     "k": "w"
     }
    ]
   },
