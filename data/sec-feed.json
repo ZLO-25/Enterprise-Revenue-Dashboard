@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T07:30Z",
+ "fetched": "2026-12-29T00:19Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -845,17 +845,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/mrvl-20261111.htm",
      "high": false,
      "quote": "Departure of Directors or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. On November 11, 2026 the Board of Directors (the \"Board\") of Marvell Technology, Inc. (the \"Company\") approved an increase in the size of the Board from "
-    },
-    {
-     "date": "2026-08-28",
-     "form": "10-Q",
-     "acc": "0001835632-26-000025",
-     "doc": "mrvl-20260801.htm",
-     "kind": "controls",
-     "label": "公司說內部控制（揭露控制）無效",
-     "url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000025/mrvl-20260801.htm",
-     "high": false,
-     "ok": true
     }
    ]
   },
