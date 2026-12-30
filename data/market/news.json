@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "items": [
   {
    "id": "us-cuba-strike",
    "d": "2026-12-28",
-   "up": "2026-12-29",
+   "up": "2026-12-30",
    "t": "美國空襲古巴哈瓦那港，古巴宣布斷交",
    "what": "川普 12/28 宣布對古巴發動軍事打擊。白宮說摧毀哈瓦那港一處軍事設施與一座造船廠，目標是無人機與飛彈計畫。古巴稱這是非法攻擊，並宣布與美國斷交。",
    "why": "地緣風險升高會讓市場波動變大。古巴是石油淨進口國，對原油供應影響有限；目前看不到對追蹤公司的直接影響。",
-   "status": "據報美方目前沒有計畫再打，但川普說還沒結束；要看古巴會不會反擊",
+   "status": "川普說「第一階段不是結束」，古巴若反擊會打得更重；古巴說不在脅迫下對話。還沒有第二次空襲的報導",
    "open": true,
    "codes": [],
    "src": [
@@ -23,8 +23,48 @@
      "k": "m"
     },
     {
-     "n": "Babypips",
-     "u": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-28",
+     "n": "The Pioneer（12/29）",
+     "u": "https://dailypioneer.com/world/us-cuba-live-trump-says-cuba-is-ready-to-talk-after-us-strike-on-havana",
+     "k": "m"
+    }
+   ]
+  },
+  {
+   "id": "hormuz-oil",
+   "d": "2026-12-22",
+   "up": "2026-12-30",
+   "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
+   "what": "據報 12 月中以來，荷姆茲海峽一帶接連有商船遇襲，路透 12/29 報導又有兩艘油輪被攻擊。布蘭特原油 12/24 收 90.80 美元，12/29 盤中約 88 美元。",
+   "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
+   "status": "海峽仍受伊朗限制；美國提議直接談判，伊朗還沒回覆，並說條件沒滿足不談",
+   "open": true,
+   "codes": [
+    "xom"
+   ],
+   "src": [
+    {
+     "n": "Global Oil Shock",
+     "u": "https://globaloilshock.com/en/news/oil-price-week-52-2026/",
+     "k": "m"
+    },
+    {
+     "n": "Quartz（12/28）",
+     "u": "https://qz.com/things-to-know-about-the-strait-of-hormuz",
+     "k": "m"
+    },
+    {
+     "n": "Garowe Online（12/28）",
+     "u": "https://www.garoweonline.com/en/business/markets/brent-eases-near-90-as-us-iran-talks-hopes-offset-fresh-tanker-attacks",
+     "k": "m"
+    },
+    {
+     "n": "XTB 引述路透（12/29）",
+     "u": "https://www.xtb.com/en/market-analysis/morning-wrap-wall-street-stabilizes-precious-metals-recover-loses-after-the-sell-off-29-12-2026",
+     "k": "m"
+    },
+    {
+     "n": "Yahoo Finance（12/29）",
+     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
      "k": "m"
     }
    ]
@@ -61,41 +101,6 @@
     {
      "n": "investingLive（12/28）",
      "u": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
-     "k": "m"
-    }
-   ]
-  },
-  {
-   "id": "hormuz-oil",
-   "d": "2026-12-22",
-   "up": "2026-12-29",
-   "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
-   "what": "據報 12 月中以來，荷姆茲海峽一帶接連有商船遇襲，12/27 又有油輪被擊中，部分說法未獲證實。布蘭特原油 12/24 收 90.80 美元，12/28 早盤約 90.25 美元。",
-   "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
-   "status": "海峽仍受伊朗限制；美國提議直接談判，伊朗還沒回覆，並說條件沒滿足不談",
-   "open": true,
-   "codes": [
-    "xom"
-   ],
-   "src": [
-    {
-     "n": "Straits 每日簡報",
-     "u": "https://straits.live/briefs/2026-12-23",
-     "k": "m"
-    },
-    {
-     "n": "Global Oil Shock",
-     "u": "https://globaloilshock.com/en/news/oil-price-week-52-2026/",
-     "k": "m"
-    },
-    {
-     "n": "Quartz（12/28）",
-     "u": "https://qz.com/things-to-know-about-the-strait-of-hormuz",
-     "k": "m"
-    },
-    {
-     "n": "Garowe Online（12/28）",
-     "u": "https://www.garoweonline.com/en/business/markets/brent-eases-near-90-as-us-iran-talks-hopes-offset-fresh-tanker-attacks",
      "k": "m"
     }
    ]
