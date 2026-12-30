@@ -109,6 +109,15 @@ a { color: var(--accent); }
 /* ≥1280px 且全站側邊欄收合時，左上角有一顆浮動的 ☰ 按鈕：內容左邊至少留 56px，不被它蓋住 */
 @media (min-width: 1280px) { html.sb-push:not(.sb-open) .pg { padding-left: max(0px, calc(40px - (100vw - 1352px) / 2)); } }
 
+/* 卡片很多的頁（大師持股、ETF、總經）：寬螢幕用到 1640px，一排多放幾張卡片 */
+.wrap.wrap-wide, .secnav-wide .scroller { max-width: 1640px; }
+@media (min-width: 1200px) { .pg.pg-wide { max-width: 1640px; } .pg.pg-wide > .secnav-wide .scroller { max-width: none; } }
+@media (min-width: 1280px) {
+  html.sb-push:not(.sb-open) .wrap-wide, html.sb-push:not(.sb-open) .pg.pg-wide { padding-left: clamp(0px, 40px - (100vw - 1672px) / 2, 40px); }
+  html.sb-push:not(.sb-open) .secnav-wide { padding-left: clamp(16px, 56px - (100vw - 1672px) / 2, 56px); }
+  html.sb-push:not(.sb-open) .pg.pg-wide > .secnav-wide { padding-left: 0; }
+}
+
 /* cadence strip */
 .cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
 .cadence > div { padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
@@ -568,7 +577,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .ef-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:.85rem}
 .ef-leg i{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
 .ef-leg span{font-family:var(--font-data)}
-.ef-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;margin-top:16px}
+.ef-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:16px;margin-top:16px}
 .ef-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .ef-card h3{margin:0;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .ef-card h3 small{font-weight:500;color:var(--muted);font-size:.82rem}
@@ -590,6 +599,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .ef-sub{font-size:.8rem;color:var(--muted);margin:10px 0 0}
 .ef-scroll{overflow-x:auto}
 .ef-tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.ef-hold td:first-child{overflow-wrap:anywhere;white-space:normal}
 @media (max-width:640px){.ef-hold{table-layout:fixed}.ef-hold td:first-child{overflow-wrap:anywhere;white-space:normal;word-break:break-word}.ef-hold .r1yd{display:none}.ef-hold th.n,.ef-hold td.n{width:5.6em;white-space:normal}.ef-ret th,.ef-ret td{padding:5px 2px;font-size:.74rem}.ef-ret small{font-size:.68rem}.ef-tbl .hide-s{display:none}.ef-card{padding:12px}.ef-tbl th,.ef-tbl td{padding:6px 5px}}
 .ef-bar{background:var(--page);padding:10px 0;margin-bottom:6px;border-bottom:1px solid var(--line)}
 @media (min-width:900px){.ef-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:15}}
@@ -631,7 +641,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 </style>
 
 <!-- ETF 頁：資料 data/etf/latest.json 與 data/etf/daily/<代號>.json 由 GitHub Actions（prices-daily 的 tools/etf_update.py）寫入，本頁只讀不算。 -->
-<div class="secnav" role="navigation" aria-label="章節">
+<div class="secnav secnav-wide" role="navigation" aria-label="章節">
   <div class="scroller">
     <a class="homelink" href="../">← 所有公司</a>
     <a href="#groups">主題</a>
@@ -639,7 +649,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap wrap-wide">
   <header class="masthead" id="top">
     <div class="eyebrow">ETF Tracker</div>
     <h1>ETF 追蹤</h1>

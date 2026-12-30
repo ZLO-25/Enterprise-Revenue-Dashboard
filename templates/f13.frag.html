@@ -14,7 +14,7 @@
 .f13-chips button small{opacity:.7;margin-left:3px;font-family:var(--font-data)}
 .f13-chips button[aria-pressed="true"]{background:var(--chip-bg);color:var(--chip-ink);border-color:transparent;font-weight:600}
 @media (max-width:640px){.f13-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.f13-chips::-webkit-scrollbar{display:none}.f13-chips button{flex:none}}
-.f13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;margin-top:16px}
+.f13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:16px;margin-top:16px}
 .f13-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .f13-card h3{margin:0;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .f13-card h3 small{font-weight:500;color:var(--muted);font-size:.82rem}
@@ -30,7 +30,7 @@
 .f13-tbl th,.f13-tbl td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .f13-tbl th{font-size:.76rem;color:var(--muted);font-weight:600}
 .f13-tbl td.n,.f13-tbl th.n{text-align:right;font-family:var(--font-data);white-space:nowrap}
-.f13-tbl td:first-child{overflow-wrap:anywhere}
+.f13-tbl td:first-child,.f13-tbl th:first-child{overflow-wrap:anywhere;white-space:normal}
 .f13-w{height:5px;border-radius:3px;background:var(--accent);margin-top:3px;opacity:.8;min-width:1px}
 .f13-star{color:var(--accent);text-decoration:none;font-weight:600}
 .f13-note{font-size:.84rem;color:var(--ink-2);background:var(--wash);border-radius:8px;padding:8px 10px;margin:8px 0}
@@ -50,7 +50,7 @@
 </style>
 
 <!-- 大師持股頁：data/13f/*.json 由 GitHub Actions（f13-quarterly，tools/f13_fetch.py）寫入，本頁只讀不算。資料檔不存在就顯示「資料尚未抓取」。 -->
-<div class="secnav" role="navigation" aria-label="章節">
+<div class="secnav secnav-wide" role="navigation" aria-label="章節">
   <div class="scroller">
     <a class="homelink" href="{{HOME}}">← 所有公司</a>
     <a href="#mgrs">經理人</a>
@@ -59,7 +59,7 @@
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap wrap-wide">
   <header class="masthead" id="top">
     <div class="eyebrow">13F Holdings</div>
     <h1>大師持股（13F）</h1>

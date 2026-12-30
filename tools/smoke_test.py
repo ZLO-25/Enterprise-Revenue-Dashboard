@@ -103,7 +103,39 @@ def home_layout(pg, w, errs):
             errs.append(f"{tag} 捲動後右欄沒有固定在畫面上：{g}")
         if g["over"] > 2 or g["tbl"] > 1:
             errs.append(f"{tag} 內容超出寬度：{g}")
+    if w > 700:   # 分隔線：拖曳會改寬度並記住、超過上限會停、點兩下恢復預設、鍵盤可用
+        pg.set_viewport_size({"width": 1920, "height": 900})
+        pg.evaluate("document.documentElement.classList.remove('sb-open')")
+        pg.wait_for_timeout(300)
+        side = lambda: pg.evaluate("Math.round(document.getElementById('homeSide').getBoundingClientRect().width)")
+        saved = lambda: pg.evaluate("localStorage.getItem('erd.home.sideW')")
+
+        def drag(dx):
+            r = pg.evaluate("(() => { const b = document.getElementById('homeSplit').getBoundingClientRect(); return [b.left + b.width / 2, 450]; })()")
+            pg.mouse.move(*r); pg.mouse.down(); pg.mouse.move(r[0] + dx, 450, steps=5); pg.mouse.up(); pg.wait_for_timeout(200)
+        w0 = side(); drag(-120); w1, s1 = side(), saved(); drag(-3000); w2 = side(); left = pg.evaluate("document.querySelector('.home-main').offsetWidth")
+        drag(3000); w3 = side(); pg.focus("#homeSplit"); pg.keyboard.press("ArrowLeft"); w4 = side(); pg.dblclick("#homeSplit", position={"x": 14, "y": 450}); pg.wait_for_timeout(200); w5, s5 = side(), saved()
+        if abs(w1 - w0 - 120) > 2 or s1 != str(w1) or left < 618 or w2 <= w1 or w3 != 300 or w4 != 316 or w5 != w0 or s5 is not None:
+            errs.append(f"首頁分隔線異常：預設 {w0}、拖 120 → {w1}（存 {s1}）、拖到底 {w2}（左欄 {left}）、縮到底 {w3}、方向鍵 {w4}、點兩下 {w5}（存 {s5}）")
     pg.evaluate("document.documentElement.classList.remove('sb-open')")
+    pg.set_viewport_size(vp)
+    pg.wait_for_timeout(300)
+
+
+def wide_layout(pg, path, errs):
+    """寬螢幕版面（2026-12-30）：大師持股與 ETF 一排 3 張、總經目錄在右側固定、行事曆右欄；卡片裡的表格不可被切掉。"""
+    vp = pg.viewport_size
+    pg.set_viewport_size({"width": 1700, "height": 900})
+    pg.wait_for_timeout(500)
+    g = pg.evaluate("""() => { const L = s => { const e = document.querySelector(s); return e && e.getBoundingClientRect(); }, cols = s => { const e = document.querySelector(s); return e ? getComputedStyle(e).gridTemplateColumns.split(' ').length : 0; };
+        const m = L('main'), n = L('.secnav'), a = L('.cl-side'), u = L('#upcoming');
+        return { f13: cols('.f13-grid'), etf: cols('.ef-grid'), toc: !!n && n.left >= m.right, cal: !!a && a.left >= u.right && Math.abs(a.top - u.top) < 2,
+                 cut: [...document.querySelectorAll('.f13-card .f13-scroll, .ef-grid .ef-scroll')].filter(e => e.scrollWidth > e.clientWidth + 2).length, over: document.documentElement.scrollWidth - innerWidth }; }""")
+    has = lambda f: os.path.exists(os.path.join(ROOT, "data", *f.split("/")))
+    if (path == "/13f/" and has("13f/latest.json") and g["f13"] != 3) or (path == "/etf/" and has("etf/latest.json") and g["etf"] != 3) or (path == "/macro/" and not g["toc"]) or (path == "/calendar/" and not g["cal"]):
+        errs.append(f"1700px 寬螢幕版面不對：{g}")
+    if g["cut"] or g["over"] > 2:
+        errs.append(f"1700px 表格被切掉或頁面可左右捲：{g}")
     pg.set_viewport_size(vp)
     pg.wait_for_timeout(300)
 
@@ -285,6 +317,8 @@ def main():
                             errs.append(f"系統健康頁 #{tid} 缺少頻率／做法／重試欄位")
                     if not pg.query_selector("#ondemand .st-dot.gray"):
                         errs.append("系統健康頁沒有「不定期工作」區塊的灰點")
+                if path in ("/13f/", "/etf/", "/macro/", "/calendar/") and w == 1280:
+                    wide_layout(pg, path, errs)
                 if path == "/13f/":
                     txt = pg.text_content("#f13Body") or ""
                     if not os.path.exists(os.path.join(ROOT, "data", "13f", "latest.json")) and "資料尚未抓取" not in txt:
