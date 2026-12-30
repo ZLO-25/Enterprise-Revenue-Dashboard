@@ -16,7 +16,7 @@
 .co-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
 .co-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
 /* 公司列表：一行一家公司（2026-11 由卡片改成表格，一個畫面可比較 15～20 家）
-   寬螢幕（≥1160px）三組欄位全部顯示；較窄時用「最新一季｜長期｜估值」切換，一次一組，不需要左右滑。 */
+   放得下時（這一塊 ≥1140px 寬；首頁分左右兩欄後不能再看螢幕寬度）三組欄位全部顯示；較窄時用「最新一季｜長期｜估值」切換，一次一組，不需要左右滑。 */
 @media (max-width: 640px) { .co-search { max-width: none; } }
 .co-empty { padding: 28px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
 .co-empty[hidden] { display: none; }
@@ -75,15 +75,16 @@ table.co-tbl { font-size: 0.84rem; }
 .tag-draft { background: #fbe3d9; color: #8a3210; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag-v { background: #4a3c12; color: #f2d98a; } :root:not([data-theme="light"]) .tag-draft { background: #4d2414; color: #f6b79c; } }
 :root[data-theme="dark"] .tag-v { background: #4a3c12; color: #f2d98a; } :root[data-theme="dark"] .tag-draft { background: #4d2414; color: #f6b79c; }
-@media (max-width: 1159.98px) {
+#companies, #score { container-type: inline-size; }
+@container (max-width: 1139.98px) {
   .co-colseg { display: inline-flex; }
   .co-tbl .gc:not(.on) { display: none; }
   .co-tbl thead tr.grp { display: none; }
   .co-tbl td.gs { border-left: 0; }
   .pf { grid-template-columns: minmax(0, 1fr); }
 }
-/* 1160～1279px 全部欄位同時顯示：欄距與公司欄收窄一點，表格才不會比畫面寬（不要左右平移） */
-@media (min-width: 1160px) and (max-width: 1279.98px) {
+/* 1140～1239px 全部欄位同時顯示：欄距與公司欄收窄一點，表格才不會比畫面寬（不要左右平移） */
+@container (min-width: 1140px) and (max-width: 1239.98px) {
   .co-tbl td, .co-tbl thead th { padding-inline: 6px; }
   .co-tbl td.nm { min-width: 11rem; }
 }
@@ -162,9 +163,28 @@ table.co-tbl { font-size: 0.84rem; }
 .vx-panel .chartbox{height:260px;margin-top:6px}.vx-panel .legend{font-size:.76rem}.vx-panel .vx-cap{font-size:.8rem;color:var(--muted);margin-top:6px}.vx-panel .vx-cap a{color:inherit;text-decoration:underline}
 .vx-panel .vx-miss{font-size:.8rem;color:var(--bad-text);margin:6px 0 0}
 @media (max-width:600px){.vx-panel .chartbox{height:220px}}
+/* 首頁版面（2026-12-30）：寬螢幕分左右兩欄，右欄（今天該看什麼＋市場大事）捲動時固定在畫面上，太長就在欄內自己捲。
+   ┌──────┬───────────────────────────┬────────────┐
+   │ 全站   │ 標題、指數期貨、公司列表、          │ 今天該看什麼   │
+   │ 選單   │ 記分板、跨公司比較…（約 3/4）      │ 市場大事（1/4）│
+   └──────┴───────────────────────────┴────────────┘
+   放不下（選單收合時 <1360px、展開時 <1608px，兩者差 248px 的選單）就維持一欄，順序是：標題 → 今天 → 市場大事 → 其他。 */
+.home-main, .home-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; min-width: 0; align-content: start; }
+#compare .card { grid-template-columns: minmax(0, 1fr); }   /* 欄寬變窄時圖表跟著縮，不會把卡片撐寬 */
+.home-side { gap: 16px; } .home-side .td-box { margin: 0; }
+@media (min-width: 1360px) {
+  html:not(.sb-open) .wrap-home { max-width: 1640px; grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 400px); grid-template-rows: auto 1fr; column-gap: 32px; }
+  html:not(.sb-open) .wrap-home > .home-side { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  /* 選單收合時左上角有浮動的 ☰ 按鈕：內容左邊至少留 56px */
+  html.sb-push:not(.sb-open) .wrap-home { padding-left: clamp(0px, 40px - (100vw - 1672px) / 2, 40px); }
+}
+@media (min-width: 1608px) {
+  html.sb-open .wrap-home { max-width: 1640px; grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 400px); grid-template-rows: auto 1fr; column-gap: 32px; }
+  html.sb-open .wrap-home > .home-side { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+}
 </style>
 
-<main class="wrap" style="padding-top:8px">
+<main class="wrap wrap-home" style="padding-top:8px">
   <header class="masthead" id="top">
     <div class="eyebrow">Enterprise Revenue Dashboard</div>
     <h1>{{SITE_TITLE}}</h1>
@@ -172,6 +192,7 @@ table.co-tbl { font-size: 0.84rem; }
     <div class="meta-row" id="metaRow"></div>
   </header>
 
+  <aside class="home-side" id="homeSide" aria-label="今天與市場">
   <section id="today" aria-label="今天該看什麼">
     <div class="td-box"><div class="td-head"><h2>今天該看什麼</h2><span class="td-date" id="tdDate"></span></div>
       <ul class="td-list" id="tdList"><li class="td-quiet">讀取中…</li></ul>
@@ -187,6 +208,9 @@ table.co-tbl { font-size: 0.84rem; }
     </div>
   </section>
 
+  </aside>
+
+  <div class="home-main">
   <section id="futures">
     <div class="sec-head fut-head">
       <div class="fut-title"><h2>指數期貨</h2><button type="button" class="fut-toggle" id="futToggle" aria-controls="futHome" aria-expanded="true">收合</button></div>
@@ -314,6 +338,7 @@ table.co-tbl { font-size: 0.84rem; }
 
   <footer id="footer"></footer>
   <p class="disclaimer-box" id="disclaimer"></p>
+  </div>
 </main>
 
 {{CHARTJS}}
@@ -576,7 +601,7 @@ applyFilter();
   });
   /* 市場大事：先畫建置時放進頁面的版本，再讀最新檔（Claude 每次檢查只 push 這個檔，不重建網站）；讀不到或比較舊就沿用 */
   (function () {
-    const built = {{MARKET_NEWS}}, wide = innerWidth > 700;   // 手機只展開第一則（頁面才不會太長），桌機全部展開
+    const built = {{MARKET_NEWS}}, wide = $('#homeSide').offsetWidth > 600;   // 手機與右欄（窄）只展開第一則，其他先看標題與進度；一欄的桌機全部展開
     const paint = (doc) => {
       const r = EVCAL.news(doc, today);
       $('#mkDate').textContent = r.checked ? '最後查看 ' + EVCAL.mdw(r.checked) : '';
@@ -659,7 +684,7 @@ applyFilter();
           line({ label: '20 日平均', data: rows.map(r => r[2]), borderColor: c2, borderWidth: 1.2, borderDash: [5, 3], tension: 0, hidden: !hasMa })] },
         options: baseOpts({ scales: {
           y: yAxis({ suggestedMin: 8, suggestedMax: zs.tense + 3 }),
-          x: xAxis({}, { maxTicksLimit: innerWidth < 600 ? 5 : 8, callback(val) { const l = String(this.getLabelForValue(val)); return years ? l.slice(0, 4) : l.slice(2, 7); } }) },
+          x: xAxis({}, { maxTicksLimit: panel.clientWidth < 600 ? 5 : 8, callback(val) { const l = String(this.getLabelForValue(val)); return years ? l.slice(0, 4) : l.slice(2, 7); } }) },
           plugins: { ...baseOpts().plugins, endLabels: false, tooltip: { ...baseOpts().plugins.tooltip, callbacks: {
             title: (it) => it.length ? it[0].label : '',
             label: (c) => c.raw == null ? null : `${c.dataset.label}　${Number(c.raw).toFixed(2)}` } } } }) });
