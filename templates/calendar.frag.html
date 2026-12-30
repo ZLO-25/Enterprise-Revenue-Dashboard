@@ -23,6 +23,11 @@
   .cl-side{gap:28px;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
   .cl-side .sec-head h2{font-size:1.15rem}.cl-side .sec-head .sub{font-size:.85rem}
 }
+/* 選單收合時左上角有浮動的 ☰ 按鈕：內容左邊至少留 56px */
+@media (min-width:1280px){
+  html.sb-push:not(.sb-open) .wrap-cal{padding-left:clamp(0px,40px - (100vw - 1352px)/2,40px)}
+  html.sb-push:not(.sb-open) .secnav-cal{padding-left:clamp(16px,56px - (100vw - 1352px)/2,56px)}
+}
 @media (max-width:640px){.cl-row{grid-template-columns:4.8em 1fr auto}}
 </style>
 

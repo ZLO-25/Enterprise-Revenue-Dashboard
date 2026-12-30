@@ -112,6 +112,15 @@ a { color: var(--accent); }
   html.sb-push:not(.sb-open) .secnav-wide { padding-left: clamp(16px, 56px - (100vw - 1672px) / 2, 56px); }
   html.sb-push:not(.sb-open) .pg.pg-wide > .secnav-wide { padding-left: 0; }
 }
+/* 1280～1439px 又展開全站選單：內容只剩不到 900px，寬表格會被切到，所以目錄維持頂端橫條 */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  html.sb-open .pg.pg-wide { display: block; }
+  html.sb-open .pg.pg-wide > .secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--page); max-height: none; overflow: visible; }
+  html.sb-open .pg.pg-wide > .secnav .scroller { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; border-left: 0; }
+  html.sb-open .pg.pg-wide > .secnav .scroller::before { content: none; }
+  html.sb-open .pg.pg-wide > .secnav a { margin: 0; padding: 6px 12px; border-left: 0; border-radius: 999px; }
+  html.sb-open .pg.pg-wide section { scroll-margin-top: 64px; }
+}
 
 /* cadence strip */
 .cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }

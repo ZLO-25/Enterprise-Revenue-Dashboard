@@ -117,6 +117,15 @@ a { color: var(--accent); }
   html.sb-push:not(.sb-open) .secnav-wide { padding-left: clamp(16px, 56px - (100vw - 1672px) / 2, 56px); }
   html.sb-push:not(.sb-open) .pg.pg-wide > .secnav-wide { padding-left: 0; }
 }
+/* 1280～1439px 又展開全站選單：內容只剩不到 900px，寬表格會被切到，所以目錄維持頂端橫條 */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  html.sb-open .pg.pg-wide { display: block; }
+  html.sb-open .pg.pg-wide > .secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--page); max-height: none; overflow: visible; }
+  html.sb-open .pg.pg-wide > .secnav .scroller { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; border-left: 0; }
+  html.sb-open .pg.pg-wide > .secnav .scroller::before { content: none; }
+  html.sb-open .pg.pg-wide > .secnav a { margin: 0; padding: 6px 12px; border-left: 0; border-radius: 999px; }
+  html.sb-open .pg.pg-wide section { scroll-margin-top: 64px; }
+}
 
 /* cadence strip */
 .cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
@@ -577,7 +586,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .f13-chips button small{opacity:.7;margin-left:3px;font-family:var(--font-data)}
 .f13-chips button[aria-pressed="true"]{background:var(--chip-bg);color:var(--chip-ink);border-color:transparent;font-weight:600}
 @media (max-width:640px){.f13-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.f13-chips::-webkit-scrollbar{display:none}.f13-chips button{flex:none}}
-.f13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:16px;margin-top:16px}
+.f13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:16px;margin-top:16px;align-items:start}
 .f13-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .f13-card h3{margin:0;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .f13-card h3 small{font-weight:500;color:var(--muted);font-size:.82rem}

@@ -189,13 +189,14 @@ table.co-tbl { font-size: 0.84rem; }
   html.sb-open .wrap-home > .home-split { display: block; grid-column: 2; grid-row: 1 / span 2; }
   html.sb-open .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
 }
-.home-split { cursor: col-resize; touch-action: none; position: relative; border-radius: 6px; }
+.home-split { cursor: col-resize; touch-action: pan-y; outline: none; position: relative; border-radius: 6px; }
 .home-split::before { content: ''; position: absolute; top: 28px; bottom: 0; left: 50%; width: 1px; background: var(--line); }
 .home-split i { position: sticky; display: block; top: calc(50vh - 26px); margin: 120px auto 0; width: 12px; height: 52px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .home-split i::before { content: ''; position: absolute; inset: 12px 3px; background: radial-gradient(circle, var(--muted) 1.3px, transparent 1.6px) center / 4px 7px repeat-y; }
 .home-split:hover::before, .home-split:focus-visible::before, .home-drag .home-split::before { width: 2px; background: var(--accent); }
 .home-split:hover i, .home-split:focus-visible i, .home-drag .home-split i { border-color: var(--accent); }
-html.home-drag, html.home-drag * { cursor: col-resize !important; user-select: none !important; }
+.home-split:focus-visible i { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.home-drag, html.home-drag * { cursor: col-resize !important; -webkit-user-select: none !important; user-select: none !important; }
 @media print { .home-split { display: none !important; } }
 /* 右欄的內容（窄欄優化）：一則事件兩行、數字放大、說明收起來，需要時再點開 */
 .home-side .td-box { container-type: inline-size; padding: 16px 18px; }
@@ -204,7 +205,7 @@ html.home-drag, html.home-drag * { cursor: col-resize !important; user-select: n
 .td-est { flex: none; margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
 .td-when { display: block; font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
 .vx-row { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; } .vx-row b { font-size: 1.5rem; line-height: 1.2; } .vx-row svg { margin-left: auto; width: 96px; height: 24px; }
-.vx-name { font-size: .82rem; color: var(--ink-2); } .td-mood .vx-sub { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.vx-name { font-size: .82rem; color: var(--ink-2); } .td-mood .vx-sub { font-size: .82rem; color: var(--muted); margin-top: 2px; } .td-mood .vx-sub b { font: inherit; font-weight: 700; color: var(--bad-text); }
 .vx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: .82rem; }
 .vx-how summary { cursor: pointer; color: var(--ink-2); font-size: .82rem; } .vx-how { margin-top: 8px; } .vx-how .ms { margin-top: 4px; }
 .td-foot { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; font-size: .82rem; } .td-foot a, .vx-act a { text-decoration: none; } .td-foot a:hover, .vx-act a:hover { text-decoration: underline; }
@@ -791,7 +792,7 @@ applyFilter();
       `<div class="vx-act"><button type="button" class="vx-tg" id="vxTg" aria-expanded="false" aria-controls="vxPanel">走勢圖 ▾</button>` +
       `<a href="${SL.replace(/status\/$/, 'macro/')}#now">總經儀表板 →</a><a href="${SL.replace(/status\/$/, '')}#vol">歷次股災回顧 →</a></div>` +
       `<div class="vx-panel" id="vxPanel" hidden></div>` +
-      `<details class="vx-how"><summary>怎麼看這個數字、資料來源</summary><div class="ms"><span class="tag-src tag-v" title="教學：本站的說明，不是買賣訊號">教學</span> ${zs.calm} 以下通常算平靜，${zs.tense} 以上代表市場很緊張。恐慌來得快、去得也快：它是情緒，不是景氣轉折的證據，先回頭看就業與消費有沒有跟著變差。` +
+      `<details class="vx-how"><summary><span class="tag-src tag-v" title="教學：本站的說明，不是買賣訊號">教學</span> 怎麼看這個數字、資料來源</summary><div class="ms">${zs.calm} 以下通常算平靜，${zs.tense} 以上代表市場很緊張。恐慌來得快、去得也快：它是情緒，不是景氣轉折的證據，先回頭看就業與消費有沒有跟著變差。` +
       `每天更新一次收盤值；來源：<a href="${esc(v.sourceUrl || '#')}" target="_blank" rel="noopener">${esc(v.source || '')}</a>。</div></details>`;
     el.hidden = false;
     vixTrend(v, zs);

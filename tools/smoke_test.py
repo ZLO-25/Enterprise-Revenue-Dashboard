@@ -113,10 +113,12 @@ def home_layout(pg, w, errs):
         def drag(dx):
             r = pg.evaluate("(() => { const b = document.getElementById('homeSplit').getBoundingClientRect(); return [b.left + b.width / 2, 450]; })()")
             pg.mouse.move(*r); pg.mouse.down(); pg.mouse.move(r[0] + dx, 450, steps=5); pg.mouse.up(); pg.wait_for_timeout(200)
-        w0 = side(); drag(-120); w1, s1 = side(), saved(); drag(-3000); w2 = side(); left = pg.evaluate("document.querySelector('.home-main').offsetWidth")
+        w0 = side(); drag(-120); w1, s1 = side(), saved()
+        pg.reload(wait_until="load"); pg.wait_for_timeout(600)
+        pg.evaluate("document.documentElement.classList.remove('sb-open')"); pg.wait_for_timeout(300); wr = side(); drag(-3000); w2 = side(); left = pg.evaluate("document.querySelector('.home-main').offsetWidth")
         drag(3000); w3 = side(); pg.focus("#homeSplit"); pg.keyboard.press("ArrowLeft"); w4 = side(); pg.dblclick("#homeSplit", position={"x": 14, "y": 450}); pg.wait_for_timeout(200); w5, s5 = side(), saved()
-        if abs(w1 - w0 - 120) > 2 or s1 != str(w1) or left < 618 or w2 <= w1 or w3 != 300 or w4 != 316 or w5 != w0 or s5 is not None:
-            errs.append(f"首頁分隔線異常：預設 {w0}、拖 120 → {w1}（存 {s1}）、拖到底 {w2}（左欄 {left}）、縮到底 {w3}、方向鍵 {w4}、點兩下 {w5}（存 {s5}）")
+        if abs(w1 - w0 - 120) > 2 or wr != w1 or s1 != str(w1) or left < 618 or w2 <= w1 or w3 != 300 or w4 != 316 or w5 != w0 or s5 is not None:
+            errs.append(f"首頁分隔線異常：預設 {w0}、拖 120 → {w1}（存 {s1}、重新整理後 {wr}）、拖到底 {w2}（左欄 {left}）、縮到底 {w3}、方向鍵 {w4}、點兩下 {w5}（存 {s5}）")
     pg.evaluate("document.documentElement.classList.remove('sb-open')")
     pg.set_viewport_size(vp)
     pg.wait_for_timeout(300)
@@ -125,8 +127,22 @@ def home_layout(pg, w, errs):
 def wide_layout(pg, path, errs):
     """寬螢幕版面（2026-12-30）：大師持股與 ETF 一排 3 張、總經目錄在右側固定、行事曆右欄；卡片裡的表格不可被切掉。"""
     vp = pg.viewport_size
+    # 選單收合、捲動後：左上角浮動的 ☰ 按鈕不可蓋到章節連結或內容；1440px 也要一排 3 張
+    for ww in (1280, 1360, 1440):
+        pg.set_viewport_size({"width": ww, "height": 900})
+        pg.wait_for_timeout(300)
+        o = pg.evaluate("""() => { const f = document.querySelector('.sb-fab').getBoundingClientRect(), cols = s => { const e = document.querySelector(s); return e ? getComputedStyle(e).gridTemplateColumns.split(' ').length : 0; };
+            const x = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().left; };
+            return { fab: f.right, nav: x(document.querySelector('.homelink')), h1: x(document.querySelector('main h1')), n: Math.max(cols('.f13-grid'), cols('.ef-grid')) }; }""")
+        if o["nav"] < o["fab"] or o["h1"] < o["fab"]:
+            errs.append(f"{ww}px ☰ 按鈕蓋到內容：{o}")
+        if ww == 1440 and o["n"] not in (0, 3):
+            errs.append(f"1440px 應一排 3 張卡片：{o}")
     pg.set_viewport_size({"width": 1700, "height": 900})
     pg.wait_for_timeout(500)
+    pin = pg.evaluate("""() => { const e = document.querySelector('.pg > .secnav, .cl-side'); if (!e) return null; scrollTo({ top: 2000, behavior: 'instant' }); const t = e.getBoundingClientRect().top; scrollTo({ top: 0, behavior: 'instant' }); return t; }""")
+    if pin is not None and not 0 <= pin <= 80:
+        errs.append(f"1700px 右欄捲動後沒有固定在畫面上（top {pin}）")
     g = pg.evaluate("""() => { const L = s => { const e = document.querySelector(s); return e && e.getBoundingClientRect(); }, cols = s => { const e = document.querySelector(s); return e ? getComputedStyle(e).gridTemplateColumns.split(' ').length : 0; };
         const m = L('main'), n = L('.secnav'), a = L('.cl-side'), u = L('#upcoming');
         return { f13: cols('.f13-grid'), etf: cols('.ef-grid'), toc: !!n && n.left >= m.right, cal: !!a && a.left >= u.right && Math.abs(a.top - u.top) < 2,
