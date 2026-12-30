@@ -109,6 +109,24 @@ a { color: var(--accent); }
 /* ≥1280px 且全站側邊欄收合時，左上角有一顆浮動的 ☰ 按鈕：內容左邊至少留 56px，不被它蓋住 */
 @media (min-width: 1280px) { html.sb-push:not(.sb-open) .pg { padding-left: max(0px, calc(40px - (100vw - 1352px) / 2)); } }
 
+/* 卡片很多的頁（大師持股、ETF、總經）：寬螢幕用到 1640px，一排多放幾張卡片 */
+.wrap.wrap-wide, .secnav-wide .scroller { max-width: 1640px; }
+@media (min-width: 1200px) { .pg.pg-wide { max-width: 1640px; } .pg.pg-wide > .secnav-wide .scroller { max-width: none; } }
+@media (min-width: 1280px) {
+  html.sb-push:not(.sb-open) .wrap-wide, html.sb-push:not(.sb-open) .pg.pg-wide { padding-left: clamp(0px, 40px - (100vw - 1672px) / 2, 40px); }
+  html.sb-push:not(.sb-open) .secnav-wide { padding-left: clamp(16px, 56px - (100vw - 1672px) / 2, 56px); }
+  html.sb-push:not(.sb-open) .pg.pg-wide > .secnav-wide { padding-left: 0; }
+}
+/* 1280～1439px 又展開全站選單：內容只剩不到 900px，寬表格會被切到，所以目錄維持頂端橫條 */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  html.sb-open .pg.pg-wide { display: block; }
+  html.sb-open .pg.pg-wide > .secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--page); max-height: none; overflow: visible; }
+  html.sb-open .pg.pg-wide > .secnav .scroller { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; border-left: 0; }
+  html.sb-open .pg.pg-wide > .secnav .scroller::before { content: none; }
+  html.sb-open .pg.pg-wide > .secnav a { margin: 0; padding: 6px 12px; border-left: 0; border-radius: 999px; }
+  html.sb-open .pg.pg-wide section { scroll-margin-top: 64px; }
+}
+
 /* cadence strip */
 .cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
 .cadence > div { padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
@@ -568,14 +586,28 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .cl-tag.est{border:1px dashed var(--muted);color:var(--muted);background:transparent}
 .cl-empty{color:var(--muted);font-size:.85rem;margin:0 0 12px}
 .cl-note{font-size:.82rem;color:var(--muted)}
+/* 寬螢幕：左邊未來 90 天，右邊「最近已公布」「日期已過」固定在畫面上；窄螢幕照原順序排在下面 */
+.cl-side{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;min-width:0;align-content:start}
+@media (min-width:1060px){
+  .wrap-cal,.secnav-cal .scroller{max-width:1320px}
+  .wrap-cal{grid-template-columns:minmax(0,1fr) clamp(300px,27vw,380px);column-gap:48px}
+  .wrap-cal>.masthead{grid-column:1/-1}
+  .cl-side{gap:28px;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+  .cl-side .sec-head h2{font-size:1.15rem}.cl-side .sec-head .sub{font-size:.85rem}
+}
+/* 選單收合時左上角有浮動的 ☰ 按鈕：內容左邊至少留 56px */
+@media (min-width:1280px){
+  html.sb-push:not(.sb-open) .wrap-cal{padding-left:clamp(0px,40px - (100vw - 1352px)/2,40px)}
+  html.sb-push:not(.sb-open) .secnav-cal{padding-left:clamp(16px,56px - (100vw - 1352px)/2,56px)}
+}
 @media (max-width:640px){.cl-row{grid-template-columns:4.8em 1fr auto}}
 </style>
 
-<div class="secnav" role="navigation" aria-label="章節"><div class="scroller">
+<div class="secnav secnav-cal" role="navigation" aria-label="章節"><div class="scroller">
   <a class="homelink" href="../">← 所有公司</a><a href="#upcoming">未來 90 天</a><a href="#recent">最近 14 天已公布</a><a href="#overdue">日期已過</a>
 </div></div>
 
-<main class="wrap">
+<main class="wrap wrap-cal">
   <header class="masthead" id="top">
     <div class="eyebrow">Earnings Calendar</div>
     <h1>財報行事曆</h1>
@@ -594,6 +626,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
     <p class="cl-note">本頁不是投資建議；日期以公司公告為準。預估日期不會當成事實使用。</p>
   </section>
 
+  <aside class="cl-side" aria-label="最近已公布與日期已過">
   <section id="recent">
     <div class="sec-head"><h2>最近 14 天已公布</h2><p class="sub">各公司最新一季財報的公布日（rd）落在最近 14 天內。</p></div>
     <div class="card wide" id="clRecent"></div>
@@ -603,6 +636,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
     <div class="sec-head"><h2>日期已過、還在處理</h2><p class="sub">清單裡早於今天的項目＝每日檢查還沒處理完（或預估日已過、公司沒宣布）。</p></div>
     <div class="card wide" id="clOver"></div>
   </section>
+  </aside>
 </main>
 
 <script>

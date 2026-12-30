@@ -109,6 +109,24 @@ a { color: var(--accent); }
 /* ≥1280px 且全站側邊欄收合時，左上角有一顆浮動的 ☰ 按鈕：內容左邊至少留 56px，不被它蓋住 */
 @media (min-width: 1280px) { html.sb-push:not(.sb-open) .pg { padding-left: max(0px, calc(40px - (100vw - 1352px) / 2)); } }
 
+/* 卡片很多的頁（大師持股、ETF、總經）：寬螢幕用到 1640px，一排多放幾張卡片 */
+.wrap.wrap-wide, .secnav-wide .scroller { max-width: 1640px; }
+@media (min-width: 1200px) { .pg.pg-wide { max-width: 1640px; } .pg.pg-wide > .secnav-wide .scroller { max-width: none; } }
+@media (min-width: 1280px) {
+  html.sb-push:not(.sb-open) .wrap-wide, html.sb-push:not(.sb-open) .pg.pg-wide { padding-left: clamp(0px, 40px - (100vw - 1672px) / 2, 40px); }
+  html.sb-push:not(.sb-open) .secnav-wide { padding-left: clamp(16px, 56px - (100vw - 1672px) / 2, 56px); }
+  html.sb-push:not(.sb-open) .pg.pg-wide > .secnav-wide { padding-left: 0; }
+}
+/* 1280～1439px 又展開全站選單：內容只剩不到 900px，寬表格會被切到，所以目錄維持頂端橫條 */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  html.sb-open .pg.pg-wide { display: block; }
+  html.sb-open .pg.pg-wide > .secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--page); max-height: none; overflow: visible; }
+  html.sb-open .pg.pg-wide > .secnav .scroller { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; border-left: 0; }
+  html.sb-open .pg.pg-wide > .secnav .scroller::before { content: none; }
+  html.sb-open .pg.pg-wide > .secnav a { margin: 0; padding: 6px 12px; border-left: 0; border-radius: 999px; }
+  html.sb-open .pg.pg-wide section { scroll-margin-top: 64px; }
+}
+
 /* cadence strip */
 .cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
 .cadence > div { padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
@@ -813,7 +831,8 @@ details.mx-intro .note{margin-top:8px}
 
 <!-- 總經儀表板：資料 data/macro/latest.json 由 GitHub Actions（macro-weekly，tools/macro_fetch.py）每週寫入；本頁只讀不算。
      指標清單、四階段對照表、外部連結都在 data/macro/config.json（建置時內嵌）。 -->
-<div class="secnav" role="navigation" aria-label="章節">
+<div class="pg pg-wide">
+<div class="secnav secnav-wide" role="navigation" aria-label="章節">
   <div class="scroller">
     <a class="homelink" href="../">← 所有公司</a>
     <a href="#glance">總覽</a>
@@ -985,6 +1004,7 @@ details.mx-intro .note{margin-top:8px}
     </div>
   </section>
 </main>
+</div>
 
 <script src="../assets/vendor/chart.umd.js"></script>
 <script src="../assets/macro_overlay.js?v=99e4875f"></script>
@@ -1035,6 +1055,41 @@ const FOLD = (() => {
   return { init, openFor };
 })();
 FOLD.init();
+
+/* 章節目錄的「你在這裡」：捲動時把目前這一節的連結加上 .on。
+   寬螢幕目錄在右側（直的），窄螢幕在頂端（橫的，會自動把目前那一格捲進可見範圍）。
+   獨立成一檔：build.py 接在 longterm.js 後面給每個公司頁（含台積電、PLTR 舊模板），總經頁單獨載入（SECNAV_JS）。
+   論點卡、體質總覽等區塊是程式後來才插進目錄的，所以每次都重新讀目錄裡的連結。 */
+function secnavSpy() {
+  const nav = document.querySelector('.secnav .scroller');   // 台積電、PLTR 舊模板的目錄沒有 id，所以用 class 找
+  if (!nav || nav.dataset.spy) return;
+  nav.dataset.spy = '1';
+  let raf = 0, last = null;
+  const upd = () => {
+    raf = 0;
+    let cur = null, best = -Infinity;
+    nav.querySelectorAll('a[href^="#"]').forEach(a => {
+      const id = a.getAttribute('href').slice(1); if (!id) return;
+      const s = document.getElementById(id); if (!s || s.hidden || !s.offsetParent) return;
+      const top = s.getBoundingClientRect().top;
+      if (top < 140 && top > best) { best = top; cur = a; }
+    });
+    if (cur === last) return;
+    if (last) last.classList.remove('on');
+    if (cur) {
+      cur.classList.add('on');
+      const sc = nav;   // 橫條：把目前那一格捲到看得到（只捲目錄本身，不捲整頁）
+      if (sc.scrollWidth > sc.clientWidth + 4) { const l = cur.offsetLeft - sc.clientWidth / 2 + cur.offsetWidth / 2; sc.scrollTo({ left: Math.max(0, l) }); }
+      const box = nav.parentElement;   // 直欄：目錄比畫面高時，讓目前那一格留在看得到的範圍
+      if (box.scrollHeight > box.clientHeight + 4) { const r = cur.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - b.height / 2; }
+    }
+    last = cur;
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', () => { last = null; upd(); });
+  setTimeout(upd, 300);
+}
+setTimeout(secnavSpy, 0);
 
 </script>
 <script>
