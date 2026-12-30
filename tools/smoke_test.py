@@ -82,6 +82,32 @@ def quant(pg, base, w, errs):
         errs.append(f"波動與風險手機版有橫向捲動（多 {over}px）")
 
 
+def home_layout(pg, w, errs):
+    """首頁左右兩欄（2026-12-30）：寬螢幕右欄是「今天該看什麼」＋「市場大事」，捲動時固定；放不下就一欄；任何寬度都不可左右捲、表格不可超出框。"""
+    vp = pg.viewport_size
+    wides = ((1920, True, 2), (1920, False, 2), (1440, False, 2), (1440, True, 1), (1300, False, 1), (1160, False, 1)) if w > 700 else ((390, False, 1),)
+    for ww, sb, cols in wides:
+        pg.set_viewport_size({"width": ww, "height": 900})
+        pg.wait_for_timeout(250)
+        pg.evaluate("v => { document.documentElement.classList.toggle('sb-open', v); scrollTo({ top: 0, behavior: 'instant' }); }", sb)
+        pg.wait_for_timeout(400)
+        g = pg.evaluate("""() => { const r = s => document.querySelector(s).getBoundingClientRect(), a = r('#homeSide'), m = r('.home-main'), D = document.documentElement;
+            const t = r('#coTbl'), x = r('.co-box'); scrollTo({ top: 3000, behavior: 'instant' });
+            const o = { two: a.left >= m.right, above: a.bottom <= m.top + 1, over: D.scrollWidth - D.clientWidth, tbl: t.width - x.width, pin: r('#homeSide').top,
+                        inside: ['today', 'market'].every(i => document.getElementById(i).closest('#homeSide')) };
+            scrollTo({ top: 0, behavior: 'instant' }); return o; }""")
+        tag = f"首頁版面 {ww}px（選單{'展開' if sb else '收合'}）"
+        if g["two"] != (cols == 2) or (cols == 1 and not g["above"]) or not g["inside"]:
+            errs.append(f"{tag} 應為 {cols} 欄：{g}")
+        if cols == 2 and not 0 <= g["pin"] <= 40:
+            errs.append(f"{tag} 捲動後右欄沒有固定在畫面上：{g}")
+        if g["over"] > 2 or g["tbl"] > 1:
+            errs.append(f"{tag} 內容超出寬度：{g}")
+    pg.evaluate("document.documentElement.classList.remove('sb-open')")
+    pg.set_viewport_size(vp)
+    pg.wait_for_timeout(300)
+
+
 def stale_cache(b, base):
     """「舊檔混新檔」（2026-11-20 事故）：GitHub Pages 檔案 max-age=600，使用者瀏覽器可能留著舊的 engine.js 或 view.html。
     用 route 攔截模擬 HTTP 快取：指定的檔案一直回舊版，直到 loader.js 開始自動復原（Playwright 看不到 cache:"reload" 的標頭，
@@ -326,6 +352,7 @@ def main():
                     got = pg.evaluate("[...document.querySelectorAll('#mkList li')].filter(l => l.querySelector('.mk-meta a[target=_blank]')).length")
                     if got < len([x for x in mk if x["open"]]) or got > len(mk):
                         errs.append(f"市場大事應有 {len(mk)} 則，實際 {got}")
+                    home_layout(pg, w, errs)
                     # 體質記分板：一列一家公司；選「全部」後每一組欄位都不可以比畫面寬
                     pg.click('#scoreSec button[data-sec="全部"]', timeout=5000)
                     rows, want = pg.evaluate("[document.querySelectorAll('#scoreTbl tbody tr').length, Number(document.querySelector('#scoreSec button[data-sec=全部] .n').textContent)]")

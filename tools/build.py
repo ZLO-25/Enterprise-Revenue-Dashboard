@@ -229,6 +229,7 @@ SHELL_CSS = """
 .view .homelink{display:none!important}
 .view .secnav{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
 .view section{scroll-margin-top:112px}
+.view .wrap-home>.home-side{top:calc(env(safe-area-inset-top,0px) + 72px)!important;max-height:calc(100vh - 88px)!important}
 """
 
 SHELL_JS = r"""
