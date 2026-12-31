@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T08:09Z",
+ "fetched": "2026-12-31T00:19Z",
  "source": "SEC EDGAR submissions API",
  "companies": {
   "pltr": {
@@ -591,17 +591,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
      "high": false,
      "ok": true
-    },
-    {
-     "date": "2026-09-01",
-     "form": "8-K/A",
-     "acc": "0001140361-26-035325",
-     "doc": "ef20081427_8ka.htm",
-     "item": "5.02",
-     "kind": "exec",
-     "label": "高階主管或董事異動",
-     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126035325/ef20081427_8ka.htm",
-     "high": false
     }
    ]
   },
