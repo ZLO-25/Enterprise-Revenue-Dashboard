@@ -94,7 +94,7 @@ def build(outdir, today=None):
         if code in MISSING:
             continue
         cur = currency(ysym)
-        start = dt.date(today.year, 2, 2) if code in SHORT else dt.date(2023, 1, 2)
+        start = end - dt.timedelta(days=200) if code in SHORT else dt.date(2023, 1, 2)   # 往回推固定天數：寫死「今年 2 月」的話，每年 1 月會一根都沒有
         base = {"KRW": 70000, "TWD": 900}.get(cur, 120 + 13 * i)
         bars = walk(code, list(weekdays(start, end)), base)
         pend = [{"date": end.isoformat(), "reason": "待確認：合成測試用的待確認示範（不是真實事件）"}] if code in PENDING else []
