@@ -28,6 +28,62 @@
    "revHigh": 257970000000000.0,
    "revN": 21,
    "cur": "KRW"
+  },
+  {
+   "date": "2026-12-29",
+   "period": "4Q26",
+   "epsAvg": 16346.678,
+   "epsLow": 15008.783,
+   "epsHigh": 18498.37,
+   "epsN": 10,
+   "epsBasis": "normalized",
+   "revAvg": 221790976300000.0,
+   "revLow": 211100000000000.0,
+   "revHigh": 257970000000000.0,
+   "revN": 21,
+   "cur": "KRW"
+  },
+  {
+   "date": "2026-12-30",
+   "period": "4Q26",
+   "epsAvg": 16346.678,
+   "epsLow": 15008.783,
+   "epsHigh": 18498.37,
+   "epsN": 10,
+   "epsBasis": "normalized",
+   "revAvg": 221790976300000.0,
+   "revLow": 211100000000000.0,
+   "revHigh": 257970000000000.0,
+   "revN": 21,
+   "cur": "KRW"
+  },
+  {
+   "date": "2026-12-31",
+   "period": "4Q26",
+   "epsAvg": 16266.456,
+   "epsLow": 14206.569,
+   "epsHigh": 18498.37,
+   "epsN": 10,
+   "epsBasis": "normalized",
+   "revAvg": 221323804510000.0,
+   "revLow": 210500000000000.0,
+   "revHigh": 257970000000000.0,
+   "revN": 21,
+   "cur": "KRW"
+  },
+  {
+   "date": "2027-01-01",
+   "period": "4Q26",
+   "epsAvg": 16266.456,
+   "epsLow": 14206.569,
+   "epsHigh": 18498.37,
+   "epsN": 10,
+   "epsBasis": "normalized",
+   "revAvg": 221323804510000.0,
+   "revLow": 210500000000000.0,
+   "revHigh": 257970000000000.0,
+   "revN": 21,
+   "cur": "KRW"
   }
  ]
 }

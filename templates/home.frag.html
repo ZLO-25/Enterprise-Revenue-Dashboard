@@ -16,7 +16,7 @@
 .co-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
 .co-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
 /* 公司列表：一行一家公司（2026-11 由卡片改成表格，一個畫面可比較 15～20 家）
-   寬螢幕（≥1160px）三組欄位全部顯示；較窄時用「最新一季｜長期｜估值」切換，一次一組，不需要左右滑。 */
+   放得下時（這一塊 ≥1140px 寬；首頁分左右兩欄後不能再看螢幕寬度）三組欄位全部顯示；較窄時用「最新一季｜長期｜估值」切換，一次一組，不需要左右滑。 */
 @media (max-width: 640px) { .co-search { max-width: none; } }
 .co-empty { padding: 28px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
 .co-empty[hidden] { display: none; }
@@ -75,15 +75,16 @@ table.co-tbl { font-size: 0.84rem; }
 .tag-draft { background: #fbe3d9; color: #8a3210; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag-v { background: #4a3c12; color: #f2d98a; } :root:not([data-theme="light"]) .tag-draft { background: #4d2414; color: #f6b79c; } }
 :root[data-theme="dark"] .tag-v { background: #4a3c12; color: #f2d98a; } :root[data-theme="dark"] .tag-draft { background: #4d2414; color: #f6b79c; }
-@media (max-width: 1159.98px) {
+#companies, #score { container-type: inline-size; }
+@container (max-width: 1139.98px) {
   .co-colseg { display: inline-flex; }
   .co-tbl .gc:not(.on) { display: none; }
   .co-tbl thead tr.grp { display: none; }
   .co-tbl td.gs { border-left: 0; }
   .pf { grid-template-columns: minmax(0, 1fr); }
 }
-/* 1160～1279px 全部欄位同時顯示：欄距與公司欄收窄一點，表格才不會比畫面寬（不要左右平移） */
-@media (min-width: 1160px) and (max-width: 1279.98px) {
+/* 1140～1239px 全部欄位同時顯示：欄距與公司欄收窄一點，表格才不會比畫面寬（不要左右平移） */
+@container (min-width: 1140px) and (max-width: 1239.98px) {
   .co-tbl td, .co-tbl thead th { padding-inline: 6px; }
   .co-tbl td.nm { min-width: 11rem; }
 }
@@ -162,9 +163,63 @@ table.co-tbl { font-size: 0.84rem; }
 .vx-panel .chartbox{height:260px;margin-top:6px}.vx-panel .legend{font-size:.76rem}.vx-panel .vx-cap{font-size:.8rem;color:var(--muted);margin-top:6px}.vx-panel .vx-cap a{color:inherit;text-decoration:underline}
 .vx-panel .vx-miss{font-size:.8rem;color:var(--bad-text);margin:6px 0 0}
 @media (max-width:600px){.vx-panel .chartbox{height:220px}}
+/* 首頁版面（2026-12-30）：寬螢幕分左右兩欄，右欄（今天該看什麼＋市場大事）捲動時固定在畫面上，太長就在欄內自己捲。
+   ┌──────┬──────────────────────────┬─┬────────────┐
+   │ 全站   │ 標題、指數期貨、公司列表、         │⋮│ 今天該看什麼   │
+   │ 選單   │ 記分板、跨公司比較…              │⋮│ 市場大事      │
+   └──────┴──────────────────────────┴─┴────────────┘
+   中間的 ⋮ 是可以拖曳的分隔線（.home-split）：寬度存在這台裝置（erd.home.sideW → --side-w），點兩下恢復預設。
+   右欄最窄 300px；左欄至少留 620px。預設 26vw（340～460px），1920px 的螢幕左欄剛好放得下全部欄位的公司表格。
+   放不下（選單收合時 <1360px、展開時 <1608px，兩者差 248px 的選單）就維持一欄，順序是：標題 → 今天 → 市場大事 → 其他。 */
+.home-main, .home-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; min-width: 0; align-content: start; }
+#compare .card { grid-template-columns: minmax(0, 1fr); }   /* 欄寬變窄時圖表跟著縮，不會把卡片撐寬 */
+.home-side { gap: 16px; } .home-side .td-box { margin: 0; }
+.home-split { display: none; }
+@media (min-width: 1360px) {
+  html:not(.sb-open) .wrap-home { max-width: 1760px; grid-template-columns: minmax(0, 1fr) 28px clamp(300px, var(--side-w, clamp(340px, 26vw, 460px)), max(300px, 100% - 648px)); grid-template-rows: auto 1fr; column-gap: 0; }
+  html:not(.sb-open) .wrap-home > .masthead, html:not(.sb-open) .wrap-home > .home-main { grid-column: 1; }
+  html:not(.sb-open) .wrap-home > .home-split { display: block; grid-column: 2; grid-row: 1 / span 2; }
+  html:not(.sb-open) .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  /* 選單收合時左上角有浮動的 ☰ 按鈕：內容左邊至少留 56px */
+  html.sb-push:not(.sb-open) .wrap-home { padding-left: clamp(0px, 40px - (100vw - 1792px) / 2, 40px); }
+}
+@media (min-width: 1608px) {
+  html.sb-open .wrap-home { max-width: 1760px; grid-template-columns: minmax(0, 1fr) 28px clamp(300px, var(--side-w, clamp(340px, 26vw, 460px)), max(300px, 100% - 648px)); grid-template-rows: auto 1fr; column-gap: 0; }
+  html.sb-open .wrap-home > .masthead, html.sb-open .wrap-home > .home-main { grid-column: 1; }
+  html.sb-open .wrap-home > .home-split { display: block; grid-column: 2; grid-row: 1 / span 2; }
+  html.sb-open .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+}
+.home-split { cursor: col-resize; touch-action: pan-y; outline: none; position: relative; border-radius: 6px; }
+.home-split::before { content: ''; position: absolute; top: 28px; bottom: 0; left: 50%; width: 1px; background: var(--line); }
+.home-split i { position: sticky; display: block; top: calc(50vh - 26px); margin: 120px auto 0; width: 12px; height: 52px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.home-split i::before { content: ''; position: absolute; inset: 12px 3px; background: radial-gradient(circle, var(--muted) 1.3px, transparent 1.6px) center / 4px 7px repeat-y; }
+.home-split:hover::before, .home-split:focus-visible::before, .home-drag .home-split::before { width: 2px; background: var(--accent); }
+.home-split:hover i, .home-split:focus-visible i, .home-drag .home-split i { border-color: var(--accent); }
+.home-split:focus-visible i { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.home-drag, html.home-drag * { cursor: col-resize !important; -webkit-user-select: none !important; user-select: none !important; }
+@media print { .home-split { display: none !important; } }
+/* 右欄的內容（窄欄優化）：一則事件兩行、數字放大、說明收起來，需要時再點開 */
+.home-side .td-box { container-type: inline-size; padding: 16px 18px; }
+.home-side .td-head { justify-content: space-between; }
+.td-list { gap: 0; margin: 8px 0 0; } .td-list li { padding: 8px 0; font-size: .95rem; } .td-list li + li { border-top: 1px dashed var(--line); }
+.td-est { flex: none; margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.td-when { display: block; font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
+.vx-row { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; } .vx-row b { font-size: 1.5rem; line-height: 1.2; } .vx-row svg { margin-left: auto; width: 96px; height: 24px; }
+.vx-name { font-size: .82rem; color: var(--ink-2); } .td-mood .vx-sub { font-size: .82rem; color: var(--muted); margin-top: 2px; } .td-mood .vx-sub b { font: inherit; font-weight: 700; color: var(--bad-text); }
+.vx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: .82rem; }
+.vx-how summary { cursor: pointer; color: var(--ink-2); font-size: .82rem; } .vx-how { margin-top: 8px; } .vx-how .ms { margin-top: 4px; }
+.td-foot { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; font-size: .82rem; } .td-foot a, .vx-act a { text-decoration: none; } .td-foot a:hover, .vx-act a:hover { text-decoration: underline; }
+.mk-list > li { padding: 12px 0; }
+@container (max-width: 560px) {
+  .mk-list summary { padding-right: 22px; }
+  .mk-h b { order: 3; flex: 1 0 100%; font-size: .98rem; line-height: 1.45; }
+  .mk-st { margin-top: 2px; font-size: .84rem; line-height: 1.6; }
+  .mk-list p { margin-top: 8px; font-size: .88rem; line-height: 1.65; }
+  .mk-meta { margin-top: 8px; display: grid; gap: 4px; }
+}
 </style>
 
-<main class="wrap" style="padding-top:8px">
+<main class="wrap wrap-home" style="padding-top:8px">
   <header class="masthead" id="top">
     <div class="eyebrow">Enterprise Revenue Dashboard</div>
     <h1>{{SITE_TITLE}}</h1>
@@ -172,6 +227,7 @@ table.co-tbl { font-size: 0.84rem; }
     <div class="meta-row" id="metaRow"></div>
   </header>
 
+  <aside class="home-side" id="homeSide" aria-label="今天與市場">
   <section id="today" aria-label="今天該看什麼">
     <div class="td-box"><div class="td-head"><h2>今天該看什麼</h2><span class="td-date" id="tdDate"></span></div>
       <ul class="td-list" id="tdList"><li class="td-quiet">讀取中…</li></ul>
@@ -182,11 +238,15 @@ table.co-tbl { font-size: 0.84rem; }
 
   <section id="market" aria-label="市場大事">
     <div class="td-box"><div class="td-head"><h2>市場大事</h2><span class="td-date" id="mkDate"></span></div>
-      <p class="mk-sub">會同時影響很多公司、或整個市場的事（法案、利率、關稅、能源）。單一公司的事看各公司頁的重要事件。</p>
+      <p class="mk-sub">影響整個市場的事；單一公司看各公司頁。</p>
       <ul class="mk-list" id="mkList"><li class="td-quiet">讀取中…</li></ul>
     </div>
   </section>
 
+  </aside>
+  <div class="home-split" id="homeSplit" role="separator" aria-orientation="vertical" aria-controls="homeSide" tabindex="0" aria-label="調整右欄寬度" title="左右拖曳調整寬度；點兩下恢復預設"><i aria-hidden="true"></i></div>
+
+  <div class="home-main">
   <section id="futures">
     <div class="sec-head fut-head">
       <div class="fut-title"><h2>指數期貨</h2><button type="button" class="fut-toggle" id="futToggle" aria-controls="futHome" aria-expanded="true">收合</button></div>
@@ -314,6 +374,7 @@ table.co-tbl { font-size: 0.84rem; }
 
   <footer id="footer"></footer>
   <p class="disclaimer-box" id="disclaimer"></p>
+  </div>
 </main>
 
 {{CHARTJS}}
@@ -550,6 +611,25 @@ qEl.addEventListener('input', () => { curSec = qEl.value.trim() ? ALL : DEFAULT_
 qEl.addEventListener('keydown', e => { if (e.key === 'Escape') { qEl.value = ''; curSec = DEFAULT_SEC; applyFilter(); } });
 applyFilter();
 
+/* ---------- 首頁左右欄的分隔線：拖曳、方向鍵（←→ 每次 16px，Home 恢復預設）、點兩下恢復預設；寬度只存在這台裝置。
+   上下限以 CSS 的 clamp 為準（右欄 ≥300px、左欄 ≥620px），這裡只存使用者要的寬度，換到小螢幕不會把它改掉。 ---------- */
+(function () {
+  const KEY = 'erd.home.sideW', sp = $('#homeSplit'), side = $('#homeSide'), wrap = sp.parentElement, H = document.documentElement;
+  const limits = () => { const cs = getComputedStyle(wrap); return [300, Math.max(300, Math.floor(wrap.clientWidth - parseFloat(cs.paddingLeft) - 648))]; };
+  const aria = () => { const w = side.offsetWidth, [lo, hi] = limits(); if (!w) return; sp.setAttribute('aria-valuemin', lo); sp.setAttribute('aria-valuemax', hi); sp.setAttribute('aria-valuenow', w); sp.setAttribute('aria-valuetext', '右欄 ' + w + ' 像素'); };
+  const set = (w) => { if (w == null) wrap.style.removeProperty('--side-w'); else { const [lo, hi] = limits(); wrap.style.setProperty('--side-w', Math.round(Math.min(hi, Math.max(lo, w))) + 'px'); } aria(); };
+  const save = () => { const v = parseInt(wrap.style.getPropertyValue('--side-w'), 10); try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { /* 無痕模式：這次有效就好 */ } };
+  try { const v = parseInt(localStorage.getItem(KEY), 10); if (v >= 300 && v <= 2000) wrap.style.setProperty('--side-w', v + 'px'); } catch (e) { /* 忽略 */ }
+  let from = null;
+  const end = () => { if (!from) return; const moved = from.moved; from = null; H.classList.remove('home-drag'); if (moved) { save(); window.dispatchEvent(new Event('resize')); } };
+  sp.addEventListener('pointerdown', e => { if (e.button) return; from = { x: e.clientX, w: side.offsetWidth, moved: false }; try { sp.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ } H.classList.add('home-drag'); });
+  sp.addEventListener('pointermove', e => { if (!from) return; if (!from.moved && Math.abs(e.clientX - from.x) < 3) return; from.moved = true; set(from.w + from.x - e.clientX); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => sp.addEventListener(t, end));
+  sp.addEventListener('dblclick', () => { set(null); save(); window.dispatchEvent(new Event('resize')); });
+  sp.addEventListener('keydown', e => { const d = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (d) set(side.offsetWidth + d); else if (e.key === 'Home') set(null); else return; e.preventDefault(); save(); });
+  window.addEventListener('resize', aria); aria();
+})();
+
 /* ---------- 指數期貨小卡（資料加密，解鎖後才顯示；見 assets/futures.js） ---------- */
 /* ---------- 今天該看什麼（assets/today.js 的純函式；四個小檔讀不到就略過那一類） ---------- */
 (function () {
@@ -566,7 +646,12 @@ applyFilter();
       majors: MAJOR.home(sf, today, (code) => NM[code] && { name: NM[code].name, href: NM[code].path }),
       lights: lg ? lg.changes.map(co) : [] });
     const TAG = { alert: '紅燈', major: '申報', event: '財報', light: '體質', signal: '估值' };
-    const li = r.items.map(i => `<li><span class="td-tag ${i.kind}">${TAG[i.kind]}</span>${i.href ? `<a href="${i.href}">${esc(i.text)}</a>` : esc(i.text)}</li>`);
+    /* 財報事件拆成「日期／內容／預估」三塊，窄欄才不會把「（預估）」擠到下一行；其他種類照原句 */
+    const li = r.items.map(i => {
+      const m = i.kind === 'event' && /^(今天|\d\d\/\d\d 週.) (.*)（(預估|已公告)）$/.exec(i.text);
+      const body = m ? `<span class="td-when">${m[1]}</span>${esc(m[2])}` : esc(i.text);
+      return `<li><span class="td-tag ${i.kind}">${TAG[i.kind]}</span>${i.href ? `<a href="${i.href}">${body}</a>` : `<span>${body}</span>`}${m ? `<span class="td-est">${m[3]}</span>` : ''}</li>`;
+    });
     if (!li.length) {
       const nx = EVCAL.sortEv(evs.filter(e => e.d > today))[0];
       li.push(`<li class="td-quiet">今天沒有需要特別看的事。好公司買到以後，大部分時間什麼都不做（意譯）。${nx ? '下一個：' + EVCAL.mdw(nx.d) + ' ' + esc(nx.name) + ' ' + esc(nx.t) + (nx.est ? '（預估）' : '（已公告）') : ''}</li>`);
@@ -576,13 +661,13 @@ applyFilter();
   });
   /* 市場大事：先畫建置時放進頁面的版本，再讀最新檔（Claude 每次檢查只 push 這個檔，不重建網站）；讀不到或比較舊就沿用 */
   (function () {
-    const built = {{MARKET_NEWS}}, wide = innerWidth > 700;   // 手機只展開第一則（頁面才不會太長），桌機全部展開
+    const built = {{MARKET_NEWS}}, wide = $('#homeSide').offsetWidth > 600;   // 手機與右欄（窄）只展開第一則，其他先看標題與進度；一欄的桌機全部展開
     const paint = (doc) => {
       const r = EVCAL.news(doc, today);
       $('#mkDate').textContent = r.checked ? '最後查看 ' + EVCAL.mdw(r.checked) : '';
       $('#mkList').innerHTML = (r.old ? '<li class="td-quiet">⚠ 已經超過 5 天沒有更新，下面可能不是最新進度。</li>' : '') + (r.items.map((x, i) => {
         const co = x.codes.filter(c => NM[c]).map(c => `<a href="${NM[c].path}">${esc(NM[c].name)}</a>`).join('、');
-        return `<li><details${wide || i === 0 ? ' open' : ''}><summary><div class="mk-h"><time datetime="${esc(x.d)}">${EVCAL.mdw(x.d)}</time><b>${esc(x.t)}</b>${x.media ? '<span class="src-tag src-m" title="還沒讀到政府、央行或公司的原文">待確定：只讀到媒體報導</span>' : ''}</div><div class="mk-st"><b>進度</b>（${EVCAL.md(x.up)}）：${esc(x.status)}</div></summary>` +
+        return `<li><details${wide || i === 0 ? ' open' : ''}><summary><div class="mk-h"><time datetime="${esc(x.d)}">${EVCAL.mdw(x.d)}</time><b>${esc(x.t)}</b>${x.media ? '<span class="src-tag src-m" title="還沒讀到政府、央行或公司的原文">待確定・僅媒體報導</span>' : ''}</div><div class="mk-st"><b>進度</b>（${EVCAL.md(x.up)}）：${esc(x.status)}</div></summary>` +
           `<p>${esc(x.what)}</p><p><span class="src-tag src-v" title="觀點：本站的判斷，不是新聞內容">觀點</span> ${esc(x.why)}</p>` +
           `<div class="mk-meta">${co ? `<span><b>可能影響</b>：${co}</span>` : ''}` +
           `<span><b>來源</b>：${x.src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>（${s.k === 'w' ? '書面' : '媒體'}）`).join('、')}</span></div></details></li>`;
@@ -659,7 +744,7 @@ applyFilter();
           line({ label: '20 日平均', data: rows.map(r => r[2]), borderColor: c2, borderWidth: 1.2, borderDash: [5, 3], tension: 0, hidden: !hasMa })] },
         options: baseOpts({ scales: {
           y: yAxis({ suggestedMin: 8, suggestedMax: zs.tense + 3 }),
-          x: xAxis({}, { maxTicksLimit: innerWidth < 600 ? 5 : 8, callback(val) { const l = String(this.getLabelForValue(val)); return years ? l.slice(0, 4) : l.slice(2, 7); } }) },
+          x: xAxis({}, { maxTicksLimit: panel.clientWidth < 600 ? 5 : 8, callback(val) { const l = String(this.getLabelForValue(val)); return years ? l.slice(0, 4) : l.slice(2, 7); } }) },
           plugins: { ...baseOpts().plugins, endLabels: false, tooltip: { ...baseOpts().plugins.tooltip, callbacks: {
             title: (it) => it.length ? it[0].label : '',
             label: (c) => c.raw == null ? null : `${c.dataset.label}　${Number(c.raw).toFixed(2)}` } } } }) });
@@ -701,14 +786,14 @@ applyFilter();
     }
     const x = v.xcheck && v.xcheck.ok === false ? `<span class="mz tense">${esc(v.xcheck.note)}</span>` : '';
     const el = $('#tdMood');
-    el.innerHTML = `<div class="mm"><span class="td-tag ${v.zone === 'tense' ? 'tense' : ''}">市場情緒</span><span>VIX（恐慌指數）<b>${v.last.c.toFixed(2)}</b></span>` +
-      `<span class="mz ${esc(v.zone || '')}">${Z[v.zone] || ''}</span><span>${EVCAL.mdw(v.last.d)} 收盤${chg}</span>` +
-      (typeof v.pct10 === 'number' ? `<span>十年位置：第 ${v.pct10} 百分位</span>` : '') + spark + x +
-      `<button type="button" class="vx-tg" id="vxTg" aria-expanded="false" aria-controls="vxPanel">走勢圖 ▾</button>` +
+    el.innerHTML = `<div class="vx-name">市場情緒・VIX（恐慌指數）</div>` +
+      `<div class="vx-row"><b>${v.last.c.toFixed(2)}</b><span class="td-tag ${v.zone === 'tense' ? 'tense' : ''}">${Z[v.zone] || '—'}</span>${spark}</div>` +
+      `<div class="vx-sub">${EVCAL.mdw(v.last.d)} 收盤${chg}${typeof v.pct10 === 'number' ? `；十年位置第 ${v.pct10} 百分位` : ''}${old ? '。<b>資料可能過時</b>，最新只到 ' + esc(v.last.d) : ''} ${x}</div>` +
+      `<div class="vx-act"><button type="button" class="vx-tg" id="vxTg" aria-expanded="false" aria-controls="vxPanel">走勢圖 ▾</button>` +
       `<a href="${SL.replace(/status\/$/, 'macro/')}#now">總經儀表板 →</a><a href="${SL.replace(/status\/$/, '')}#vol">歷次股災回顧 →</a></div>` +
-      `<div class="ms"><span class="tag-src tag-v" title="教學：本站的說明，不是買賣訊號">教學</span> ${zs.calm} 以下通常算平靜，${zs.tense} 以上代表市場很緊張。恐慌來得快、去得也快：它是情緒，不是景氣轉折的證據，先回頭看就業與消費有沒有跟著變差。` +
-      `每天更新一次收盤值${old ? '（<b>資料可能過時</b>，最新只到 ' + esc(v.last.d) + '）' : ''}；來源：<a href="${esc(v.sourceUrl || '#')}" target="_blank" rel="noopener">${esc(v.source || '')}</a>。</div>` +
-      `<div class="vx-panel" id="vxPanel" hidden></div>`;
+      `<div class="vx-panel" id="vxPanel" hidden></div>` +
+      `<details class="vx-how"><summary><span class="tag-src tag-v" title="教學：本站的說明，不是買賣訊號">教學</span> 怎麼看這個數字、資料來源</summary><div class="ms">${zs.calm} 以下通常算平靜，${zs.tense} 以上代表市場很緊張。恐慌來得快、去得也快：它是情緒，不是景氣轉折的證據，先回頭看就業與消費有沒有跟著變差。` +
+      `每天更新一次收盤值；來源：<a href="${esc(v.sourceUrl || '#')}" target="_blank" rel="noopener">${esc(v.source || '')}</a>。</div></details>`;
     el.hidden = false;
     vixTrend(v, zs);
   });

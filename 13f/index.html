@@ -109,6 +109,24 @@ a { color: var(--accent); }
 /* ≥1280px 且全站側邊欄收合時，左上角有一顆浮動的 ☰ 按鈕：內容左邊至少留 56px，不被它蓋住 */
 @media (min-width: 1280px) { html.sb-push:not(.sb-open) .pg { padding-left: max(0px, calc(40px - (100vw - 1352px) / 2)); } }
 
+/* 卡片很多的頁（大師持股、ETF、總經）：寬螢幕用到 1640px，一排多放幾張卡片 */
+.wrap.wrap-wide, .secnav-wide .scroller { max-width: 1640px; }
+@media (min-width: 1200px) { .pg.pg-wide { max-width: 1640px; } .pg.pg-wide > .secnav-wide .scroller { max-width: none; } }
+@media (min-width: 1280px) {
+  html.sb-push:not(.sb-open) .wrap-wide, html.sb-push:not(.sb-open) .pg.pg-wide { padding-left: clamp(0px, 40px - (100vw - 1672px) / 2, 40px); }
+  html.sb-push:not(.sb-open) .secnav-wide { padding-left: clamp(16px, 56px - (100vw - 1672px) / 2, 56px); }
+  html.sb-push:not(.sb-open) .pg.pg-wide > .secnav-wide { padding-left: 0; }
+}
+/* 1280～1439px 又展開全站選單：內容只剩不到 900px，寬表格會被切到，所以目錄維持頂端橫條 */
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  html.sb-open .pg.pg-wide { display: block; }
+  html.sb-open .pg.pg-wide > .secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 0 -16px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--page); max-height: none; overflow: visible; }
+  html.sb-open .pg.pg-wide > .secnav .scroller { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; border-left: 0; }
+  html.sb-open .pg.pg-wide > .secnav .scroller::before { content: none; }
+  html.sb-open .pg.pg-wide > .secnav a { margin: 0; padding: 6px 12px; border-left: 0; border-radius: 999px; }
+  html.sb-open .pg.pg-wide section { scroll-margin-top: 64px; }
+}
+
 /* cadence strip */
 .cadence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
 .cadence > div { padding: 14px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
@@ -568,7 +586,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .f13-chips button small{opacity:.7;margin-left:3px;font-family:var(--font-data)}
 .f13-chips button[aria-pressed="true"]{background:var(--chip-bg);color:var(--chip-ink);border-color:transparent;font-weight:600}
 @media (max-width:640px){.f13-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.f13-chips::-webkit-scrollbar{display:none}.f13-chips button{flex:none}}
-.f13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px;margin-top:16px}
+.f13-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:16px;margin-top:16px;align-items:start}
 .f13-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
 .f13-card h3{margin:0;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .f13-card h3 small{font-weight:500;color:var(--muted);font-size:.82rem}
@@ -584,7 +602,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 .f13-tbl th,.f13-tbl td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .f13-tbl th{font-size:.76rem;color:var(--muted);font-weight:600}
 .f13-tbl td.n,.f13-tbl th.n{text-align:right;font-family:var(--font-data);white-space:nowrap}
-.f13-tbl td:first-child{overflow-wrap:anywhere}
+.f13-tbl td:first-child,.f13-tbl th:first-child{overflow-wrap:anywhere;white-space:normal}
 .f13-w{height:5px;border-radius:3px;background:var(--accent);margin-top:3px;opacity:.8;min-width:1px}
 .f13-star{color:var(--accent);text-decoration:none;font-weight:600}
 .f13-note{font-size:.84rem;color:var(--ink-2);background:var(--wash);border-radius:8px;padding:8px 10px;margin:8px 0}
@@ -604,7 +622,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
 </style>
 
 <!-- 大師持股頁：data/13f/*.json 由 GitHub Actions（f13-quarterly，tools/f13_fetch.py）寫入，本頁只讀不算。資料檔不存在就顯示「資料尚未抓取」。 -->
-<div class="secnav" role="navigation" aria-label="章節">
+<div class="secnav secnav-wide" role="navigation" aria-label="章節">
   <div class="scroller">
     <a class="homelink" href="../">← 所有公司</a>
     <a href="#mgrs">經理人</a>
@@ -613,7 +631,7 @@ td.src a { font-family: var(--font-cjk); font-size: 0.75rem; }
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap wrap-wide">
   <header class="masthead" id="top">
     <div class="eyebrow">13F Holdings</div>
     <h1>大師持股（13F）</h1>

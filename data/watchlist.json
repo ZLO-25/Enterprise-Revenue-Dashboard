@@ -61,7 +61,9 @@
    "from": "2026-12-29",
    "until": "2027-01-05",
    "what": "確認 12/22 通盤檢查改的東西真的有在運作",
-   "how": "只讀檔，不搜尋。逐項看，正常寫「✓」、不正常寫「✗＋現況」：(1) 週日 12/27 的每週新聞有做補跑檢查與補記 token：data/token-usage.json 有 12/27 前後的紀錄、待補沒有超過一週的；(2) data/sec-feed.json 的 fetched 是今天，而且 nvda 有 major；(3) data/mcap/latest.json 的 lists.assets 有 50 列；(4) data/status/latest.json 的 macro-weekly 不是紅燈、ci-main 有成功紀錄；(5) data/daily/nvda.json 的 calc.latest.inp 有數字（股價試算用）。有 ✗ → 寫進回報 ⑤，能修就修。全部看完 watch-done。"
+   "how": "只讀檔，不搜尋。逐項看，正常寫「✓」、不正常寫「✗＋現況」：(1) 週日 12/27 的每週新聞有做補跑檢查與補記 token：data/token-usage.json 有 12/27 前後的紀錄、待補沒有超過一週的；(2) data/sec-feed.json 的 fetched 是今天，而且 nvda 有 major；(3) data/mcap/latest.json 的 lists.assets 有 50 列；(4) data/status/latest.json 的 macro-weekly 不是紅燈、ci-main 有成功紀錄；(5) data/daily/nvda.json 的 calc.latest.inp 有數字（股價試算用）。有 ✗ → 寫進回報 ⑤，能修就修。全部看完 watch-done。",
+   "done": "2026-12-29",
+   "result": "五項全部 ✓：12/27 週報有跑並補記 token（自己那筆待補，屬正常）；sec-feed 今天已抓、nvda 有 major；資產榜 50 列；macro-weekly 與 ci-main 綠燈；nvda calc.latest.inp 有數字"
   },
   {
    "id": "season-2027q1-ready",

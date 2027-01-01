@@ -259,7 +259,8 @@ details.mx-intro .note{margin-top:8px}
 
 <!-- 總經儀表板：資料 data/macro/latest.json 由 GitHub Actions（macro-weekly，tools/macro_fetch.py）每週寫入；本頁只讀不算。
      指標清單、四階段對照表、外部連結都在 data/macro/config.json（建置時內嵌）。 -->
-<div class="secnav" role="navigation" aria-label="章節">
+<div class="pg pg-wide">
+<div class="secnav secnav-wide" role="navigation" aria-label="章節">
   <div class="scroller">
     <a class="homelink" href="{{HOME}}">← 所有公司</a>
     <a href="#glance">總覽</a>
@@ -431,6 +432,7 @@ details.mx-intro .note{margin-top:8px}
     </div>
   </section>
 </main>
+</div>
 
 {{CHARTJS}}
 <script src="{{MXO_JS}}"></script>
@@ -439,6 +441,7 @@ details.mx-intro .note{margin-top:8px}
 </script>
 <script>
 {{FOLD_JS}}
+{{SECNAV_JS}}
 </script>
 <script>
 (function () {
