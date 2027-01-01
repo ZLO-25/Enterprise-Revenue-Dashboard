@@ -80,6 +80,17 @@
    "retry": "整支程式最多試 3 次（失敗後等 15、30 秒；全部管道都失敗才算失敗，部分管道失敗不重試以免重複通知）；補價失敗只印數量、改用檔案裡的 K 棒；提交推送最多 5 次；全部管道都失敗或推送失敗標紅燈"
   },
   {
+   "id": "futures-intraday",
+   "group": "actions",
+   "label": "期貨盤中 K（MYM、MNQ）與碰價通知",
+   "workflow": "futures-intraday.yml",
+   "branch": "main",
+   "kind": "daily",
+   "freq": "CME 開盤時間每小時 12、42 分（Cloudflare Worker 的排程用 workflow_dispatch 準時叫醒；Worker 還沒部署前沒有這些班）；備援：GitHub 排程 UTC 週一～五每 4 小時的 20 分（GitHub 常晚 4～6 小時）",
+   "method": "跑 tools/intraday_update.py：取回獨立分支 intraday-data 的加密存檔 → Yahoo 抓最近 5 天 30 分 K（第一次或中斷超過 3 天抓 60 天）→ 檢查、合併、加密 → 用 assets/levels.js 判斷有沒有碰到關鍵價位，2 小時內剛碰到的才發 ntfy、Telegram（都沒設定才用 Gmail），同一天同一個價位只發一次 → 有變才推回 intraday-data（永遠只有一個提交）",
+   "retry": "每個商品最多抓 3 次（失敗後等 8、16 秒）；抓不到或回傳是空的就沿用舊檔並標紅燈；整支程式 8 分鐘總時限；推送最多 5 次；通知全部失敗時下一班再試"
+  },
+  {
    "id": "quant-prices",
    "group": "actions",
    "label": "回測用股價",
@@ -211,6 +222,17 @@
    "freq": "隨 f13-quarterly 更新（讀 data/13f/latest.json 各經理人最新一季的季末日）",
    "method": "不是 workflow：最新一季的季末離現在超過 140 天判黃燈、155 天判紅燈；13F 是季資料，一季沒有新申報不算壞",
    "retry": "不重試（只是檢查）；抓取的重試看 f13-quarterly"
+  },
+  {
+   "id": "intraday-data",
+   "group": "check",
+   "label": "期貨盤中 K（最後一根 K 棒的時間）",
+   "workflow": null,
+   "branch": null,
+   "kind": "daily",
+   "freq": "隨每日準備 daily-prep 的 status.py 檢查（讀分支 intraday-data 檔案外層的 lastBar）",
+   "method": "不是 workflow：最後一根 K 棒到現在，扣掉週末、每日休息與假日，超過 6 個開盤小時判黃燈、24 個判紅燈；讀不到檔案是黃燈",
+   "retry": "不重試（只是檢查）；抓取的重試看 futures-intraday"
   },
   {
    "id": "ci",

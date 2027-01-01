@@ -168,6 +168,29 @@ test('scheduled：叫醒 alerts-daily（ref=main）', async () => {
   assert.deepEqual(gh.dispatched, [{ ref: 'main' }]);
 });
 
+test('scheduled：每日那一班叫醒 alerts-daily，其餘叫醒盤中 K，休市不叫', async () => {
+  const urls = [], f = async (u) => { urls.push(u.split('/workflows/')[1]); return new Response(null, { status: 204 }); };
+  const open = Date.parse('2026-12-28T15:12:00Z'), closed = Date.parse('2026-12-26T15:12:00Z');
+  assert.equal(await C.onCron('0 0 * * *', closed, ENV, f), 204);
+  assert.equal(await C.onCron('12,42 * * * *', open, ENV, f), 204);
+  assert.equal(await C.onCron('12,42 * * * *', closed, ENV, f), null);
+  assert.deepEqual(urls, ['alerts-daily.yml/dispatches', 'futures-intraday.yml/dispatches']);
+});
+
+test('盤中 K 的開盤判斷（芝加哥時間，冬令、夏令）', () => {
+  const m = (s) => C.marketHours(Date.parse(s));
+  assert.equal(m('2026-12-27T23:12:00Z'), false);   // 週日 17:12 CT：第一根還沒收完
+  assert.equal(m('2026-12-27T23:42:00Z'), true);
+  assert.equal(m('2026-12-28T22:12:00Z'), true);    // 週一 16:12 CT：抓收盤最後一根
+  assert.equal(m('2026-12-28T22:42:00Z'), false);   // 每日休息
+  assert.equal(m('2026-12-29T00:12:00Z'), true);
+  assert.equal(m('2027-01-01T22:12:00Z'), true);    // 週五收盤最後一根
+  assert.equal(m('2027-01-01T23:42:00Z'), false);   // 週五 17:42 CT
+  assert.equal(m('2027-01-02T12:00:00Z'), false);   // 週六
+  assert.equal(m('2026-07-06T21:12:00Z'), true);    // 夏令：週一 16:12 CT
+  assert.equal(m('2026-07-06T21:42:00Z'), false);
+});
+
 test('GitHub 讀取失敗 → 502，不寫', async () => {
   const f = async () => new Response('{}', { status: 500 });
   const r = await C.handleRequest(post(await envelope({ op: 'put', rule: rule() })), ENV, f, NOW);

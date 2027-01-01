@@ -135,6 +135,7 @@ def actions_block(now, use_api):
     rows.append(f13_row(jload("data", "13f", "latest.json", default=None), now))
     rows.append(market_news_row(jload("data", "market", "news.json", default=None), (now + TPE).date()))
     rows.append(capex_row(now))
+    rows.append(intraday_row(fetch_intraday(use_api), now))
     # SEC 清單用檔案時間判斷（由 daily-prep 寫入，比 workflow 紀錄更直接）。放在 sec-feed workflow 那列後面
     feed = jload("data", "sec-feed.json", default={}) or {}
     if feed.get("fetched"):
@@ -219,6 +220,50 @@ def f13_row(doc, now):
     else:
         row["light"], row["note"] = "green", f"最新一季 {newest}（{age} 天前）"
     return row
+
+
+def cme_open_hours(a, b):
+    """a 到 b 之間 CME 股價指數期貨開盤的小時數（芝加哥週日 17:00～週五 16:00，每天 16:00–17:00 休息）；國定假日整天不算。"""
+    import futures_update as FU
+    n, t = 0, a
+    while t < b:
+        x = t.astimezone(FU.CT)
+        closed = x.weekday() == 5 or x.hour == 16 or (x.weekday() == 6 and x.hour < 17) or (x.weekday() == 4 and x.hour >= 16)
+        if not closed and FU.cme_trade_date(t.timestamp()) not in FU.us_holidays(x.year):
+            n += 0.5
+        t += dt.timedelta(minutes=30)
+    return n
+
+
+def intraday_row(docs, now):
+    """期貨盤中 K：看最後一根 K 棒離現在幾個「開盤小時」（週末、假日不算）。docs＝各商品檔的外層（只有時間，沒有價格）；None＝還沒查。
+      紅：超過 24 個開盤小時沒有新 K 棒　黃：超過 6 個（多半是 Cloudflare 小幫手沒部署，只剩 GitHub 自己的排程）"""
+    cj = check_job("intraday-data")
+    row = {"id": "intraday-data", "label": cj["label"], "kind": "daily", "light": "yellow", "note": "還沒有資料（futures-intraday 還沒跑過，或這次查不到）", **info(cj)}
+    last = [d["lastBar"] for d in docs or [] if d and d.get("lastBar")]
+    if not last:
+        return row
+    oldest = min(last)
+    h = cme_open_hours(parse(oldest), now)
+    row["lastOk"] = oldest
+    row["light"] = "red" if h > 24 else "yellow" if h > 6 else "green"
+    row["note"] = f"最後一根 K 棒開始於 {fmt_tpe(parse(oldest))}，之後開盤 {h:.0f} 小時" + ("；盤中不夠即時，請看 Cloudflare 小幫手有沒有部署" if row["light"] == "yellow" else "")
+    return row
+
+
+def fetch_intraday(use_api):
+    """讀獨立分支 intraday-data 的檔案外層。讀不到回 None（健康頁顯示黃燈，不擋其他檢查）。"""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not use_api or not repo:
+        return None
+    try:
+        out = []
+        for c in ("mym", "mnq"):
+            with urllib.request.urlopen(f"https://raw.githubusercontent.com/{repo}/intraday-data/{c}.enc.json", timeout=20) as r:
+                out.append(json.load(r))
+        return out
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def market_news_row(doc, today):
