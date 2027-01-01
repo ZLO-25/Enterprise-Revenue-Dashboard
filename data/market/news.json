@@ -1,14 +1,86 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "items": [
+  {
+   "id": "us-copper-tariff",
+   "d": "2026-12-30",
+   "up": "2027-01-01",
+   "t": "美國對進口精煉銅課 15% 關稅，2028 年升到 30%",
+   "what": "川普 12/30 簽署公告，精煉銅（例如銅板）從 2027/1/1 起課 15%，2028/1/1 起 30%。銅礦、精礦、廢銅不在內。美國精煉銅約一半靠自產。",
+   "why": "銅是電力設備和資料中心配線的主要材料，在美國用銅多的公司成本可能上升。各公司受影響多少，還沒有公司說明。",
+   "status": "1/1 生效。沒有國家直接豁免，但 2028/1/1 前談成協議的國家可以調整",
+   "open": true,
+   "codes": [
+    "etn",
+    "gev"
+   ],
+   "src": [
+    {
+     "n": "白宮公告（12/30）",
+     "u": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+     "k": "w"
+    },
+    {
+     "n": "BOE Report（12/31）",
+     "u": "https://boereport.com/2026/12/31/what-do-trumps-new-copper-tariffs-cover-and-who-supplies-the-us/",
+     "k": "m"
+    }
+   ]
+  },
+  {
+   "id": "us-china-truce",
+   "d": "2026-12-23",
+   "up": "2027-01-01",
+   "t": "美中貿易休兵延長到 2027/7/10",
+   "what": "美國財政部長與貿易代表 12/23 宣布，原本 2027/1/10 到期的休兵再延六個月，關稅維持較低水準。媒體報導中國商務部 12/24 已證實。",
+   "why": "在中國生產或銷售的公司，短期少一個關稅變數；但這次延長不包含晶片出口管制。",
+   "status": "休兵仍有效，但 12/31 川普簽署法律，禁中國相關車輛至少 15 年。先看 1/10 前中國是否公告續停稀土管制",
+   "open": true,
+   "codes": [
+    "aapl",
+    "tsla"
+   ],
+   "src": [
+    {
+     "n": "Supply Chain Dive",
+     "u": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+     "k": "m"
+    },
+    {
+     "n": "Stock Analysis",
+     "u": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027",
+     "k": "m"
+    },
+    {
+     "n": "Yahoo Finance（12/27）",
+     "u": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html",
+     "k": "m"
+    },
+    {
+     "n": "investingLive（12/28）",
+     "u": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
+     "k": "m"
+    },
+    {
+     "n": "Particle 彙整（12/31）",
+     "u": "https://particle.news/story/us-chips-curbs-take-effect-as-trump-signs-longterm-ban-on-chineselinked-cars",
+     "k": "m"
+    },
+    {
+     "n": "CMG 收盤摘要（12/31）",
+     "u": "https://www.cmg-plus.com/2026/12/31/20344/",
+     "k": "m"
+    }
+   ]
+  },
   {
    "id": "hormuz-oil",
    "d": "2026-12-22",
-   "up": "2026-12-31",
+   "up": "2027-01-01",
    "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
-   "what": "據報 12 月中以來，荷姆茲海峽一帶接連有商船遇襲，12/30 又有船隻被攻擊，沙烏地吉贊煉油廠附近也有油輪中彈。美國西德州原油 12/30 仍跌約 2%，到 77.64 美元，因為美國原油庫存增加。",
+   "what": "據報 12 月中以來，荷姆茲海峽一帶接連有商船遇襲。伊朗官媒又說有七艘油輪觸雷起火，路透無法獨立證實。布蘭特原油 12/31 漲 6.9%，到 90.17 美元。",
    "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
-   "status": "伊朗說，美國不解除制裁與海上封鎖就不談判；談判沒有進展",
+   "status": "Axios 報導，川普考慮近日對伊朗恢復大規模軍事行動，還沒有宣布決定",
    "open": true,
    "codes": [
     "xom"
@@ -53,17 +125,27 @@
      "n": "Babypips（12/30 油價）",
      "u": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-30",
      "k": "m"
+    },
+    {
+     "n": "TMGM 引述 Axios（12/31）",
+     "u": "https://www.tmgm.com/en/analysis/market-insight/morning-brief-2026-12-30",
+     "k": "m"
+    },
+    {
+     "n": "CMG 收盤摘要（12/31）",
+     "u": "https://www.cmg-plus.com/2026/12/31/20344/",
+     "k": "m"
     }
    ]
   },
   {
    "id": "us-chip-export-act",
    "d": "2026-12-21",
-   "up": "2026-12-31",
+   "up": "2027-01-01",
    "t": "美國國會通過晶片出口管制法案（含 MATCH Act）",
    "what": "參議院 12/20 通過，眾議院 12/21 以 331 比 0 通過。高階 AI 晶片賣到中國等國、關鍵晶片設備賣給當地特定晶片廠，都要許可且原則上不准，設備維修也算。盟國要在 150 天內跟上，最多再延 90 天。",
    "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國考慮在簽署後停止稀土出口，還沒宣布；若成真，汽車等產業也會受影響。",
-   "status": "1/1 將自動成為法律，川普不簽也不擋。中國說法案若實施會堅決反制，據報在考慮稀土等手段，還沒宣布",
+   "status": "川普不簽也不擋，成為法律。生效日美聯社說 1/1、彭博說 1/2，還沒讀到白宮公告。截至 12/31 中國未宣布具體反制",
    "open": true,
    "codes": [
     "asml",
@@ -116,6 +198,11 @@
      "n": "首爾經濟日報（12/30）",
      "u": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act",
      "k": "m"
+    },
+    {
+     "n": "風傳媒英文版（12/31）",
+     "u": "https://world.storm.mg/articles/1196227",
+     "k": "m"
     }
    ]
   },
@@ -149,70 +236,6 @@
      "n": "聯準會 12/8～9 會議紀錄",
      "u": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
      "k": "w"
-    }
-   ]
-  },
-  {
-   "id": "us-cuba-strike",
-   "d": "2026-12-28",
-   "up": "2026-12-30",
-   "t": "美國空襲古巴哈瓦那港，古巴宣布斷交",
-   "what": "川普 12/28 宣布對古巴發動軍事打擊。白宮說摧毀哈瓦那港一處軍事設施與一座造船廠，目標是無人機與飛彈計畫。古巴稱這是非法攻擊，並宣布與美國斷交。",
-   "why": "地緣風險升高會讓市場波動變大。古巴是石油淨進口國，對原油供應影響有限；目前看不到對追蹤公司的直接影響。",
-   "status": "川普說「第一階段不是結束」，古巴若反擊會打得更重；古巴說不在脅迫下對話。還沒有第二次空襲的報導",
-   "open": true,
-   "codes": [],
-   "src": [
-    {
-     "n": "CBS News",
-     "u": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
-     "k": "m"
-    },
-    {
-     "n": "Yahoo Finance",
-     "u": "https://finance.yahoo.com/markets/article/us-launches-precision-strike-against-cuba-stock-futures-fall-121307193.html",
-     "k": "m"
-    },
-    {
-     "n": "The Pioneer（12/29）",
-     "u": "https://dailypioneer.com/world/us-cuba-live-trump-says-cuba-is-ready-to-talk-after-us-strike-on-havana",
-     "k": "m"
-    }
-   ]
-  },
-  {
-   "id": "us-china-truce",
-   "d": "2026-12-23",
-   "up": "2026-12-29",
-   "t": "美中貿易休兵延長到 2027/7/10",
-   "what": "美國財政部長與貿易代表 12/23 宣布，原本 2027/1/10 到期的休兵再延六個月，關稅維持較低水準。媒體報導中國商務部 12/24 已證實。",
-   "why": "在中國生產或銷售的公司，短期少一個關稅變數；但這次延長不包含晶片出口管制。",
-   "status": "休兵仍有效，但川普 12/27 說中國加買農產品的協議已「死」。先看 1/10 前中國是否正式公告續停稀土管制",
-   "open": true,
-   "codes": [
-    "aapl",
-    "tsla"
-   ],
-   "src": [
-    {
-     "n": "Supply Chain Dive",
-     "u": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
-     "k": "m"
-    },
-    {
-     "n": "Stock Analysis",
-     "u": "https://stockanalysis.com/news/us-china-extend-trade-truce-july-2027",
-     "k": "m"
-    },
-    {
-     "n": "Yahoo Finance（12/27）",
-     "u": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html",
-     "k": "m"
-    },
-    {
-     "n": "investingLive（12/28）",
-     "u": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
-     "k": "m"
     }
    ]
   }

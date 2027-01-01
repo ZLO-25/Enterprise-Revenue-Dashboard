@@ -922,6 +922,11 @@
    "date": "2026-12-31",
    "routine": "daily",
    "session": "session_01JFJ5rZZ3eR3npxwxmuxrD5"
+  },
+  {
+   "date": "2027-01-01",
+   "routine": "daily",
+   "session": "session_01JFJ5rceH13wSCmhCkeqFjC"
   }
  ]
 }

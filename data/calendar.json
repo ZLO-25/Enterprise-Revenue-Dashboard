@@ -1,7 +1,7 @@
 {
  "version": 1,
- "lastRun": "2026-12-31",
- "lastSuccess": "2026-12-31",
+ "lastRun": "2027-01-01",
+ "lastSuccess": "2027-01-01",
  "companies": {
   "tsmc": {
    "state": "waiting",
