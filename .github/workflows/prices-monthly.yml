@@ -1,16 +1,16 @@
 # 每月月底收盤價與分析師預估（不經過 Claude）
 #
 # 確認 + 重試機制（比照 futures-daily.yml）：
-#   ① 每月 1～6 日台北 08:23 各跑一次（GitHub 免費排程偶爾漏跑，多幾班就沒關係）。也可手動觸發。
-#   ② 先「確認」：每家公司的股價檔是否已有上個月；月底後 10 天內還要有當月的分析師預估快照。已是最新 → 幾秒結束。
+#   ① 每月 1～10 日台北 08:23 各跑一次（GitHub 免費排程偶爾漏跑，多幾班就沒關係）。也可手動觸發。
+#   ② 先「確認」：每家公司的股價檔是否已有上個月、而且是真正的最後交易日（對每日收盤）；月底後 10 天內還要有當月的分析師預估（待確認的每班重試）。已是最新 → 幾秒結束。
 #   ③ 落後才抓 Yahoo（台股另對證交所）→ 核對 → 重產網站 → 有變動才提交。
-#   ④ 6 日那一班仍落後 → 這次執行標成紅燈，GitHub 會寄信通知你。
+#   ④ 6 日起仍失敗 → 這次執行標成紅燈，GitHub 會寄信通知你。
 # 舊月份股價與上次不同超過 0.5%（股票分割或資料修正）→ 不覆寫、紅燈；等 Claude 依 SOURCES.md 同步重編 EPS 後，
 # 手動觸發並填入 accept 公司代號覆寫。
 name: prices-monthly
 on:
   schedule:
-    - cron: "23 0 1-6 * *"      # 台北 08:23（每月 1～6 日）
+    - cron: "23 0 1-10 * *"     # 台北 08:23（每月 1～10 日；7～10 日主要是等公司公布財報後 Yahoo 換年度）
   workflow_dispatch:
     inputs:
       company:
@@ -51,7 +51,7 @@ jobs:
           python3 tools/prices_update.py $ARGS; rc=$?
           set -e
           D=$(date -u +%d)
-          if [ $rc -ne 0 ] && [ "${{ github.event_name }}" = "schedule" ] && [ "$D" != "06" ]; then
+          if [ $rc -ne 0 ] && [ "${{ github.event_name }}" = "schedule" ] && [ "$((10#$D))" -lt 6 ]; then
             echo "這一班沒成功（rc=$rc），6 日前還有下一班"; exit 0
           fi
           exit $rc

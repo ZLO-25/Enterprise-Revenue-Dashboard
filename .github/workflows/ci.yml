@@ -59,6 +59,7 @@ jobs:
           node --test tools/tests/worker_core.test.mjs
           node --test tools/tests/alerts_js.test.js
           node --test tools/tests/levels.test.js
+          node --test tools/tests/trend_md.test.js
       - name: JavaScript 語法檢查
         run: for f in assets/*.js quant/js/*.js worker/*.js; do node --check "$f" || exit 1; done
       - name: 瀏覽器冒煙測試（首頁、個股頁、市值排名、系統健康、量化回測 #dca／#monthly／#vol、舊檔混新檔自動復原）
