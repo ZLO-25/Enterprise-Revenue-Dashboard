@@ -2,7 +2,7 @@
 #
 #   ① 準時：Cloudflare Worker 每小時 12、42 分（只在 CME 開盤時間）用 workflow_dispatch 叫醒本工作
 #   ② 備援：GitHub 自己的排程，每 4 小時一次，而且常晚 4～6 小時；只能保證資料不斷，不適合盤中看盤
-#   ③ tools/intraday_update.py：解開存檔 → Yahoo 抓最近 5 天 → 檢查、合併、加密 → 判斷碰價、發通知
+#   ③ tools/intraday_update.py：解開存檔 → Yahoo 抓最近 1 個月 → 檢查、合併、加密 → 判斷碰價、發通知
 #   ④ 存在獨立分支 intraday-data，永遠只有一個提交：每天更新 40 多次，放 main 會讓 repo 一直變大、網站一直重建
 #   log 只印根數與管道結果，不印代號、價格、金鑰（公開 repo 的 log 誰都看得到）
 name: futures-intraday

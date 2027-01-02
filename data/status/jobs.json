@@ -87,7 +87,7 @@
    "branch": "main",
    "kind": "daily",
    "freq": "CME 開盤時間每小時 12、42 分（Cloudflare Worker 的排程用 workflow_dispatch 準時叫醒；Worker 還沒部署前沒有這些班）；備援：GitHub 排程 UTC 週一～五每 4 小時的 20 分（GitHub 常晚 4～6 小時）",
-   "method": "跑 tools/intraday_update.py：取回獨立分支 intraday-data 的加密存檔 → Yahoo 抓最近 5 天 30 分 K（第一次或中斷超過 3 天抓 60 天）→ 檢查、合併、加密 → 用 assets/levels.js 判斷有沒有碰到關鍵價位，2 小時內剛碰到的才發 ntfy、Telegram（都沒設定才用 Gmail），同一天同一個價位只發一次 → 有變才推回 intraday-data（永遠只有一個提交）",
+   "method": "跑 tools/intraday_update.py：取回獨立分支 intraday-data 的加密存檔 → Yahoo 抓最近 1 個月 30 分 K（第一次或中斷超過 3 天抓 60 天）→ 檢查、合併、加密 → 用 assets/levels.js 判斷有沒有碰到關鍵價位，2 小時內剛碰到的才發 ntfy、Telegram（都沒設定才用 Gmail），同一天同一個價位只發一次 → 有變才推回 intraday-data（永遠只有一個提交）",
    "retry": "每個商品最多抓 3 次（失敗後等 8、16 秒）；抓不到或回傳是空的就沿用舊檔並標紅燈；整支程式 8 分鐘總時限；推送最多 5 次；通知全部失敗時下一班再試"
   },
   {

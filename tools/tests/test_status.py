@@ -163,6 +163,73 @@ class FetchRunsRetry(unittest.TestCase):
         self.assertNotIn("branch=", urls[1])
 
 
+class JudgeRuns(unittest.TestCase):
+    """GitHub 回傳舊紀錄不可以誤亮紅燈；真的失敗、真的太久沒成功仍要亮紅燈。"""
+    NOW = S.parse("2027-01-02T08:00:00Z")   # 台北週六
+    PREV = {"lastOk": "2027-01-02T03:33Z"}   # 舊格式（沒有 lastDone）也要能用
+
+    @staticmethod
+    def run_(t, c="success"):
+        return {"id": t, "conclusion": c, "updated_at": t, "created_at": t}
+
+    def judge(self, runs, prev, again):
+        calls = []
+
+        def requery():
+            calls.append(1)
+            if isinstance(again, Exception):
+                raise again
+            return again
+        return S.judge_runs("daily", runs, prev, self.NOW, requery), len(calls)
+
+    def test_stale_list_recovers_by_requery(self):
+        old, new = self.run_("2026-12-26T07:32:10Z"), self.run_("2027-01-02T03:33:40Z")
+        r, n = self.judge([old], self.PREV, [new, old])
+        self.assertEqual((r["light"], r["lastOk"], n), ("green", "2027-01-02T03:33Z", 1))
+
+    def test_stale_twice_keeps_known_time_as_yellow(self):
+        old = self.run_("2026-12-26T07:32:10Z")
+        for again in ([old], [], OSError("boom")):
+            r, _ = self.judge([old], self.PREV, again)
+            self.assertEqual((r["light"], r["lastOk"]), ("yellow", "2027-01-02T03:33Z"))
+            self.assertIn("舊紀錄", r["note"])
+
+    def test_stale_without_previous_file_recovers(self):
+        r, _ = self.judge([self.run_("2026-12-26T07:32:10Z")], None, [self.run_("2027-01-02T03:33:40Z")])
+        self.assertEqual(r["light"], "green")
+
+    def test_real_failure_stays_red(self):
+        rs = [self.run_("2027-01-02T07:00:00Z", "failure"), self.run_("2027-01-02T03:33:40Z")]
+        r, _ = self.judge(rs, self.PREV, rs)
+        self.assertEqual((r["light"], r["lastResult"]), ("red", "failure"))
+
+    def test_known_failure_not_hidden_by_stale_list(self):
+        prev = {"lastOk": "2027-01-01T15:47Z", "lastDone": "2027-01-01T22:20Z", "lastResult": "failure"}
+        old = [self.run_("2027-01-01T15:47:56Z")]
+        r, _ = self.judge(old, prev, old)
+        self.assertEqual(r["light"], "red")
+
+    def test_really_too_old_stays_red(self):
+        old = [self.run_("2026-12-26T07:32:10Z")]
+        r, n = self.judge(old, {"lastOk": "2026-12-26T07:32Z"}, old)
+        self.assertEqual((r["light"], n), ("red", 1))
+        r, _ = self.judge(old, {"lastOk": "2026-12-30T07:32Z"}, old)   # 沿用上次的時間，但上次也已經超過 36 小時
+        self.assertEqual(r["light"], "red")
+
+    def test_normal_case_asks_once(self):
+        r, n = self.judge([self.run_("2027-01-02T07:59:00Z")], self.PREV, [])
+        self.assertEqual((r["light"], n), ("green", 0))
+
+
+class CmeOpenHours(unittest.TestCase):
+    def test_new_year_evening_is_next_years_holiday(self):
+        # 2026-12-31 芝加哥 15:30 的最後半小時算開盤；17:00 起屬於 2027-01-01（假日）不算，之後是週末
+        self.assertEqual(S.cme_open_hours(S.parse("2026-12-31T21:30:00Z"), S.parse("2027-01-02T08:00:00Z")), 0.5)
+
+    def test_normal_weekday_evening_counts(self):
+        self.assertEqual(S.cme_open_hours(S.parse("2026-12-02T23:00:00Z"), S.parse("2026-12-03T03:00:00Z")), 4)
+
+
 class OndemandAndMcap(unittest.TestCase):
     NOW = S.parse("2026-11-23T03:00:00Z")
 
