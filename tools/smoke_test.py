@@ -107,12 +107,15 @@ def home_layout(pg, w, errs):
         pg.set_viewport_size({"width": 1920, "height": 900})
         pg.evaluate("document.documentElement.classList.remove('sb-open')")
         pg.wait_for_timeout(300)
-        side = lambda: pg.evaluate("Math.round(document.getElementById('homeSide').getBoundingClientRect().width)")
+        side = lambda: pg.evaluate("(a => Math.round(a.offsetWidth + parseFloat(getComputedStyle(a).marginRight)))(document.getElementById('homeSide'))")
         saved = lambda: pg.evaluate("localStorage.getItem('erd.home.sideW')")
 
         def drag(dx):
             r = pg.evaluate("(() => { const b = document.getElementById('homeSplit').getBoundingClientRect(); return [b.left + b.width / 2, 450]; })()")
             pg.mouse.move(*r); pg.mouse.down(); pg.mouse.move(r[0] + dx, 450, steps=5); pg.mouse.up(); pg.wait_for_timeout(200)
+        bar = pg.evaluate("""() => { const a = document.getElementById('homeSide'), cs = getComputedStyle(a); return { cls: a.classList.contains('soft-scroll'), sw: cs.scrollbarWidth, more: a.classList.contains('more-down'), need: a.scrollHeight > a.clientHeight + 4 }; }""")
+        if not bar["cls"] or bar["sw"] != "auto" or bar["more"] != bar["need"]:
+            errs.append(f"首頁右欄的捲軸樣式或淡出狀態不對（scrollbar-width 一設就會變回系統捲軸）：{bar}")
         w0 = side(); drag(-120); w1, s1 = side(), saved()
         pg.reload(wait_until="load"); pg.wait_for_timeout(600)
         pg.evaluate("document.documentElement.classList.remove('sb-open')"); pg.wait_for_timeout(300); wr = side(); drag(-3000); w2 = side(); left = pg.evaluate("document.querySelector('.home-main').offsetWidth")

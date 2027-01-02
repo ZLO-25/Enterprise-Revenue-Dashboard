@@ -20,7 +20,7 @@
   .wrap-cal,.secnav-cal .scroller{max-width:1320px}
   .wrap-cal{grid-template-columns:minmax(0,1fr) clamp(300px,27vw,380px);column-gap:48px}
   .wrap-cal>.masthead{grid-column:1/-1}
-  .cl-side{gap:28px;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+  .cl-side{gap:28px;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 80px);overflow-y:auto}
   .cl-side .sec-head h2{font-size:1.15rem}.cl-side .sec-head .sub{font-size:.85rem}
 }
 /* 選單收合時左上角有浮動的 ☰ 按鈕：內容左邊至少留 56px */
@@ -54,7 +54,7 @@
     <p class="cl-note">本頁不是投資建議；日期以公司公告為準。預估日期不會當成事實使用。</p>
   </section>
 
-  <aside class="cl-side" aria-label="最近已公布與日期已過">
+  <aside class="cl-side soft-scroll" aria-label="最近已公布與日期已過">
   <section id="recent">
     <div class="sec-head"><h2>最近 14 天已公布</h2><p class="sub">各公司最新一季財報的公布日（rd）落在最近 14 天內。</p></div>
     <div class="card wide" id="clRecent"></div>
