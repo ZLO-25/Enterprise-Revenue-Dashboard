@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 02:59 UTC",
+ "updated": "2027-01-02 02:48 UTC",
  "source": "Yahoo Finance（透過 yfinance，Adj Close 還原權息價）",
  "groups": [
   {
@@ -11,9 +11,9 @@
      "note": "價格指數，不含股息；歷史可回溯到 1927 年，適合看 1929 大蕭條等早期事件",
      "file": "prices/_GSPC.json",
      "currency": "USD",
-     "start": "1928-01-26",
+     "start": "1928-01-27",
      "end": "2026-12-31",
-     "rows": 24850
+     "rows": 24849
     },
     {
      "symbol": "^IXIC",
@@ -182,8 +182,8 @@
      "file": "prices/0050.TW.json",
      "currency": "TWD",
      "start": "2009-01-02",
-     "end": "2026-12-30",
-     "rows": 4404
+     "end": "2026-12-31",
+     "rows": 4405
     },
     {
      "symbol": "006208.TW",
@@ -192,8 +192,8 @@
      "file": "prices/006208.TW.json",
      "currency": "TWD",
      "start": "2012-06-22",
-     "end": "2026-12-30",
-     "rows": 3544
+     "end": "2026-12-31",
+     "rows": 3545
     },
     {
      "symbol": "^TWII",
@@ -242,8 +242,8 @@
      "file": "prices/00631L.TW.json",
      "currency": "TWD",
      "start": "2014-10-23",
-     "end": "2026-12-30",
-     "rows": 2972
+     "end": "2026-12-31",
+     "rows": 2973
     },
     {
      "symbol": "2327.TW",
@@ -277,8 +277,8 @@
      "file": "prices/2800.HK.json",
      "currency": "HKD",
      "start": "2008-01-02",
-     "end": "2026-12-30",
-     "rows": 4681
+     "end": "2026-12-31",
+     "rows": 4682
     }
    ]
   },
@@ -495,8 +495,8 @@
      "file": "prices/BTC-USD.json",
      "currency": "USD",
      "start": "2014-09-17",
-     "end": "2027-01-01",
-     "rows": 4489
+     "end": "2027-01-02",
+     "rows": 4490
     },
     {
      "symbol": "ETH-USD",
@@ -505,8 +505,8 @@
      "file": "prices/ETH-USD.json",
      "currency": "USD",
      "start": "2017-11-09",
-     "end": "2027-01-01",
-     "rows": 3340
+     "end": "2027-01-02",
+     "rows": 3341
     }
    ]
   },
@@ -645,8 +645,8 @@
      "file": "prices/ASML.AS.json",
      "currency": "EUR",
      "start": "1998-07-20",
-     "end": "2026-12-30",
-     "rows": 7321
+     "end": "2026-12-31",
+     "rows": 7322
     },
     {
      "symbol": "6187.TWO",
