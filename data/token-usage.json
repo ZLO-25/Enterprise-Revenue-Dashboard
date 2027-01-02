@@ -932,6 +932,11 @@
    "date": "2027-01-02",
    "routine": "daily",
    "session": "session_01JFJ5rdvnTZGKaNuwrK8fz3"
+  },
+  {
+   "date": "2027-01-02",
+   "routine": "trend",
+   "session": "session_01JFJ5raKtuaoVNvbj9tBLxE"
   }
  ]
 }
