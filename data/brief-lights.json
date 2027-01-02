@@ -1,5 +1,5 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "lights": {
   "tsmc": {
    "roe": "g",
@@ -67,7 +67,7 @@
    "om": "g",
    "fcfRate": "g",
    "gmQchg": "y",
-   "evS": "g",
+   "evS": "n",
    "eySpread": "g"
   },
   "amzn": {
@@ -110,7 +110,7 @@
    "om": "g",
    "fcfRate": "g",
    "fcfSbcRate": "g",
-   "evS": "g"
+   "evS": "n"
   },
   "amd": {
    "roe": "r",
@@ -155,7 +155,7 @@
    "om": "g",
    "fcfRate": "r",
    "fcfSbcRate": "r",
-   "evS": "y",
+   "evS": "g",
    "eySpread": "g"
   },
   "csco": {

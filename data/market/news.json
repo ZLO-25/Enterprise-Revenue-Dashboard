@@ -1,6 +1,154 @@
 {
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "items": [
+  {
+   "id": "hormuz-oil",
+   "d": "2026-12-22",
+   "up": "2027-01-02",
+   "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
+   "what": "據報 12 月中以來，荷姆茲海峽一帶接連有商船遇襲。伊朗官媒又說有七艘油輪觸雷起火，路透無法獨立證實。布蘭特原油 12/31 漲 6.9%，到 90.17 美元。",
+   "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
+   "status": "川普 12/31 說近日不會馬上再打伊朗，還沒決定，但不排除；預計 1 月決定下一步",
+   "open": true,
+   "codes": [
+    "xom"
+   ],
+   "src": [
+    {
+     "n": "Global Oil Shock",
+     "u": "https://globaloilshock.com/en/news/oil-price-week-52-2026/",
+     "k": "m"
+    },
+    {
+     "n": "Quartz（12/28）",
+     "u": "https://qz.com/things-to-know-about-the-strait-of-hormuz",
+     "k": "m"
+    },
+    {
+     "n": "Garowe Online（12/28）",
+     "u": "https://www.garoweonline.com/en/business/markets/brent-eases-near-90-as-us-iran-talks-hopes-offset-fresh-tanker-attacks",
+     "k": "m"
+    },
+    {
+     "n": "XTB 引述路透（12/29）",
+     "u": "https://www.xtb.com/en/market-analysis/morning-wrap-wall-street-stabilizes-precious-metals-recover-loses-after-the-sell-off-29-12-2026",
+     "k": "m"
+    },
+    {
+     "n": "Yahoo Finance（12/29）",
+     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+     "k": "m"
+    },
+    {
+     "n": "Gulf News（12/30）",
+     "u": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225",
+     "k": "m"
+    },
+    {
+     "n": "The New Arab（12/28）",
+     "u": "https://www.newarab.com/news/us-turns-its-sights-cuba-iran-rejects-terms-talks",
+     "k": "m"
+    },
+    {
+     "n": "Babypips（12/30 油價）",
+     "u": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-30",
+     "k": "m"
+    },
+    {
+     "n": "TMGM 引述 Axios（12/31）",
+     "u": "https://www.tmgm.com/en/analysis/market-insight/morning-brief-2026-12-30",
+     "k": "m"
+    },
+    {
+     "n": "CMG 收盤摘要（12/31）",
+     "u": "https://www.cmg-plus.com/2026/12/31/20344/",
+     "k": "m"
+    },
+    {
+     "n": "The Week（1/1）",
+     "u": "https://www.theweek.in/news/middle-east/2027/01/01/trump-says-fresh-strikes-on-iran-are-not-imminent-but-keeps-military-option-open.html",
+     "k": "m"
+    }
+   ]
+  },
+  {
+   "id": "us-chip-export-act",
+   "d": "2026-12-21",
+   "up": "2027-01-02",
+   "t": "美國國會通過晶片出口管制法案（含 MATCH Act）",
+   "what": "參議院 12/20 通過，眾議院 12/21 以 331 比 0 通過。高階 AI 晶片賣到中國等國、關鍵晶片設備賣給當地特定晶片廠，都要許可且原則上不准，設備維修也算。盟國要在 150 天內跟上，最多再延 90 天。",
+   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國考慮在簽署後停止稀土出口，還沒宣布；若成真，汽車等產業也會受影響。",
+   "status": "媒體報導 1/2 未經川普簽名成為法律，還沒讀到白宮公告。中國說會反制，路透稱在考慮限制稀土出口，還沒讀到正式措施",
+   "open": true,
+   "codes": [
+    "asml",
+    "lrcx",
+    "nvda",
+    "amd"
+   ],
+   "src": [
+    {
+     "n": "參議院通過版法案 S. 6088",
+     "u": "https://www.govinfo.gov/app/details/BILLS-119s6088cps",
+     "k": "w"
+    },
+    {
+     "n": "PBS",
+     "u": "https://www.pbs.org/newshour/world/european-union-and-the-netherlands-push-back-on-new-u-s-chip-restrictions",
+     "k": "m"
+    },
+    {
+     "n": "路透（Yahoo 轉載）",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html",
+     "k": "m"
+    },
+    {
+     "n": "Axios（12/25）",
+     "u": "https://axios.com/2026/12/25/china-us-chips-rare-earths",
+     "k": "m"
+    },
+    {
+     "n": "ASML 12/22 聲明",
+     "u": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act",
+     "k": "w"
+    },
+    {
+     "n": "Yahoo Finance（12/27）",
+     "u": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html",
+     "k": "m"
+    },
+    {
+     "n": "investingLive（12/28）",
+     "u": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
+     "k": "m"
+    },
+    {
+     "n": "CBS News（12/30）",
+     "u": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/",
+     "k": "m"
+    },
+    {
+     "n": "首爾經濟日報（12/30）",
+     "u": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act",
+     "k": "m"
+    },
+    {
+     "n": "風傳媒英文版（12/31）",
+     "u": "https://world.storm.mg/articles/1196227",
+     "k": "m"
+    },
+    {
+     "n": "路透（Yahoo 轉載，1/1）",
+     "u": "https://ca.finance.yahoo.com/news/us-chip-curbs-china-set-143115436.html",
+     "k": "m"
+    },
+    {
+     "n": "Forth 彙整（1/2）",
+     "u": "https://www.forth.news/stories/CibruKhDYxajN5ib6ZXdL",
+     "k": "m"
+    }
+   ]
+  },
   {
    "id": "us-copper-tariff",
    "d": "2026-12-30",
@@ -69,139 +217,6 @@
     {
      "n": "CMG 收盤摘要（12/31）",
      "u": "https://www.cmg-plus.com/2026/12/31/20344/",
-     "k": "m"
-    }
-   ]
-  },
-  {
-   "id": "hormuz-oil",
-   "d": "2026-12-22",
-   "up": "2027-01-01",
-   "t": "荷姆茲海峽附近油輪接連遇襲，油價波動",
-   "what": "據報 12 月中以來，荷姆茲海峽一帶接連有商船遇襲。伊朗官媒又說有七艘油輪觸雷起火，路透無法獨立證實。布蘭特原油 12/31 漲 6.9%，到 90.17 美元。",
-   "why": "油價高對石油公司的營收有利，但會推高通膨，讓升息更難停。",
-   "status": "Axios 報導，川普考慮近日對伊朗恢復大規模軍事行動，還沒有宣布決定",
-   "open": true,
-   "codes": [
-    "xom"
-   ],
-   "src": [
-    {
-     "n": "Global Oil Shock",
-     "u": "https://globaloilshock.com/en/news/oil-price-week-52-2026/",
-     "k": "m"
-    },
-    {
-     "n": "Quartz（12/28）",
-     "u": "https://qz.com/things-to-know-about-the-strait-of-hormuz",
-     "k": "m"
-    },
-    {
-     "n": "Garowe Online（12/28）",
-     "u": "https://www.garoweonline.com/en/business/markets/brent-eases-near-90-as-us-iran-talks-hopes-offset-fresh-tanker-attacks",
-     "k": "m"
-    },
-    {
-     "n": "XTB 引述路透（12/29）",
-     "u": "https://www.xtb.com/en/market-analysis/morning-wrap-wall-street-stabilizes-precious-metals-recover-loses-after-the-sell-off-29-12-2026",
-     "k": "m"
-    },
-    {
-     "n": "Yahoo Finance（12/29）",
-     "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
-     "k": "m"
-    },
-    {
-     "n": "Gulf News（12/30）",
-     "u": "https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225",
-     "k": "m"
-    },
-    {
-     "n": "The New Arab（12/28）",
-     "u": "https://www.newarab.com/news/us-turns-its-sights-cuba-iran-rejects-terms-talks",
-     "k": "m"
-    },
-    {
-     "n": "Babypips（12/30 油價）",
-     "u": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-30",
-     "k": "m"
-    },
-    {
-     "n": "TMGM 引述 Axios（12/31）",
-     "u": "https://www.tmgm.com/en/analysis/market-insight/morning-brief-2026-12-30",
-     "k": "m"
-    },
-    {
-     "n": "CMG 收盤摘要（12/31）",
-     "u": "https://www.cmg-plus.com/2026/12/31/20344/",
-     "k": "m"
-    }
-   ]
-  },
-  {
-   "id": "us-chip-export-act",
-   "d": "2026-12-21",
-   "up": "2027-01-01",
-   "t": "美國國會通過晶片出口管制法案（含 MATCH Act）",
-   "what": "參議院 12/20 通過，眾議院 12/21 以 331 比 0 通過。高階 AI 晶片賣到中國等國、關鍵晶片設備賣給當地特定晶片廠，都要許可且原則上不准，設備維修也算。盟國要在 150 天內跟上，最多再延 90 天。",
-   "why": "賣 AI 晶片和晶片設備的公司，中國營收可能變少。據路透報導，中國考慮在簽署後停止稀土出口，還沒宣布；若成真，汽車等產業也會受影響。",
-   "status": "川普不簽也不擋，成為法律。生效日美聯社說 1/1、彭博說 1/2，還沒讀到白宮公告。截至 12/31 中國未宣布具體反制",
-   "open": true,
-   "codes": [
-    "asml",
-    "lrcx",
-    "nvda",
-    "amd"
-   ],
-   "src": [
-    {
-     "n": "參議院通過版法案 S. 6088",
-     "u": "https://www.govinfo.gov/app/details/BILLS-119s6088cps",
-     "k": "w"
-    },
-    {
-     "n": "PBS",
-     "u": "https://www.pbs.org/newshour/world/european-union-and-the-netherlands-push-back-on-new-u-s-chip-restrictions",
-     "k": "m"
-    },
-    {
-     "n": "路透（Yahoo 轉載）",
-     "u": "https://finance.yahoo.com/markets/stocks/articles/us-china-trade-truce-lends-044137650.html",
-     "k": "m"
-    },
-    {
-     "n": "Axios（12/25）",
-     "u": "https://axios.com/2026/12/25/china-us-chips-rare-earths",
-     "k": "m"
-    },
-    {
-     "n": "ASML 12/22 聲明",
-     "u": "https://investor.asml.com/news-releases/news-release-details/asml-statement-match-act",
-     "k": "w"
-    },
-    {
-     "n": "Yahoo Finance（12/27）",
-     "u": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html",
-     "k": "m"
-    },
-    {
-     "n": "investingLive（12/28）",
-     "u": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
-     "k": "m"
-    },
-    {
-     "n": "CBS News（12/30）",
-     "u": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/",
-     "k": "m"
-    },
-    {
-     "n": "首爾經濟日報（12/30）",
-     "u": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act",
-     "k": "m"
-    },
-    {
-     "n": "風傳媒英文版（12/31）",
-     "u": "https://world.storm.mg/articles/1196227",
      "k": "m"
     }
    ]
