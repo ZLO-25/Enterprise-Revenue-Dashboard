@@ -98,7 +98,7 @@ a { color: var(--accent); }
   .pg { display: grid; grid-template-columns: minmax(0, 1fr) 168px; column-gap: 40px; max-width: 1320px; margin-inline: auto; }
   .pg > .wrap { grid-column: 1; grid-row: 1; max-width: none; margin: 0; min-width: 0; }
   .pg > .secnav { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px);
-    margin: 32px 0 0; padding: 0; border: 0; background: none; max-height: calc(100vh - 40px); overflow-y: auto; scrollbar-width: thin; }
+    margin: 32px 0 0; padding: 0; border: 0; background: none; max-height: calc(100vh - 40px); overflow-y: auto; }
   .pg > .secnav .scroller { display: grid; gap: 1px; padding: 0; overflow: visible; border-left: 1px solid var(--line); }
   .pg > .secnav .scroller::before { content: "本頁章節"; padding: 0 0 8px 14px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
   .pg > .secnav a { margin-left: -1px; padding: 5px 10px 5px 13px; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; font-size: 0.86rem; line-height: 1.35; }
@@ -108,6 +108,19 @@ a { color: var(--accent); }
 }
 /* ≥1280px 且全站側邊欄收合時，左上角有一顆浮動的 ☰ 按鈕：內容左邊至少留 56px，不被它蓋住 */
 @media (min-width: 1280px) { html.sb-push:not(.sb-open) .pg { padding-left: max(0px, calc(40px - (100vw - 1352px) / 2)); } }
+
+/* 欄內自己捲動的區塊（首頁右欄、行事曆右欄、右側目錄）：捲軸平常看不見，滑鼠移上去或用鍵盤進來才出現圓角細條，沒有箭頭與底色。
+   Chrome／Edge／Safari 用 ::-webkit-scrollbar（不可同時設 scrollbar-width，否則會變回系統捲軸）；Firefox 用標準屬性。 */
+.soft-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.soft-scroll::-webkit-scrollbar-track, .soft-scroll::-webkit-scrollbar-corner { background: transparent; }
+.soft-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.soft-scroll::-webkit-scrollbar-thumb { background: transparent; background-clip: padding-box; border: 3px solid transparent; border-radius: 999px; min-height: 48px; }
+.soft-scroll:hover::-webkit-scrollbar-thumb, .soft-scroll:focus-within::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--muted) 45%, transparent); }
+.soft-scroll::-webkit-scrollbar-thumb:hover, .soft-scroll::-webkit-scrollbar-thumb:active { background-color: var(--muted); }
+@supports not selector(::-webkit-scrollbar) {
+  .soft-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .soft-scroll:hover, .soft-scroll:focus-within { scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent; }
+}
 
 /* 卡片很多的頁（大師持股、ETF、總經）：寬螢幕用到 1640px，一排多放幾張卡片 */
 .wrap.wrap-wide, .secnav-wide .scroller { max-width: 1640px; }
@@ -832,7 +845,7 @@ details.mx-intro .note{margin-top:8px}
 <!-- 總經儀表板：資料 data/macro/latest.json 由 GitHub Actions（macro-weekly，tools/macro_fetch.py）每週寫入；本頁只讀不算。
      指標清單、四階段對照表、外部連結都在 data/macro/config.json（建置時內嵌）。 -->
 <div class="pg pg-wide">
-<div class="secnav secnav-wide" role="navigation" aria-label="章節">
+<div class="secnav secnav-wide soft-scroll" role="navigation" aria-label="章節">
   <div class="scroller">
     <a class="homelink" href="../">← 所有公司</a>
     <a href="#glance">總覽</a>

@@ -169,25 +169,29 @@ table.co-tbl { font-size: 0.84rem; }
    │ 選單   │ 記分板、跨公司比較…              │⋮│ 市場大事      │
    └──────┴──────────────────────────┴─┴────────────┘
    中間的 ⋮ 是可以拖曳的分隔線（.home-split）：寬度存在這台裝置（erd.home.sideW → --side-w），點兩下恢復預設。
-   右欄最窄 300px；左欄至少留 620px。預設 26vw（340～460px），1920px 的螢幕左欄剛好放得下全部欄位的公司表格。
+   右欄最窄 300px；左欄至少留 620px。預設 26vw（340～452px），1920px 的螢幕左欄剛好放得下全部欄位的公司表格；更大的螢幕（如 32 吋 2560px）放寬到 22vw、最多 600px，整頁最寬 2080px。
+   右欄的捲軸用 theme.css 的 .soft-scroll（平常隱藏，滑鼠移上去才出現細條）；還有內容沒看完時，上下緣淡出（.more-up／.more-down）。
    放不下（選單收合時 <1360px、展開時 <1608px，兩者差 248px 的選單）就維持一欄，順序是：標題 → 今天 → 市場大事 → 其他。 */
 .home-main, .home-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; min-width: 0; align-content: start; }
 #compare .card { grid-template-columns: minmax(0, 1fr); }   /* 欄寬變窄時圖表跟著縮，不會把卡片撐寬 */
-.home-side { gap: 16px; } .home-side .td-box { margin: 0; }
+.home-side { gap: 20px; } .home-side .td-box { margin: 0; }
+.home-side { --fu: 0px; --fd: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fu), #000 calc(100% - var(--fd)), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fu), #000 calc(100% - var(--fd)), transparent 100%); }
+.home-side.more-up { --fu: 28px; } .home-side.more-down { --fd: 44px; }
+@media print { .home-side { -webkit-mask-image: none; mask-image: none; } }
 .home-split { display: none; }
 @media (min-width: 1360px) {
-  html:not(.sb-open) .wrap-home { max-width: 1760px; grid-template-columns: minmax(0, 1fr) 28px clamp(300px, var(--side-w, clamp(340px, 26vw, 460px)), max(300px, 100% - 648px)); grid-template-rows: auto 1fr; column-gap: 0; }
+  html:not(.sb-open) .wrap-home { max-width: 2080px; grid-template-columns: minmax(0, 1fr) 28px clamp(300px, var(--side-w, clamp(340px, 26vw, max(452px, min(600px, 22vw)))), max(300px, 100% - 648px)); grid-template-rows: auto 1fr; column-gap: 0; }
   html:not(.sb-open) .wrap-home > .masthead, html:not(.sb-open) .wrap-home > .home-main { grid-column: 1; }
   html:not(.sb-open) .wrap-home > .home-split { display: block; grid-column: 2; grid-row: 1 / span 2; }
-  html:not(.sb-open) .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  html:not(.sb-open) .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin: 28px -14px 0 0; padding-right: 4px; max-height: calc(100vh - 32px); overflow-y: auto; }
   /* 選單收合時左上角有浮動的 ☰ 按鈕：內容左邊至少留 56px */
-  html.sb-push:not(.sb-open) .wrap-home { padding-left: clamp(0px, 40px - (100vw - 1792px) / 2, 40px); }
+  html.sb-push:not(.sb-open) .wrap-home { padding-left: clamp(0px, 40px - (100vw - 2112px) / 2, 40px); }
 }
 @media (min-width: 1608px) {
-  html.sb-open .wrap-home { max-width: 1760px; grid-template-columns: minmax(0, 1fr) 28px clamp(300px, var(--side-w, clamp(340px, 26vw, 460px)), max(300px, 100% - 648px)); grid-template-rows: auto 1fr; column-gap: 0; }
+  html.sb-open .wrap-home { max-width: 2080px; grid-template-columns: minmax(0, 1fr) 28px clamp(300px, var(--side-w, clamp(340px, 26vw, max(452px, min(600px, 22vw)))), max(300px, 100% - 648px)); grid-template-rows: auto 1fr; column-gap: 0; }
   html.sb-open .wrap-home > .masthead, html.sb-open .wrap-home > .home-main { grid-column: 1; }
   html.sb-open .wrap-home > .home-split { display: block; grid-column: 2; grid-row: 1 / span 2; }
-  html.sb-open .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin-top: 28px; max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  html.sb-open .wrap-home > .home-side { grid-column: 3; grid-row: 1 / span 2; align-self: start; position: sticky; top: 16px; margin: 28px -14px 0 0; padding-right: 4px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
 .home-split { cursor: col-resize; touch-action: pan-y; outline: none; position: relative; border-radius: 6px; }
 .home-split::before { content: ''; position: absolute; top: 28px; bottom: 0; left: 50%; width: 1px; background: var(--line); }
@@ -199,23 +203,26 @@ table.co-tbl { font-size: 0.84rem; }
 html.home-drag, html.home-drag * { cursor: col-resize !important; -webkit-user-select: none !important; user-select: none !important; }
 @media print { .home-split { display: none !important; } }
 /* 右欄的內容（窄欄優化）：一則事件兩行、數字放大、說明收起來，需要時再點開 */
-.home-side .td-box { container-type: inline-size; padding: 16px 18px; }
+.home-side .td-box { container-type: inline-size; padding: 20px 22px; letter-spacing: .015em; }
 .home-side .td-head { justify-content: space-between; }
-.td-list { gap: 0; margin: 8px 0 0; } .td-list li { padding: 8px 0; font-size: .95rem; } .td-list li + li { border-top: 1px dashed var(--line); }
+.td-list { gap: 0; margin: 10px 0 0; } .td-list li { padding: 11px 0; gap: 12px; font-size: .95rem; line-height: 1.65; }
+.td-sub { display: block; font-size: .84rem; color: var(--ink-2); line-height: 1.7; margin-top: 2px; } .td-list li + li { border-top: 1px dashed var(--line); }
 .td-est { flex: none; margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
 .td-when { display: block; font-family: var(--font-data); font-size: .78rem; color: var(--muted); }
 .vx-row { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; } .vx-row b { font-size: 1.5rem; line-height: 1.2; } .vx-row svg { margin-left: auto; width: 96px; height: 24px; }
-.vx-name { font-size: .82rem; color: var(--ink-2); } .td-mood .vx-sub { font-size: .82rem; color: var(--muted); margin-top: 2px; } .td-mood .vx-sub b { font: inherit; font-weight: 700; color: var(--bad-text); }
-.vx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; font-size: .82rem; }
-.vx-how summary { cursor: pointer; color: var(--ink-2); font-size: .82rem; } .vx-how { margin-top: 8px; } .vx-how .ms { margin-top: 4px; }
-.td-foot { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; font-size: .82rem; } .td-foot a, .vx-act a { text-decoration: none; } .td-foot a:hover, .vx-act a:hover { text-decoration: underline; }
-.mk-list > li { padding: 12px 0; }
-@container (max-width: 560px) {
-  .mk-list summary { padding-right: 22px; }
-  .mk-h b { order: 3; flex: 1 0 100%; font-size: .98rem; line-height: 1.45; }
-  .mk-st { margin-top: 2px; font-size: .84rem; line-height: 1.6; }
-  .mk-list p { margin-top: 8px; font-size: .88rem; line-height: 1.65; }
-  .mk-meta { margin-top: 8px; display: grid; gap: 4px; }
+.vx-name { font-size: .82rem; color: var(--ink-2); } .td-mood .vx-sub { font-size: .82rem; color: var(--muted); margin-top: 6px; line-height: 1.7; } .td-mood .vx-sub b { font: inherit; font-weight: 700; color: var(--bad-text); }
+.vx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; font-size: .84rem; }
+.vx-how summary { cursor: pointer; color: var(--ink-2); font-size: .82rem; } .vx-how { margin-top: 12px; } .vx-how .ms { margin-top: 4px; }
+.td-foot { border-top: 1px dashed var(--line); padding-top: 14px; margin-top: 14px; gap: 6px 18px; font-size: .84rem; } .td-foot a, .vx-act a { text-decoration: none; } .td-foot a:hover, .vx-act a:hover { text-decoration: underline; }
+.mk-list > li { padding: 18px 0; } .mk-list > li:last-child { padding-bottom: 4px; }
+.mk-more { display: inline; } .mk-more summary { display: inline; padding: 0; cursor: pointer; color: var(--accent); white-space: nowrap; } .mk-list .mk-more summary { padding: 0; } .mk-list .mk-more summary::after { content: none; } .mk-more[open] summary { display: none; }
+@container (max-width: 600px) {
+  .mk-list li > details > summary { padding-right: 28px; }
+  .mk-h { gap: 6px 10px; }
+  .mk-h b { order: 3; flex: 1 0 100%; font-size: 1.02rem; line-height: 1.5; }
+  .mk-st { margin-top: 6px; font-size: .88rem; line-height: 1.75; }
+  .mk-list p { margin-top: 12px; font-size: .92rem; line-height: 1.8; }
+  .mk-meta { margin-top: 12px; display: grid; gap: 8px; font-size: .82rem; line-height: 1.75; }
 }
 </style>
 
@@ -227,7 +234,7 @@ html.home-drag, html.home-drag * { cursor: col-resize !important; -webkit-user-s
     <div class="meta-row" id="metaRow"></div>
   </header>
 
-  <aside class="home-side" id="homeSide" aria-label="今天與市場">
+  <aside class="home-side soft-scroll" id="homeSide" aria-label="今天與市場">
   <section id="today" aria-label="今天該看什麼">
     <div class="td-box"><div class="td-head"><h2>今天該看什麼</h2><span class="td-date" id="tdDate"></span></div>
       <ul class="td-list" id="tdList"><li class="td-quiet">讀取中…</li></ul>
@@ -615,19 +622,25 @@ applyFilter();
    上下限以 CSS 的 clamp 為準（右欄 ≥300px、左欄 ≥620px），這裡只存使用者要的寬度，換到小螢幕不會把它改掉。 ---------- */
 (function () {
   const KEY = 'erd.home.sideW', sp = $('#homeSplit'), side = $('#homeSide'), wrap = sp.parentElement, H = document.documentElement;
+  const colW = () => Math.round(side.offsetWidth + (parseFloat(getComputedStyle(side).marginRight) || 0));   // 欄寬；捲軸外推的空間（負 margin）不算
   const limits = () => { const cs = getComputedStyle(wrap); return [300, Math.max(300, Math.floor(wrap.clientWidth - parseFloat(cs.paddingLeft) - 648))]; };
-  const aria = () => { const w = side.offsetWidth, [lo, hi] = limits(); if (!w) return; sp.setAttribute('aria-valuemin', lo); sp.setAttribute('aria-valuemax', hi); sp.setAttribute('aria-valuenow', w); sp.setAttribute('aria-valuetext', '右欄 ' + w + ' 像素'); };
+  const aria = () => { const w = colW(), [lo, hi] = limits(); if (!w) return; sp.setAttribute('aria-valuemin', lo); sp.setAttribute('aria-valuemax', hi); sp.setAttribute('aria-valuenow', w); sp.setAttribute('aria-valuetext', '右欄 ' + w + ' 像素'); };
   const set = (w) => { if (w == null) wrap.style.removeProperty('--side-w'); else { const [lo, hi] = limits(); wrap.style.setProperty('--side-w', Math.round(Math.min(hi, Math.max(lo, w))) + 'px'); } aria(); };
   const save = () => { const v = parseInt(wrap.style.getPropertyValue('--side-w'), 10); try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { /* 無痕模式：這次有效就好 */ } };
   try { const v = parseInt(localStorage.getItem(KEY), 10); if (v >= 300 && v <= 2000) wrap.style.setProperty('--side-w', v + 'px'); } catch (e) { /* 忽略 */ }
   let from = null;
   const end = () => { if (!from) return; const moved = from.moved; from = null; H.classList.remove('home-drag'); if (moved) { save(); window.dispatchEvent(new Event('resize')); } };
-  sp.addEventListener('pointerdown', e => { if (e.button) return; from = { x: e.clientX, w: side.offsetWidth, moved: false }; try { sp.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ } H.classList.add('home-drag'); });
+  sp.addEventListener('pointerdown', e => { if (e.button) return; from = { x: e.clientX, w: colW(), moved: false }; try { sp.setPointerCapture(e.pointerId); } catch (_) { /* 忽略 */ } H.classList.add('home-drag'); });
   sp.addEventListener('pointermove', e => { if (!from) return; if (!from.moved && Math.abs(e.clientX - from.x) < 3) return; from.moved = true; set(from.w + from.x - e.clientX); });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => sp.addEventListener(t, end));
   sp.addEventListener('dblclick', () => { set(null); save(); window.dispatchEvent(new Event('resize')); });
-  sp.addEventListener('keydown', e => { const d = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (d) set(side.offsetWidth + d); else if (e.key === 'Home') set(null); else return; e.preventDefault(); save(); });
+  sp.addEventListener('keydown', e => { const d = { ArrowLeft: 16, ArrowRight: -16 }[e.key]; if (d) set(colW() + d); else if (e.key === 'Home') set(null); else return; e.preventDefault(); save(); });
   window.addEventListener('resize', aria); aria();
+  /* 右欄自己捲動時：上面／下面還有內容就淡出邊緣，代替一直露出來的捲軸 */
+  const fade = () => { const m = side.scrollHeight - side.clientHeight; side.classList.toggle('more-up', m > 4 && side.scrollTop > 4); side.classList.toggle('more-down', m > 4 && side.scrollTop < m - 4); };
+  side.addEventListener('scroll', fade, { passive: true });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fade); ro.observe(side); [...side.children].forEach(c => ro.observe(c)); }
+  fade();
 })();
 
 /* ---------- 指數期貨小卡（資料加密，解鎖後才顯示；見 assets/futures.js） ---------- */
@@ -649,7 +662,8 @@ applyFilter();
     /* 財報事件拆成「日期／內容／預估」三塊，窄欄才不會把「（預估）」擠到下一行；其他種類照原句 */
     const li = r.items.map(i => {
       const m = i.kind === 'event' && /^(今天|\d\d\/\d\d 週.) (.*)（(預估|已公告)）$/.exec(i.text);
-      const body = m ? `<span class="td-when">${m[1]}</span>${esc(m[2])}` : esc(i.text);
+      const al = i.kind === 'alert' && /^(系統有 \d+ 個紅燈)：(.*)$/.exec(i.text);   // 紅燈：標題一行，每一項各一行
+      const body = m ? `<span class="td-when">${m[1]}</span>${esc(m[2])}` : al ? esc(al[1]) + al[2].split('；').map(t => `<span class="td-sub">${esc(t)}</span>`).join('') : esc(i.text);
       return `<li><span class="td-tag ${i.kind}">${TAG[i.kind]}</span>${i.href ? `<a href="${i.href}">${body}</a>` : `<span>${body}</span>`}${m ? `<span class="td-est">${m[3]}</span>` : ''}</li>`;
     });
     if (!li.length) {
@@ -661,7 +675,12 @@ applyFilter();
   });
   /* 市場大事：先畫建置時放進頁面的版本，再讀最新檔（Claude 每次檢查只 push 這個檔，不重建網站）；讀不到或比較舊就沿用 */
   (function () {
-    const built = {{MARKET_NEWS}}, wide = $('#homeSide').offsetWidth > 600;   // 手機與右欄（窄）只展開第一則，其他先看標題與進度；一欄的桌機全部展開
+    const built = {{MARKET_NEWS}}, wide = $('.home-side .td-box').offsetWidth > 600;   // 手機與右欄（窄）只展開第一則，其他先看標題與進度；一欄的桌機全部展開
+    /* 來源：書面的排前面；超過 3 個先列 3 個，其餘點「另 N 個來源」展開 */
+    const srcs = (list) => {
+      const L = list.slice().sort((a, b) => (b.k === 'w') - (a.k === 'w')).map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>（${s.k === 'w' ? '書面' : '媒體'}）`);
+      return L.length <= 4 ? L.join('、') : L.slice(0, 3).join('、') + `<details class="mk-more"><summary>、另 ${L.length - 3} 個來源 ▾</summary>、${L.slice(3).join('、')}</details>`;
+    };
     const paint = (doc) => {
       const r = EVCAL.news(doc, today);
       $('#mkDate').textContent = r.checked ? '最後查看 ' + EVCAL.mdw(r.checked) : '';
@@ -670,7 +689,7 @@ applyFilter();
         return `<li><details${wide || i === 0 ? ' open' : ''}><summary><div class="mk-h"><time datetime="${esc(x.d)}">${EVCAL.mdw(x.d)}</time><b>${esc(x.t)}</b>${x.media ? '<span class="src-tag src-m" title="還沒讀到政府、央行或公司的原文">待確定・僅媒體報導</span>' : ''}</div><div class="mk-st"><b>進度</b>（${EVCAL.md(x.up)}）：${esc(x.status)}</div></summary>` +
           `<p>${esc(x.what)}</p><p><span class="src-tag src-v" title="觀點：本站的判斷，不是新聞內容">觀點</span> ${esc(x.why)}</p>` +
           `<div class="mk-meta">${co ? `<span><b>可能影響</b>：${co}</span>` : ''}` +
-          `<span><b>來源</b>：${x.src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a>（${s.k === 'w' ? '書面' : '媒體'}）`).join('、')}</span></div></details></li>`;
+          `<span><b>來源</b>：${srcs(x.src)}</span></div></details></li>`;
       }).join('') || '<li class="td-quiet">最近沒有達到標準的市場大事。</li>');
     };
     paint(built);
