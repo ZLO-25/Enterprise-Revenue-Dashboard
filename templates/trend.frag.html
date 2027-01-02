@@ -142,17 +142,23 @@
         }
         continue;
       }
-      if (/^[-*]\s+/.test(line)) {
+      if (/^\s*[-*]\s+/.test(line)) {
+        // 縮排的「  - 」是上一項的第二層（只做兩層）
         const ul = [];
-        while (i < lines.length && /^[-*]\s+/.test(lines[i])) { ul.push(lines[i].replace(/^[-*]\s+/, "")); i++; }
-        out += `<ul>${ul.map(x => `<li>${inline(x)}</li>`).join("")}</ul>`;
+        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+          const txt = lines[i].replace(/^\s*[-*]\s+/, "");
+          if (/^\s/.test(lines[i]) && ul.length) ul[ul.length - 1].sub.push(txt); else ul.push({ txt, sub: [] });
+          i++;
+        }
+        out += `<ul>${ul.map(x => `<li>${inline(x.txt)}${x.sub.length ? `<ul>${x.sub.map(s => `<li>${inline(s)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`;
         continue;
       }
+      // 至少吃掉一行：不認得的寫法當一般段落，不可以停在原地（2027-01 月報的縮排清單曾讓整頁卡死）
       const para = [];
-      while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s+|>\s*|```|[-*]\s+|\||---+$)/.test(lines[i].trim())) {
+      do {
         para.push(lines[i].trim());
         i++;
-      }
+      } while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s+|>\s*|```|[-*]\s+|\||---+$)/.test(lines[i].trim()));
       out += `<p>${inline(para.join(" "))}</p>`;
     }
     return out;
