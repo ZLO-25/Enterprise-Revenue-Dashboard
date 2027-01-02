@@ -7,7 +7,12 @@
      等 Claude 依 SOURCES.md 同步重編 EPS 後，再用 --accept-restatement <代號> 覆寫
   4. 有 twse 設定的台股：對證交所官方個股日成交資訊（STOCK_DAY）交叉核對，差超過 0.5% 的月份 c 改 null、寫待確認
      有 tpex 設定的上櫃股：對櫃買中心個股日成交資訊（tradingStock）交叉核對，規則相同（x:"tpex"）
-  5. forward[]：月底後 10 天內，抓 Yahoo 分析師 EPS 預估（今年度、下年度）存一筆當月快照；已寫入的月份不覆寫，不回填
+     例外：Yahoo 月底當天還沒給最後一個交易日，舊檔存到前一天的 → 新資料在「舊的那一天」的收盤價和舊檔一致（＝不是分割）才改成真正的月底；
+     data/daily 已有更晚的交易日時，is_stale 會要求重抓
+  5. forward[]：月底後 10 天內，抓 Yahoo 分析師 EPS 預估（今年度、下年度）存一筆當月快照；已有數字的月份不覆寫，不回填。
+     存成「待確認」的，10 天內每一班都會再試，抓到才換掉
+     Yahoo 要等公司公布第四季財報才把「今年度」往前推。月底剛好是年度結束（差 7 天內）時，Yahoo 的「下年度」就是未來 12 個月，
+     直接存成 eps1（eps2 為 null）；年度結束已超過 7 天又還沒換年 → 缺再下一年度的預估，標待確認
 資料誠實規則：價格與預估只來自來源原值，不估計、不內插。
 
 用法：
@@ -18,6 +23,9 @@
 結束碼：0 成功；75 還沒到最新（可重試）；1 錯誤（含舊月份被改動）。
 """
 import datetime as dt, json, os, sys, time, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pe as PE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOL = 0.005
@@ -82,31 +90,50 @@ def forward_window_open(last_m):
     return (today() - month_end(last_m)).days <= 10
 
 
+def daily_last(code, m):
+    """data/daily/<代號>.json（每日收盤）裡 m 月最後一個有收盤價的日期；沒有檔案或沒有那個月 → None。"""
+    try:
+        rows = json.load(open(os.path.join(ROOT, "data", "daily", code + ".json"), encoding="utf8")).get("rows") or []
+    except FileNotFoundError:
+        return None
+    return max((r[0] for r in rows if r[0].startswith(m) and r[1] is not None), default=None)
+
+
+def price_stale(p, last, dlast):
+    """股價要不要重抓：沒有上個月，或每日收盤已經有更晚的交易日（＝月底存早了）。"""
+    if not p or not p["monthly"] or p["monthly"][-1]["m"] < last:
+        return True
+    return bool(dlast and p["monthly"][-1]["d"] < dlast)
+
+
+def forward_pending(p, last):
+    """當月快照還沒有數字（沒存過，或存成待確認）而且還在 10 天內 → 要再試。"""
+    return forward_window_open(last) and not any(f["m"] == last and not f.get("why") for f in (p or {}).get("forward", []))
+
+
 def is_stale(c):
     last = prev_month(today())
     p = load_prices(c["code"])
-    if not p or not p["monthly"] or p["monthly"][-1]["m"] < last:
-        return True
-    if forward_window_open(last) and not any(f["m"] == last for f in p.get("forward", [])):
-        return True
-    return False
+    return price_stale(p, last, daily_last(c["code"], last)) or forward_pending(p, last)
 
 
 # ---------- Yahoo ----------
 def fetch_monthly(pc):
+    """回傳 (每月最後交易日 rows, 每日收盤 {日期: 收盤})。"""
     import yfinance as yf
     t = yf.Ticker(pc["yahoo"])
     df = t.history(start=pc["from"] + "-01", auto_adjust=False, actions=False)
     if df is None or df.empty:
         raise RuntimeError(f"{pc['yahoo']} 沒有任何日線資料")
     last = prev_month(today())
-    byM = {}
+    byM, days = {}, {}
     for ts, row in df.iterrows():
         d = ts.date()
         m = d.strftime("%Y-%m")
         if m > last or row["Close"] != row["Close"]:   # 未結束的月份、NaN
             continue
         byM[m] = (d.isoformat(), round(float(row["Close"]), 4))
+        days[d.isoformat()] = byM[m][1]
     ms = sorted(byM)
     if not ms:
         raise RuntimeError(f"{pc['yahoo']} 沒有已結束月份的資料")
@@ -116,17 +143,21 @@ def fetch_monthly(pc):
             out.append({"m": m, "d": byM[m][0], "c": byM[m][1]})
         else:
             out.append({"m": m, "d": month_end(m).isoformat(), "c": None, "why": "待確認：Yahoo 無該月成交資料"})
-    return out
+    return out, days
 
 
-def merge(old, new, code, accept):
-    """舊月份被改動超過 0.5% 就不覆寫。"""
+def merge(old, new, code, accept, days=None):
+    """舊月份被改動超過 0.5% 就不覆寫。days＝這次抓到的每日收盤，用來分辨「月底存早了」和「股票分割」。"""
     diffs = []
     oldm = {r["m"]: r for r in (old or {}).get("monthly", [])}
     for r in new:
         o = oldm.get(r["m"])
         if not o or o.get("c") is None or r["c"] is None:
             continue
+        same = (days or {}).get(o["d"])
+        if r["d"] > o["d"] and same and abs(same / o["c"] - 1) <= TOL:
+            log(f"[{code}] {r['m']} 月底改正：{o['d']} {o['c']} → {r['d']} {r['c']}（上次抓的時候 Yahoo 還沒有最後一個交易日）")
+            continue                      # 用新值；x 不沿用，台股會重新核對
         if abs(r["c"] / o["c"] - 1) > TOL:
             diffs.append((r["m"], o["c"], r["c"]))
         else:
@@ -230,6 +261,24 @@ def twse_check(stock, rows, kind="twse", adj=None):
 
 
 # ---------- 分析師預估 ----------
+def add_year(d):
+    try:
+        return d.replace(year=d.year + 1)
+    except ValueError:
+        return d + dt.timedelta(days=365)
+
+
+def forward_fields(fy0, a, b, m):
+    """fy0＝Yahoo 今年度（0y）結束日；a、b＝(EPS 平均, 分析師人數)，今年度與下年度。回傳快照欄位或 {"why"}。"""
+    gone = (month_end(m) - fy0).days          # 年度已結束幾天（負數＝還沒結束）
+    if gone < 0:
+        return {"fy1End": fy0.isoformat(), "fy2End": add_year(fy0).isoformat(), "eps1": a[0], "eps2": b[0], "n1": a[1], "n2": b[1]}
+    fy1 = add_year(fy0)
+    if gone <= PE.FY_EDGE:
+        return {"fy1End": fy1.isoformat(), "fy2End": add_year(fy1).isoformat(), "eps1": b[0], "eps2": None, "n1": b[1], "n2": None}
+    return {"why": "待確認：年度已結束，Yahoo 要等公司公布第四季財報才換到新年度"}
+
+
 def fetch_forward(pc, m, cur):
     import yfinance as yf
     t = yf.Ticker(pc["yahoo"])
@@ -245,16 +294,9 @@ def fetch_forward(pc, m, cur):
             return {**base, "why": "待確認：無分析師預估（今年度或下年度缺）"}
         if str(a.get("currency") or cur) != cur:
             return {**base, "why": f"待確認：預估幣別 {a.get('currency')} 與股價幣別 {cur} 不同"}
-        fy1 = dt.datetime.fromtimestamp(nfy, dt.timezone.utc).date()
-        if fy1 <= month_end(m):
-            return {**base, "why": "待確認：Yahoo 的今年度結束日早於月底（年度剛結束尚未換年）"}
-        try:
-            fy2 = fy1.replace(year=fy1.year + 1)
-        except ValueError:
-            fy2 = fy1 + dt.timedelta(days=365)
-        return {**base, "fy1End": fy1.isoformat(), "fy2End": fy2.isoformat(), "eps1": round(float(a["avg"]), 4), "eps2": round(float(b["avg"]), 4),
-                "n1": int(a["numberOfAnalysts"]) if a["numberOfAnalysts"] == a["numberOfAnalysts"] else None,
-                "n2": int(b["numberOfAnalysts"]) if b["numberOfAnalysts"] == b["numberOfAnalysts"] else None}
+        fy0 = dt.datetime.fromtimestamp(nfy, dt.timezone.utc).date()
+        num = lambda x: (round(float(x["avg"]), 4), int(x["numberOfAnalysts"]) if x["numberOfAnalysts"] == x["numberOfAnalysts"] else None)
+        return {**base, **forward_fields(fy0, num(a), num(b), m)}
     except Exception as ex:  # noqa: BLE001  抓不到不算失敗，只記錄
         return {**base, "why": "待確認：無分析師預估（來源讀取失敗）"}
 
@@ -284,8 +326,18 @@ def main():
         if not (is_stale(c) or accept):
             log(f"[{code}] 已是最新")
             continue
+        if accept != code and not price_stale(old, last, daily_last(code, last)):
+            # 股價已是最新，只補當月預估：不重抓歷史；還是待確認就不動檔案
+            f = fetch_forward(pc, last, pc["currency"])
+            log(f"[{code}] {last} 預估快照重試：{'已寫入' if not f.get('why') else f['why']}")
+            if not f.get("why"):
+                old["forward"] = [x for x in old.get("forward", []) if x["m"] != last] + [f]
+                old["fetched"] = today().isoformat()
+                save_prices(code, old)
+            continue
         try:
-            new = merge(old, fetch_monthly(pc), code, accept == code)
+            rows, days = fetch_monthly(pc)
+            new = merge(old, rows, code, accept == code, days)
         except Exception as e:  # noqa: BLE001
             log(f"[{code}] 失敗：{e}")
             rc = 1
@@ -300,8 +352,9 @@ def main():
             bad = twse_check(pc["tpex"], new, "tpex", adj=pc.get("adj"))
             log(f"[{code}] 櫃買中心交叉核對完成，{bad} 個月份差超過 0.5%（已標待確認）")
         fwd = list((old or {}).get("forward", []))
-        if forward_window_open(last) and not any(f["m"] == last for f in fwd):
+        if forward_pending(old, last):
             f = fetch_forward(pc, last, pc["currency"])
+            fwd = [x for x in fwd if x["m"] != last]
             fwd.append(f)
             log(f"[{code}] {last} 預估快照：{'已寫入' if not f.get('why') else f['why']}")
         out = {"symbol": pc["yahoo"], "currency": pc["currency"], "source": SOURCE, "fetched": today().isoformat(), "monthly": new, "forward": fwd}

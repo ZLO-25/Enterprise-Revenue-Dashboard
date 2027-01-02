@@ -11,6 +11,8 @@
   不估計、不內插、不拿兩季乘以 2。
 預估本益比 ＝ 月底收盤價 ÷ 未來 12 個月 EPS；NTM ＝ w×今年度預估 ＋ (1−w)×下年度預估，w ＝ 今年度剩餘天數 ÷ 365。
   只用當月快照，不回填。
+  eps2 為 null：月底剛好年度結束（差 FY_EDGE 天內），eps1 就是未來 12 個月那一整年的預估，直接當 NTM；
+  這種快照只能用到剩餘天數 ≥ ONE_YEAR_MIN（大約下一次月底快照之前），再久就缺下年度的部分，標待確認。
 """
 import datetime as dt, statistics
 
@@ -23,6 +25,10 @@ def _day(s):
 
 PE_REF_MAX = 200   # 本益比超過這個倍數時，頁面顯示「不適用」（近四季 EPS 接近零，倍數沒有參考價值）。資料值不變、論點卡不動。
                    # 前端同一個數字：assets/valuation.js 的 CAP（validate.py 會核對兩者相等）
+
+
+FY_EDGE = 7          # 年度結束日在月底前幾天內，視為「未來 12 個月＝下一個完整年度」（52／53 週制公司會差幾天）
+ONE_YEAR_MIN = 320   # 只有一年預估的快照，年度剩餘天數少於這個就不再使用
 
 
 def pe_noisy(v):
@@ -61,14 +67,17 @@ def forward_ntm(f, d):
     if f.get("why"):
         return None, "missing", False
     e1, e2, fy1 = f.get("eps1"), f.get("eps2"), f.get("fy1End")
-    if e1 is None or e2 is None or not fy1:
+    if e1 is None or not fy1:
         return None, "missing", False
     left = (_day(fy1) - _day(d)).days
-    if left <= 0:
+    if left <= 0 or (e2 is None and left < ONE_YEAR_MIN):
         return None, "missing", False
-    w = min(left, 365) / 365
-    ntm = w * e1 + (1 - w) * e2
-    few = min(f.get("n1") or 0, f.get("n2") or 0) < 3
+    if e2 is None:
+        ntm, few = e1, (f.get("n1") or 0) < 3
+    else:
+        w = min(left, 365) / 365
+        ntm = w * e1 + (1 - w) * e2
+        few = min(f.get("n1") or 0, f.get("n2") or 0) < 3
     if ntm <= 0:
         return None, "loss", few
     return ntm, None, few
@@ -182,10 +191,15 @@ def selftest():
     r = compute(base, pf)["monthly"][0]
     if r["fwhy"] != "missing" or r["fpe"] is not None:
         errs.append(f"預估缺下年度案例：{r}")
+    # 年度剛結束的快照（只有新年度一整年）：月底直接用 eps1；剩餘天數不足就不再用
+    one = {"m": "2026-12", "fy1End": "2027-12-31", "fy2End": "2028-12-31", "eps1": 5.0, "eps2": None, "n1": 10, "n2": None}
+    got = [forward_ntm(one, x) for x in ("2026-12-31", "2027-02-10", "2027-03-31")]
+    if got != [(5.0, None, False), (5.0, None, False), (None, "missing", False)]:
+        errs.append(f"年度剛結束案例：{got}")
     return errs
 
 
 if __name__ == "__main__":
     e = selftest()
-    print("pe.py 測試案例：" + ("全部通過（9 項）" if not e else "\n".join(e)))
+    print("pe.py 測試案例：" + ("全部通過（10 項）" if not e else "\n".join(e)))
     raise SystemExit(1 if e else 0)

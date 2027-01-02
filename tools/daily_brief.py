@@ -203,7 +203,7 @@ def prices_part():
     today = datetime.date.today()
     first = today.replace(day=1)
     want = (first - datetime.timedelta(days=1)).strftime("%Y-%m")
-    stale = []
+    stale, early = [], []
     for c in daily.enabled():
         if not c.get("price"):
             continue
@@ -211,6 +211,13 @@ def prices_part():
         last = P["monthly"][-1]["m"] if P and P.get("monthly") else None
         if last is None or last < want:
             stale.append(f"{c['code']}（最後 {last}）")
+        elif last == want:
+            rows = (jload("data", "daily", c["code"] + ".json", default=None) or {}).get("rows") or []
+            d = max((r[0] for r in rows if r[0].startswith(want) and r[1] is not None), default=None)
+            if d and d > P["monthly"][-1]["d"]:
+                early.append(f"{c['code']}（存到 {P['monthly'][-1]['d']}，每日收盤有 {d}）")
+    if early and not stale:
+        return f"✗ {want} 月底股價存早了：" + "、".join(early) + " → 手動觸發 prices-monthly 一次，程式會自己改正（不可自己填）"
     if stale:
         return f"✗ 股價檔沒到 {want}：" + "、".join(stale) + " → 手動觸發 prices-monthly 一次並在回報說明（不可自己填）"
     return f"股價檔都已到 {want}"

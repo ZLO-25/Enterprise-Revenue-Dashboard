@@ -588,6 +588,8 @@ def check_valuation(code, D, cfg_c, err, warn):
                 err.append(f"forward {f['m']} asOf {f['asOf']} 不在月底後 0～10 天內")
             if f["fy1End"] <= me.isoformat():
                 err.append(f"forward {f['m']} fy1End {f['fy1End']} 沒有晚於月底")
+            if f["eps2"] is None and (dt.date.fromisoformat(f["fy1End"]) - me).days < 365 - PE.FY_EDGE:
+                err.append(f"forward {f['m']} eps2 是 null，但 {f['fy1End']} 不是剛開始的完整年度")
             if f["fy2End"] <= f["fy1End"]:
                 err.append(f"forward {f['m']} fy2End 沒有晚於 fy1End")
     V = PE.compute(Q, P)
