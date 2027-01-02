@@ -123,7 +123,7 @@ class Run(unittest.TestCase):
         self.assertEqual(set(json.loads(raw)), {"code", "lastBar", "fetchedAt", "v", "iv", "ct"})   # 外層不可有價格
         self.calls.clear()
         self.assertEqual(self.run_it(), 0)
-        self.assertEqual(self.calls, [("30m", "5d")] * 2)
+        self.assertEqual(self.calls, [("30m", "1mo")] * 2)
         self.assertEqual(self.raw(), raw)   # 沒有新 K 棒：不重寫
 
     def test_long_gap_refetches_60_days(self):

@@ -9,7 +9,7 @@
   group=check     不是 workflow 的檢查列（sec-feed-file：SEC 清單檔案時間；macro-data、mcap-data：資料內容，不是只看有沒有跑）→ 輸出在 actions
   group=ondemand  不定期工作（ci、bs-fetch、rd-twse、sec-raw、tw-raw）→ 輸出 ondemand，只顯示最近一次執行，燈號固定 gray
 每一列都帶 group／freq／method／retry。新增 workflow 或 Claude 排程要同時登記到 jobs.json，tools/tests/test_jobs.py 會擋。
-GitHub API 查詢失敗時最多試 3 次（等 2、4 秒）。輸出 version 2（新增 ondemand、group／freq／method／retry；2026-12 加 issues：還開著的 GitHub 通報）。
+GitHub API 查詢失敗時最多試 3 次（等 2、4 秒）；回傳舊紀錄時換查法複查、再不行沿用上一份健康檔（judge_runs）。輸出 version 2（新增 ondemand、group／freq／method／retry；2026-12 加 issues：還開著的 GitHub 通報）。
 「有跑但其實壞掉」也要看得到：跑到時間上限被取消（stalled_runs）、榜單是空的（mcap_row）、提醒沒有管道（no_channel）。
 用法：
   python3 tools/status.py              算完寫 data/status/latest.json，印摘要；有紅燈也不報錯（issue 由 workflow 開）
@@ -86,16 +86,61 @@ def http_json(url, token):
         return json.load(r)
 
 
-def fetch_runs(repo, wf, token, branch=None, tries=3):
-    """某個 workflow 最近 10 次已完成的執行。GitHub API 失敗最多試 tries 次（失敗後等 2、4 秒）；branch 只給不在 main 的 workflow（sec-raw、tw-raw）。"""
-    url = f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?status=completed&per_page=10" + (f"&branch={branch}" if branch else "")
+def fetch_runs(repo, wf, token, branch=None, tries=3, completed=True):
+    """某個 workflow 最近 10 次已完成的執行（completed=False：不加 status 條件、抓 30 次，再自己挑已完成的；給 judge_runs 複查用）。GitHub API 失敗最多試 tries 次（失敗後等 2、4 秒）；branch 只給不在 main 的 workflow（sec-raw、tw-raw）。"""
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?" + ("status=completed&per_page=10" if completed else "per_page=30") + (f"&branch={branch}" if branch else "")
     for i in range(1, tries + 1):
         try:
-            return http_json(url, token).get("workflow_runs", [])
+            rows = http_json(url, token).get("workflow_runs", [])
+            return rows if completed else [r for r in rows if r.get("conclusion")]
         except Exception:  # noqa: BLE001
             if i >= tries:
                 raise
             time.sleep(2 * i)
+
+
+def summarize_runs(runs):
+    """→ (最後成功時間, 最後一次完成的 {conclusion, at})。"""
+    ok = max((parse(r["updated_at"]) for r in runs if r["conclusion"] == "success"), default=None)
+    return ok, ({"conclusion": runs[0]["conclusion"], "at": parse(runs[0]["updated_at"])} if runs else None)
+
+
+def known_before(prev, now):
+    """上一份健康檔裡這個工作的紀錄 → (最後成功, 最後一次完成)。比現在還晚的時間不採用（測試指定時間時）。"""
+    t = {k: parse(prev[k]) for k in ("lastOk", "lastDone") if (prev or {}).get(k) and parse(prev[k]) <= now}
+    ok = t.get("lastOk")
+    done = {"conclusion": prev.get("lastResult"), "at": t["lastDone"]} if "lastDone" in t else {"conclusion": "success", "at": ok} if ok else None
+    return ok, done
+
+
+def judge_runs(kind, runs, prev, now, requery):
+    """一個工作的燈號。GitHub 的執行清單偶爾會回傳好幾天前的舊版本（2027-01-02 15:59：7 個工作的「最後成功」比 4 小時前查到的還早，
+    6 個因此誤亮紅燈），所以：
+      查到的比上次已知的還舊，或結果是紅燈 → 換一種查法再查一次，兩份合併後重算
+      合併後還是比上次舊                   → 沿用上次已知的時間與結果：該紅照樣紅（失敗、超過時限），不紅的給黃燈並寫明原因
+    時限與「最近一次失敗就紅燈」都沒有放寬。requery() 回傳另一種查法的執行清單。"""
+    p_ok, p_done = known_before(prev, now)
+
+    def look(rs):
+        ok, done = summarize_runs(rs)
+        # 差 2 分鐘以內當成同一次：檔案只存到分鐘，updated_at 也可能微調
+        old = bool(p_done) and (done is None or (p_done["at"] - done["at"]).total_seconds() > 120)
+        return ok, done, old, eval_run_age(kind, ok, done, now, stalled_runs(rs, ok))
+    ok, done, old, (light, note) = look(runs)
+    if old or light == "red":
+        try:
+            m = {r.get("id", r["updated_at"]): r for r in [*runs, *requery()]}
+            runs = sorted(m.values(), key=lambda r: r.get("created_at") or r["updated_at"], reverse=True)
+            ok, done, old, (light, note) = look(runs)
+        except Exception:  # noqa: BLE001
+            pass   # 複查失敗：用第一次查到的判斷
+    if old:
+        ok, done = max((x for x in (ok, p_ok) if x), default=None), p_done
+        light, note = eval_run_age(kind, ok, done, now, stalled_runs(runs, ok))
+        light = "yellow" if light == "green" else light
+        note += "；GitHub 這次回傳的是舊紀錄，沿用上次查到的結果"
+    f = lambda t: t.strftime("%Y-%m-%dT%H:%MZ") if t else None  # noqa: E731
+    return {"light": light, "note": note, "lastOk": f(ok), "lastDone": f(done["at"]) if done else None, "lastResult": done["conclusion"] if done else None}
 
 
 def jobs_of(group):
@@ -115,16 +160,15 @@ def info(j):
 def actions_block(now, use_api):
     repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     rows = []
+    before = {r["id"]: r for r in (jload("data", "status", "latest.json", default={}) or {}).get("actions", [])}   # 上一份健康檔（還沒覆寫）
     for j in jobs_of("actions"):
         wf, kind = j["workflow"], j["kind"]
         row = {"id": j["id"], "label": j["label"], "kind": kind, "light": "yellow", "note": "未查詢（沒有 GitHub 權限）", **info(j)}
         if use_api and repo and token:
             try:
-                runs = fetch_runs(repo, wf, token, branch="main") if j.get("mainOnly") else fetch_runs(repo, wf, token)   # ci.yml 也會在 PR 上跑：每日測試只看主分支
-                ok = next((parse(r["updated_at"]) for r in runs if r["conclusion"] == "success"), None)
-                done = {"conclusion": runs[0]["conclusion"], "at": parse(runs[0]["updated_at"])} if runs else None
-                row["light"], row["note"] = eval_run_age(kind, ok, done, now, stalled_runs(runs, ok))
-                row["lastOk"] = ok.strftime("%Y-%m-%dT%H:%MZ") if ok else None
+                br = "main" if j.get("mainOnly") else None   # ci.yml 也會在 PR 上跑：每日測試只看主分支
+                row.update(judge_runs(kind, fetch_runs(repo, wf, token, branch=br), before.get(j["id"]), now,
+                                      lambda: fetch_runs(repo, wf, token, branch=br, completed=False)))
             except Exception as e:  # noqa: BLE001
                 row["note"] = f"查詢失敗：{type(e).__name__}"
         if j["id"] == "alerts-daily":
@@ -229,7 +273,8 @@ def cme_open_hours(a, b):
     while t < b:
         x = t.astimezone(FU.CT)
         closed = x.weekday() == 5 or x.hour == 16 or (x.weekday() == 6 and x.hour < 17) or (x.weekday() == 4 and x.hour >= 16)
-        if not closed and FU.cme_trade_date(t.timestamp()) not in FU.us_holidays(x.year):
+        td = FU.cme_trade_date(t.timestamp())   # 用交易日的年份查假日：12/31 晚上屬於隔年 1/1 的交易日
+        if not closed and td not in FU.us_holidays(td.year):
             n += 0.5
         t += dt.timedelta(minutes=30)
     return n

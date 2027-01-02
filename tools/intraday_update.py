@@ -3,7 +3,7 @@
 流程：
   1. 解開上一版存檔（獨立分支 intraday-data 的 <代號>.enc.json）
   2. 抓 Yahoo Finance 連續近月合約（MYM=F、MNQ=F，未調整）的 30 分 K：
-       平常抓最近 5 天；第一次、或中斷超過 3 天就抓最近 60 天（Yahoo 的上限），第一次另外用 60 分 K（最多 730 天）合成更早的日 K
+       平常抓最近 1 個月；第一次、或中斷超過 3 天就抓最近 60 天（Yahoo 的上限），第一次另外用 60 分 K（最多 730 天）合成更早的日 K
   3. 檢查：開高低收合理、時間在整點或半點、沒有重複、不是未來的時間；不合格的那一根不採用
   4. 合併：同一時間以新抓的為準；存檔裡有、這次沒抓到的保留。30 分 K 留約 400 天，更早的合成日 K 後才移除，所以歷史只增不減
   5. 壓縮＋AES-256-GCM 加密後寫出；沒有新的 K 棒就不寫
@@ -116,7 +116,8 @@ def update_symbol(s, old, now, fetch=yahoo_fetch):
     """抓一個商品並合併。回傳 (新內容 dict, 有沒有變)。抓不到就丟出錯誤（呼叫端沿用舊檔）。"""
     first = not old or not old.get("b30")
     stale = first or now - old["b30"][-1][0] > FULL_AFTER
-    b30, bad = clean(fetch(s["yahoo"], "30m", "60d" if stale else "5d"), 1800, now)
+    # 平常抓 1 個月，不抓 5 天：元旦休市時 Yahoo 對 5d 回傳空的，同一時間 1mo、60d 都正常（2027-01-02 實測）。多抓的重疊部分由 merge 去掉
+    b30, bad = clean(fetch(s["yahoo"], "30m", "60d" if stale else "1mo"), 1800, now)
     if not b30:
         raise RuntimeError("抓到的是空的")
     if bad > max(3, 0.02 * len(b30)):
